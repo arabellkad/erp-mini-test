@@ -1,0 +1,9 @@
+{
+  "name": "@erp/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./messages/*": "./messages/*" },
+  "scripts": { "typecheck": "tsc --noEmit -p ." },
+  "devDependencies": { "typescript": "6.0.3" }
+}

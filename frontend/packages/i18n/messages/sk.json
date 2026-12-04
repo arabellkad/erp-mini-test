@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "ERP Mini",
+    "loading": "Načítava sa…",
+    "save": "Uložiť",
+    "cancel": "Zrušiť",
+    "delete": "Zmazať",
+    "confirm": "Potvrdiť",
+    "edit": "Upraviť",
+    "create": "Vytvoriť",
+    "back": "Späť",
+    "close": "Zavrieť",
+    "yes": "Áno",
+    "no": "Nie",
+    "search": "Hľadať",
+    "actions": "Akcie",
+    "total": "Spolu",
+    "exportCsv": "Export CSV",
+    "language": "Jazyk",
+    "noData": "Žiadne údaje"
+  },
+  "errors": {
+    "generic": "Nastala chyba. Skúste to znova.",
+    "network": "Server je nedostupný.",
+    "validation": { "failed": "Skontrolujte zadané údaje." },
+    "concurrency": { "conflict": "Záznam medzitým zmenil niekto iný. Načítajte ho znova." },
+    "tenant": {
+      "not_selected": "Vyberte firmu.",
+      "not_member": "Do tejto firmy nemáte prístup."
+    },
+    "auth": {
+      "not_authenticated": "Prihláste sa.",
+      "invalid_credentials": "Nesprávny e-mail alebo heslo.",
+      "locked_out": "Príliš veľa neúspešných pokusov. Skúste to neskôr.",
+      "email_taken": "Účet s týmto e-mailom už existuje.",
+      "password_too_weak": "Heslo musí mať aspoň 8 znakov, veľké a malé písmeno a číslicu.",
+      "registration_disabled": "Registrácia je vypnutá.",
+      "invalid_refresh_token": "Prihlásenie vypršalo. Prihláste sa znova."
+    },
+    "company": {
+      "not_found": "Firma neexistuje.",
+      "ico": { "invalid": "IČO má 8 číslic." },
+      "dic": { "invalid": "DIČ má 10 číslic." },
+      "icdph": { "invalid": "IČ DPH má tvar SK1234567890." }
+    }
+  }
+}

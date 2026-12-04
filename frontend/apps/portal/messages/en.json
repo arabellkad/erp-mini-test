@@ -1,0 +1,40 @@
+{
+  "shell": {
+    "navigation": "Navigation",
+    "home": "Overview",
+    "menu": "Menu",
+    "company": "Company",
+    "newCompany": "New company",
+    "signOut": "Sign out"
+  },
+  "home": {
+    "noCompany": "You have no company yet.",
+    "noCompanyHint": "Create the company (accounting entity) you will keep the books for."
+  },
+  "login": {
+    "title": "Sign in",
+    "registerTitle": "Create account",
+    "subtitle": "ERP Mini – double-entry accounting",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters with upper- and lower-case letters and a digit.",
+    "displayName": "Name",
+    "submit": "Sign in",
+    "register": "Create account",
+    "noAccount": "No account? Create one",
+    "haveAccount": "Have an account? Sign in"
+  },
+  "company": {
+    "newTitle": "New company",
+    "newDescription": "Details of the accounting entity. You become its first user.",
+    "fields": {
+      "name": "Company name",
+      "ico": "Company ID (IČO)",
+      "dic": "Tax ID (DIČ)",
+      "icDph": "VAT ID (IČ DPH)",
+      "street": "Street",
+      "city": "City",
+      "postalCode": "Postal code"
+    }
+  }
+}

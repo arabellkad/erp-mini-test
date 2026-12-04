@@ -1,0 +1,114 @@
+"use client";
+
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { formatDate } from "@erp/i18n";
+import { Alert, Badge, Button, Card, CardBody, EmptyState, Field, Input, PageHeader, Spinner } from "@erp/ui";
+import { useCreateFiscalYear, useErrorMessage, useSetPeriodLock } from "../api";
+import { useAccounting } from "../context";
+
+function nextYearDefaults(lastEnd: string | undefined): { start: string; end: string } {
+  if (lastEnd) {
+    const [y, m] = lastEnd.split("-").map(Number);
+    const start = new Date(Date.UTC(y!, m!, 1));
+    const end = new Date(Date.UTC(y! + 1, m!, 0));
+    return { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) };
+  }
+  const year = new Date().getFullYear();
+  return { start: `${year}-01-01`, end: `${year}-12-31` };
+}
+
+export function FiscalYearsPage() {
+  const t = useTranslations("accounting");
+  const tc = useTranslations("common");
+  const locale = useLocale();
+  const errorMessage = useErrorMessage();
+  const { years, year, setYearId, isLoading } = useAccounting();
+  const create = useCreateFiscalYear();
+  const lock = useSetPeriodLock();
+  const defaults = nextYearDefaults(years[0]?.endDate);
+  const [form, setForm] = useState<{ start: string; end: string } | null>(null);
+  const values = form ?? defaults;
+
+  return (
+    <>
+      <PageHeader title={t("fiscalYear.title")} description={t("fiscalYear.description")} />
+
+      <Card className="mb-6">
+        <CardBody>
+          <h2 className="mb-4 font-semibold">{t("fiscalYear.new")}</h2>
+          <form
+            className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+            onSubmit={(e) => {
+              e.preventDefault();
+              create.mutate(
+                { startDate: values.start, endDate: values.end },
+                { onSuccess: (created) => { setForm(null); setYearId(created.id); } },
+              );
+            }}
+          >
+            <Field label={t("fiscalYear.start")} htmlFor="fy-start">
+              <Input id="fy-start" type="date" required value={values.start} onChange={(e) => setForm({ ...values, start: e.target.value })} />
+            </Field>
+            <Field label={t("fiscalYear.end")} htmlFor="fy-end">
+              <Input id="fy-end" type="date" required value={values.end} onChange={(e) => setForm({ ...values, end: e.target.value })} />
+            </Field>
+            <Button type="submit" disabled={create.isPending}>{tc("create")}</Button>
+          </form>
+          <p className="mt-3 text-xs text-fg-muted">{t("fiscalYear.chartHint")}</p>
+          {create.error ? <Alert className="mt-4">{errorMessage(create.error)}</Alert> : null}
+        </CardBody>
+      </Card>
+
+      {isLoading ? <Spinner label={tc("loading")} /> : null}
+      {!isLoading && years.length === 0 ? <EmptyState title={t("fiscalYear.empty")} description={t("fiscalYear.emptyHint")} /> : null}
+      {lock.error ? <Alert className="mb-4">{errorMessage(lock.error)}</Alert> : null}
+
+      <div className="flex flex-col gap-4">
+        {years.map((y) => (
+          <Card key={y.id} className={y.id === year?.id ? "border-accent" : undefined}>
+            <CardBody>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <h2 className="text-lg font-semibold">{y.code}</h2>
+                  <Badge tone={y.status === "closed" ? "neutral" : "success"}>{t(`fiscalYear.status.${y.status}`)}</Badge>
+                  <span className="text-sm text-fg-muted">
+                    {formatDate(y.startDate, locale)} – {formatDate(y.endDate, locale)}
+                  </span>
+                </div>
+                {y.id !== year?.id ? (
+                  <Button variant="secondary" size="sm" onClick={() => setYearId(y.id)}>{t("fiscalYear.select")}</Button>
+                ) : (
+                  <Badge tone="info">{t("fiscalYear.selected")}</Badge>
+                )}
+              </div>
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+                {y.periods.map((p) => {
+                  const locked = p.status === "locked";
+                  return (
+                    <li key={p.number} className="flex items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-sm">
+                      <span>
+                        <span className="font-medium">{String(p.number).padStart(2, "0")}</span>
+                        <span className="ml-1 text-fg-muted">{p.startDate.slice(0, 7)}</span>
+                      </span>
+                      <button
+                        type="button"
+                        disabled={y.status === "closed" || lock.isPending}
+                        onClick={() => lock.mutate({ yearId: y.id, period: p.number, locked: !locked })}
+                        className="rounded px-1.5 py-0.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
+                        aria-label={locked ? t("period.unlock") : t("period.lock")}
+                        title={locked ? t("period.unlock") : t("period.lock")}
+                      >
+                        {locked ? <span className="text-warning">🔒 {t("period.locked")}</span> : <span className="text-success">{t("period.open")}</span>}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </CardBody>
+          </Card>
+        ))}
+      </div>
+    </>
+  );
+}

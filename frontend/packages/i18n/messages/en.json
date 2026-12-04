@@ -1,0 +1,47 @@
+{
+  "common": {
+    "appName": "ERP Mini",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "edit": "Edit",
+    "create": "Create",
+    "back": "Back",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "actions": "Actions",
+    "total": "Total",
+    "exportCsv": "Export CSV",
+    "language": "Language",
+    "noData": "No data"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "The server is unavailable.",
+    "validation": { "failed": "Please check the entered data." },
+    "concurrency": { "conflict": "Someone else changed this record. Reload it and try again." },
+    "tenant": {
+      "not_selected": "Select a company.",
+      "not_member": "You have no access to this company."
+    },
+    "auth": {
+      "not_authenticated": "Please sign in.",
+      "invalid_credentials": "Wrong email or password.",
+      "locked_out": "Too many failed attempts. Try again later.",
+      "email_taken": "An account with this email already exists.",
+      "password_too_weak": "The password needs at least 8 characters with upper- and lower-case letters and a digit.",
+      "registration_disabled": "Registration is disabled.",
+      "invalid_refresh_token": "Your session expired. Please sign in again."
+    },
+    "company": {
+      "not_found": "The company does not exist.",
+      "ico": { "invalid": "IČO has 8 digits." },
+      "dic": { "invalid": "DIČ has 10 digits." },
+      "icdph": { "invalid": "VAT ID looks like SK1234567890." }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "accounting": {
+    "nav": {
+      "module": "Accounting",
+      "journal": "Journal",
+      "chart": "Chart of accounts",
+      "reports": "Reports",
+      "fiscalYears": "Fiscal years",
+      "closing": "Year closing"
+    },
+    "fiscalYear": {
+      "label": "Year",
+      "title": "Fiscal years",
+      "description": "The company's fiscal years and their months. A locked month accepts no postings.",
+      "new": "New fiscal year",
+      "start": "Start",
+      "end": "End",
+      "chartHint": "The chart of accounts is copied from the previous year; the first year starts from the standard Slovak chart.",
+      "empty": "There is no fiscal year yet.",
+      "emptyHint": "Create the first one with the form above.",
+      "select": "Select",
+      "selected": "Selected",
+      "status": {
+        "open": "Open",
+        "closed": "Closed"
+      }
+    },
+    "period": {
+      "lock": "Lock month",
+      "unlock": "Unlock month",
+      "locked": "Locked",
+      "open": "Open"
+    },
+    "chart": {
+      "title": "Chart of accounts",
+      "description": "Synthetic accounts from the Slovak chart of accounts and your analytic accounts.",
+      "class": "Account class",
+      "allClasses": "All",
+      "search": "Account number or name",
+      "showInactive": "Show inactive",
+      "newAccount": "New account",
+      "newAccountHint": "An analytic account is a synthetic account plus 1 to 6 digits (e.g. 221001). A 3-digit number not in the chart creates a custom synthetic account (e.g. off-balance).",
+      "classes": {
+        "0": "Fixed assets",
+        "1": "Inventory",
+        "2": "Financial accounts",
+        "3": "Receivables and payables",
+        "4": "Equity and long-term liabilities",
+        "5": "Expenses",
+        "6": "Revenue",
+        "7": "Closing and off-balance accounts",
+        "8": "Internal accounts",
+        "9": "Internal accounts"
+      }
+    },
+    "account": {
+      "number": "Account",
+      "name": "Name",
+      "type": "Type",
+      "tax": "Tax",
+      "status": "Status",
+      "taxable": "Tax-deductible",
+      "nonTaxable": "Non-deductible",
+      "inactive": "Inactive",
+      "hasAnalytics": "Has analytics",
+      "deactivate": "Deactivate",
+      "activate": "Activate",
+      "types": {
+        "asset": "Asset",
+        "liability": "Liability / equity",
+        "expense": "Expense",
+        "revenue": "Revenue",
+        "closing": "Closing",
+        "offBalance": "Off-balance"
+      }
+    },
+    "journal": {
+      "title": "Journal",
+      "description": "Accounting documents and entries of the selected fiscal year.",
+      "new": "New entry",
+      "searchPlaceholder": "Document number or description",
+      "allStatuses": "All statuses",
+      "allTypes": "All document types",
+      "empty": "No entries in this fiscal year yet.",
+      "count": "{count, plural, one {# entry} other {# entries}}"
+    },
+    "entry": {
+      "status": "Status",
+      "statuses": {
+        "draft": "Draft",
+        "posted": "Posted"
+      },
+      "kinds": {
+        "regular": "Regular",
+        "reversal": "Reversal",
+        "closing": "Closing",
+        "opening": "Opening"
+      },
+      "documentType": "Document type",
+      "documentDate": "Document date",
+      "accountingDate": "Accounting date",
+      "number": "Document no.",
+      "noNumber": "(draft)",
+      "description": "Description",
+      "amount": "Amount",
+      "reversed": "Reversed",
+      "editDraft": "Edit draft",
+      "editorHint": "Debit (MD) and credit (D) must balance. The document number is assigned when the entry is posted.",
+      "account": "Account",
+      "debit": "Debit",
+      "credit": "Credit",
+      "lineText": "Text",
+      "notPostable": "This account takes no postings (use an analytic account).",
+      "unknownAccount": "Unknown account.",
+      "removeLine": "Remove line",
+      "addLine": "Add line",
+      "balanced": "Balanced",
+      "difference": "Difference {amount}",
+      "deleteDraft": "Delete draft",
+      "saveDraft": "Save draft",
+      "post": "Post",
+      "showOriginal": "Original entry",
+      "showReversal": "Reversal entry",
+      "externalReference": "Source",
+      "reverseTitle": "Reverse entry",
+      "reverseHint": "Creates a correcting entry with the same accounts and negative amounts (red reversal).",
+      "reverse": "Reverse",
+      "confirmReverse": "Yes, reverse"
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Trial balance, general ledger, account statement and journal.",
+      "trialBalance": {
+        "title": "Trial balance",
+        "hint": "Opening balances include opening entries (OT documents). Year-closing entries are hidden unless you include them."
+      },
+      "generalLedger": {
+        "title": "General ledger"
+      },
+      "accountCard": {
+        "title": "Account statement",
+        "choose": "Choose an account"
+      },
+      "journal": {
+        "title": "Journal"
+      },
+      "fromPeriod": "From",
+      "toPeriod": "To",
+      "level": "Level",
+      "synthetic": "Synthetic accounts",
+      "analytic": "Analytic accounts",
+      "includeClosing": "Include year closing",
+      "opening": "Opening balance",
+      "turnover": "Turnover",
+      "closing": "Closing balance",
+      "period": "Period",
+      "balance": "Balance",
+      "from": "From date",
+      "to": "To date"
+    },
+    "closing": {
+      "title": "Year closing",
+      "description": "Closes income statement and balance sheet accounts and opens them in the next fiscal year.",
+      "closedInfo": "Fiscal year {year} is closed.",
+      "reopenHint": "Reopening deletes the closing entries and the opening entry in the next year. Months stay locked.",
+      "reopen": "Reopen",
+      "confirmReopen": "Yes, reopen the year",
+      "checkDrafts": "Drafts",
+      "noDrafts": "No draft entries.",
+      "drafts": "{count, plural, one {# draft entry – post or delete it} other {# draft entries – post or delete them}}",
+      "checkPeriods": "Months",
+      "allLocked": "All months are locked.",
+      "willLock": "{count, plural, one {# open month will be locked} other {# open months will be locked}}.",
+      "checkNextYear": "Next fiscal year",
+      "nextYearExists": "Opening balances go into the existing year.",
+      "nextYearCreated": "The next fiscal year will be created.",
+      "profit": "Profit",
+      "loss": "Loss",
+      "entriesPreview": "Entries that will be created",
+      "confirmText": "Closing posts the entries above, locks every month and closes fiscal year {year}.",
+      "close": "Close fiscal year",
+      "confirmClose": "Yes, close {year}",
+      "done": "The year is closed and the next one is open."
+    }
+  },
+  "errors": {
+    "accounting": {
+      "fiscal_year": {
+        "not_found": "The fiscal year does not exist.",
+        "invalid_range": "A fiscal year starts on the first and ends on the last day of a month and lasts 1 to 15 months.",
+        "overlaps": "The fiscal year overlaps an existing one.",
+        "closed": "The fiscal year is closed.",
+        "not_closed": "The fiscal year is not closed.",
+        "previous_not_closed": "Close the previous fiscal year first.",
+        "next_closed": "The next fiscal year is closed; reopen it first.",
+        "has_drafts": "The year has draft entries. Post or delete them.",
+        "no_chart": "Choose where the chart of accounts comes from."
+      },
+      "period": {
+        "not_found": "The month does not exist.",
+        "locked": "The month is locked.",
+        "date_outside_year": "The accounting date is outside the fiscal year."
+      },
+      "account": {
+        "not_found": "The account does not exist.",
+        "invalid_number": "An analytic account is a 3-digit synthetic account plus 1 to 6 digits.",
+        "duplicate_number": "An account with this number already exists.",
+        "inactive": "The account is inactive.",
+        "not_postable": "You cannot post to a synthetic account that has analytic accounts.",
+        "synthetic_immutable": "Synthetic accounts cannot be changed.",
+        "in_use": "The account has postings; deactivate it instead of deleting.",
+        "closing_account_missing": "Accounts 701, 702, 710 and 431 are required for year closing.",
+        "name_required": "Enter the account name."
+      },
+      "entry": {
+        "not_found": "The entry does not exist.",
+        "not_draft": "Only draft entries can be changed or deleted.",
+        "too_few_lines": "An entry needs at least two lines.",
+        "unbalanced": "Debit and credit do not balance.",
+        "zero_total": "The entry total must not be zero.",
+        "invalid_line": "Each line needs an amount on exactly one side (debit or credit).",
+        "invalid_amount": "Amounts can have at most two decimal places.",
+        "not_reversible": "Only posted regular entries that are not reversed yet can be reversed.",
+        "system": "Closing and opening entries are managed by year closing."
+      },
+      "number_series": {
+        "not_found": "There is no number series for this document type.",
+        "duplicate": "A number series for this document type already exists.",
+        "invalid_code": "Document type codes have 1 to 10 upper-case letters or digits."
+      }
+    }
+  }
+}

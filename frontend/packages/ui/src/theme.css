@@ -1,0 +1,65 @@
+/*
+ * Design tokens shared by every app. Light palette on :root, dark palette via the
+ * system preference or an explicit data-theme attribute.
+ */
+@theme {
+  --color-bg: var(--erp-bg);
+  --color-surface: var(--erp-surface);
+  --color-muted: var(--erp-muted);
+  --color-line: var(--erp-line);
+  --color-fg: var(--erp-fg);
+  --color-fg-muted: var(--erp-fg-muted);
+  --color-accent: var(--erp-accent);
+  --color-accent-fg: var(--erp-accent-fg);
+  --color-success: var(--erp-success);
+  --color-warning: var(--erp-warning);
+  --color-danger: var(--erp-danger);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --erp-bg: #f6f7f9;
+  --erp-surface: #ffffff;
+  --erp-muted: #f0f2f5;
+  --erp-line: #dfe3e8;
+  --erp-fg: #17202b;
+  --erp-fg-muted: #5c6773;
+  --erp-accent: #1f5fbf;
+  --erp-accent-fg: #ffffff;
+  --erp-success: #177245;
+  --erp-warning: #9a5b00;
+  --erp-danger: #b42318;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --erp-bg: #0f141a;
+    --erp-surface: #161d25;
+    --erp-muted: #1d2630;
+    --erp-line: #2b3643;
+    --erp-fg: #e6eaef;
+    --erp-fg-muted: #9aa6b2;
+    --erp-accent: #6ea4f2;
+    --erp-accent-fg: #0b1420;
+    --erp-success: #4cc38a;
+    --erp-warning: #f0b049;
+    --erp-danger: #f97066;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --erp-bg: #0f141a;
+  --erp-surface: #161d25;
+  --erp-muted: #1d2630;
+  --erp-line: #2b3643;
+  --erp-fg: #e6eaef;
+  --erp-fg-muted: #9aa6b2;
+  --erp-accent: #6ea4f2;
+  --erp-accent-fg: #0b1420;
+  --erp-success: #4cc38a;
+  --erp-warning: #f0b049;
+  --erp-danger: #f97066;
+  color-scheme: dark;
+}

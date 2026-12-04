@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+
+test("register → company → fiscal year → post entry → trial balance", async ({ page }) => {
+  const email = `e2e-${Date.now()}@example.com`;
+
+  await page.goto("/sk");
+  await expect(page).toHaveURL(/\/sk\/login/);
+  await page.getByRole("button", { name: "Nemáte účet? Zaregistrujte sa" }).click();
+  await page.getByLabel("Meno").fill("E2E Tester");
+  await page.getByLabel("E-mail").fill(email);
+  await page.getByLabel("Heslo").fill("E2eTest123");
+  await page.getByRole("button", { name: "Zaregistrovať sa" }).click();
+
+  await expect(page.getByText("Zatiaľ nemáte žiadnu firmu.")).toBeVisible();
+  await page.getByRole("link", { name: "Nová firma" }).click();
+  await page.getByLabel("Obchodné meno").fill("E2E s.r.o.");
+  await page.getByLabel("IČO").fill("12345678");
+  await page.getByRole("button", { name: "Vytvoriť" }).click();
+
+  await expect(page).toHaveURL(/accounting\/fiscal-years/);
+  await page.getByLabel("Začiatok").fill("2026-01-01");
+  await page.getByLabel("Koniec").fill("2026-12-31");
+  await page.getByRole("button", { name: "Vytvoriť" }).click();
+  await expect(page.getByRole("heading", { name: "2026" })).toBeVisible();
+
+  await page.goto("/sk/accounting/journal/new");
+  await page.getByLabel("Dátum dokladu").fill("2026-03-10");
+  await page.getByLabel("Dátum účtovania").fill("2026-03-10");
+  await page.getByLabel("Popis").fill("Faktúra za služby");
+  await page.getByLabel("Účet 1").fill("311");
+  await page.getByLabel("MD 1").fill("1 200,00");
+  await page.getByLabel("Účet 2").fill("602");
+  await page.getByLabel("D 2").fill("1000");
+  await expect(page.getByText("Rozdiel")).toBeVisible();
+  await page.getByRole("button", { name: "+ Pridať riadok" }).click();
+  await page.getByLabel("Účet 3").fill("343");
+  await page.getByLabel("D 3").fill("200");
+  await expect(page.getByText("MD = D")).toBeVisible();
+  await page.getByRole("button", { name: "Zaúčtovať" }).click();
+
+  await expect(page.getByRole("heading", { name: /ID2600001/ })).toBeVisible();
+
+  await page.goto("/sk/accounting/reports");
+  const row = page.getByRole("row", { name: /311 Odberatelia/ });
+  await expect(row).toContainText("1 200,00");
+  await expect(page.getByRole("row", { name: /Spolu/ })).toContainText("1 200,00");
+  await page.screenshot({ path: "test-results/trial-balance.png", fullPage: true });
+
+  // Switch language
+  await page.getByLabel("Jazyk").selectOption("en");
+  await expect(page.getByRole("heading", { name: "Reports" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /311 Trade receivables/ })).toContainText("1,200.00");
+});

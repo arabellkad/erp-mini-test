@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/ErpMini.Infrastructure/ErpMini.Infrastructure.csproj" />
+    <Project Path="src/BuildingBlocks/ErpMini.SharedKernel/ErpMini.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Hosts/">
+    <Project Path="src/Hosts/ErpMini.Accounting.Host/ErpMini.Accounting.Host.csproj" />
+    <Project Path="src/Hosts/ErpMini.Host/ErpMini.Host.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Accounting/">
+    <Project Path="src/Modules/Accounting/ErpMini.Accounting.Api/ErpMini.Accounting.Api.csproj" />
+    <Project Path="src/Modules/Accounting/ErpMini.Accounting.Application/ErpMini.Accounting.Application.csproj" />
+    <Project Path="src/Modules/Accounting/ErpMini.Accounting.Contracts/ErpMini.Accounting.Contracts.csproj" />
+    <Project Path="src/Modules/Accounting/ErpMini.Accounting.Domain/ErpMini.Accounting.Domain.csproj" />
+    <Project Path="src/Modules/Accounting/ErpMini.Accounting.Infrastructure/ErpMini.Accounting.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Platform/">
+    <Project Path="src/Platform/ErpMini.Platform.Contracts/ErpMini.Platform.Contracts.csproj" />
+    <Project Path="src/Platform/ErpMini.Platform.Identity/ErpMini.Platform.Identity.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ErpMini.Accounting.Domain.Tests/ErpMini.Accounting.Domain.Tests.csproj" />
+    <Project Path="tests/ErpMini.Accounting.IntegrationTests/ErpMini.Accounting.IntegrationTests.csproj" />
+    <Project Path="tests/ErpMini.ArchitectureTests/ErpMini.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>

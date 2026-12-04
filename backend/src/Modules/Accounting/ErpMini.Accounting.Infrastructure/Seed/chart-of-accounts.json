@@ -1,0 +1,1893 @@
+{
+ "source": "Opatrenie MF SR č. 23054/2002-92 (účtová osnova pre podnikateľov), synthetic accounts",
+ "accounts": [
+  {
+   "number": "012",
+   "type": "Asset",
+   "names": {
+    "sk": "Aktivované náklady na vývoj",
+    "en": "Capitalised development costs"
+   }
+  },
+  {
+   "number": "013",
+   "type": "Asset",
+   "names": {
+    "sk": "Softvér",
+    "en": "Software"
+   }
+  },
+  {
+   "number": "014",
+   "type": "Asset",
+   "names": {
+    "sk": "Oceniteľné práva",
+    "en": "Valuable rights"
+   }
+  },
+  {
+   "number": "015",
+   "type": "Asset",
+   "names": {
+    "sk": "Goodwill",
+    "en": "Goodwill"
+   }
+  },
+  {
+   "number": "019",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatný dlhodobý nehmotný majetok",
+    "en": "Other intangible assets"
+   }
+  },
+  {
+   "number": "021",
+   "type": "Asset",
+   "names": {
+    "sk": "Stavby",
+    "en": "Buildings"
+   }
+  },
+  {
+   "number": "022",
+   "type": "Asset",
+   "names": {
+    "sk": "Samostatné hnuteľné veci a súbory hnuteľných vecí",
+    "en": "Separate movable assets and sets of movable assets"
+   }
+  },
+  {
+   "number": "025",
+   "type": "Asset",
+   "names": {
+    "sk": "Pestovateľské celky trvalých porastov",
+    "en": "Perennial crops"
+   }
+  },
+  {
+   "number": "026",
+   "type": "Asset",
+   "names": {
+    "sk": "Základné stádo a ťažné zvieratá",
+    "en": "Breeding and draught animals"
+   }
+  },
+  {
+   "number": "029",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatný dlhodobý hmotný majetok",
+    "en": "Other tangible fixed assets"
+   }
+  },
+  {
+   "number": "031",
+   "type": "Asset",
+   "names": {
+    "sk": "Pozemky",
+    "en": "Land"
+   }
+  },
+  {
+   "number": "032",
+   "type": "Asset",
+   "names": {
+    "sk": "Umelecké diela a zbierky",
+    "en": "Works of art and collections"
+   }
+  },
+  {
+   "number": "041",
+   "type": "Asset",
+   "names": {
+    "sk": "Obstaranie dlhodobého nehmotného majetku",
+    "en": "Intangible assets under construction"
+   }
+  },
+  {
+   "number": "042",
+   "type": "Asset",
+   "names": {
+    "sk": "Obstaranie dlhodobého hmotného majetku",
+    "en": "Tangible assets under construction"
+   }
+  },
+  {
+   "number": "043",
+   "type": "Asset",
+   "names": {
+    "sk": "Obstaranie dlhodobého finančného majetku",
+    "en": "Acquisition of long-term financial assets"
+   }
+  },
+  {
+   "number": "051",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky na dlhodobý nehmotný majetok",
+    "en": "Advances paid for intangible assets"
+   }
+  },
+  {
+   "number": "052",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky na dlhodobý hmotný majetok",
+    "en": "Advances paid for tangible assets"
+   }
+  },
+  {
+   "number": "053",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky na dlhodobý finančný majetok",
+    "en": "Advances paid for long-term financial assets"
+   }
+  },
+  {
+   "number": "061",
+   "type": "Asset",
+   "names": {
+    "sk": "Podielové cenné papiere a podiely v prepojenej účtovnej jednotke",
+    "en": "Shares and interests in related entities"
+   }
+  },
+  {
+   "number": "062",
+   "type": "Asset",
+   "names": {
+    "sk": "Podielové cenné papiere a podiely s podielovou účasťou okrem prepojených účtovných jednotiek",
+    "en": "Shares and interests in associates"
+   }
+  },
+  {
+   "number": "063",
+   "type": "Asset",
+   "names": {
+    "sk": "Realizovateľné cenné papiere a podiely",
+    "en": "Available-for-sale securities and interests"
+   }
+  },
+  {
+   "number": "065",
+   "type": "Asset",
+   "names": {
+    "sk": "Dlhové cenné papiere držané do splatnosti",
+    "en": "Held-to-maturity debt securities"
+   }
+  },
+  {
+   "number": "066",
+   "type": "Asset",
+   "names": {
+    "sk": "Pôžičky prepojenej účtovnej jednotke",
+    "en": "Loans to related entities"
+   }
+  },
+  {
+   "number": "067",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatné pôžičky",
+    "en": "Other loans"
+   }
+  },
+  {
+   "number": "069",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatný dlhodobý finančný majetok",
+    "en": "Other long-term financial assets"
+   }
+  },
+  {
+   "number": "072",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k aktivovaným nákladom na vývoj",
+    "en": "Accumulated amortisation of development costs"
+   }
+  },
+  {
+   "number": "073",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k softvéru",
+    "en": "Accumulated amortisation of software"
+   }
+  },
+  {
+   "number": "074",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k oceniteľným právam",
+    "en": "Accumulated amortisation of valuable rights"
+   }
+  },
+  {
+   "number": "075",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky ku goodwillu",
+    "en": "Accumulated amortisation of goodwill"
+   }
+  },
+  {
+   "number": "079",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k ostatnému dlhodobému nehmotnému majetku",
+    "en": "Accumulated amortisation of other intangible assets"
+   }
+  },
+  {
+   "number": "081",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k stavbám",
+    "en": "Accumulated depreciation of buildings"
+   }
+  },
+  {
+   "number": "082",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k samostatným hnuteľným veciam a súborom hnuteľných vecí",
+    "en": "Accumulated depreciation of movable assets"
+   }
+  },
+  {
+   "number": "085",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k pestovateľským celkom trvalých porastov",
+    "en": "Accumulated depreciation of perennial crops"
+   }
+  },
+  {
+   "number": "086",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k základnému stádu a ťažným zvieratám",
+    "en": "Accumulated depreciation of breeding and draught animals"
+   }
+  },
+  {
+   "number": "089",
+   "type": "Asset",
+   "names": {
+    "sk": "Oprávky k ostatnému dlhodobému hmotnému majetku",
+    "en": "Accumulated depreciation of other tangible assets"
+   }
+  },
+  {
+   "number": "091",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k dlhodobému nehmotnému majetku",
+    "en": "Impairment of intangible assets"
+   }
+  },
+  {
+   "number": "092",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k dlhodobému hmotnému majetku",
+    "en": "Impairment of tangible assets"
+   }
+  },
+  {
+   "number": "093",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k obstarávanému dlhodobému nehmotnému majetku",
+    "en": "Impairment of intangible assets under construction"
+   }
+  },
+  {
+   "number": "094",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k obstarávanému dlhodobému hmotnému majetku",
+    "en": "Impairment of tangible assets under construction"
+   }
+  },
+  {
+   "number": "095",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k poskytnutým preddavkom na dlhodobý majetok",
+    "en": "Impairment of advances paid for fixed assets"
+   }
+  },
+  {
+   "number": "096",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k dlhodobému finančnému majetku",
+    "en": "Impairment of long-term financial assets"
+   }
+  },
+  {
+   "number": "097",
+   "type": "Asset",
+   "names": {
+    "sk": "Oceňovací rozdiel k nadobudnutému majetku",
+    "en": "Valuation difference on acquired assets"
+   }
+  },
+  {
+   "number": "098",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k nadobudnutému majetku",
+    "en": "Adjustment to acquired assets"
+   }
+  },
+  {
+   "number": "111",
+   "type": "Asset",
+   "names": {
+    "sk": "Obstaranie materiálu",
+    "en": "Material purchases"
+   }
+  },
+  {
+   "number": "112",
+   "type": "Asset",
+   "names": {
+    "sk": "Materiál na sklade",
+    "en": "Material in stock"
+   }
+  },
+  {
+   "number": "119",
+   "type": "Asset",
+   "names": {
+    "sk": "Materiál na ceste",
+    "en": "Material in transit"
+   }
+  },
+  {
+   "number": "121",
+   "type": "Asset",
+   "names": {
+    "sk": "Nedokončená výroba",
+    "en": "Work in progress"
+   }
+  },
+  {
+   "number": "122",
+   "type": "Asset",
+   "names": {
+    "sk": "Polotovary vlastnej výroby",
+    "en": "Semi-finished products"
+   }
+  },
+  {
+   "number": "123",
+   "type": "Asset",
+   "names": {
+    "sk": "Výrobky",
+    "en": "Finished products"
+   }
+  },
+  {
+   "number": "124",
+   "type": "Asset",
+   "names": {
+    "sk": "Zvieratá",
+    "en": "Animals"
+   }
+  },
+  {
+   "number": "131",
+   "type": "Asset",
+   "names": {
+    "sk": "Obstaranie tovaru",
+    "en": "Goods purchases"
+   }
+  },
+  {
+   "number": "132",
+   "type": "Asset",
+   "names": {
+    "sk": "Tovar na sklade a v predajniach",
+    "en": "Goods in stock and in shops"
+   }
+  },
+  {
+   "number": "133",
+   "type": "Asset",
+   "names": {
+    "sk": "Nehnuteľnosť na predaj",
+    "en": "Property held for sale"
+   }
+  },
+  {
+   "number": "139",
+   "type": "Asset",
+   "names": {
+    "sk": "Tovar na ceste",
+    "en": "Goods in transit"
+   }
+  },
+  {
+   "number": "151",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky na materiál",
+    "en": "Advances paid for material"
+   }
+  },
+  {
+   "number": "152",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky na zvieratá",
+    "en": "Advances paid for animals"
+   }
+  },
+  {
+   "number": "153",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky na tovar",
+    "en": "Advances paid for goods"
+   }
+  },
+  {
+   "number": "191",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k materiálu",
+    "en": "Impairment of material"
+   }
+  },
+  {
+   "number": "192",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k nedokončenej výrobe",
+    "en": "Impairment of work in progress"
+   }
+  },
+  {
+   "number": "193",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k polotovarom vlastnej výroby",
+    "en": "Impairment of semi-finished products"
+   }
+  },
+  {
+   "number": "194",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k výrobkom",
+    "en": "Impairment of finished products"
+   }
+  },
+  {
+   "number": "195",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k zvieratám",
+    "en": "Impairment of animals"
+   }
+  },
+  {
+   "number": "196",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k tovaru",
+    "en": "Impairment of goods"
+   }
+  },
+  {
+   "number": "197",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k nehnuteľnosti na predaj",
+    "en": "Impairment of property held for sale"
+   }
+  },
+  {
+   "number": "211",
+   "type": "Asset",
+   "names": {
+    "sk": "Pokladnica",
+    "en": "Cash in hand"
+   }
+  },
+  {
+   "number": "213",
+   "type": "Asset",
+   "names": {
+    "sk": "Ceniny",
+    "en": "Stamps and vouchers"
+   }
+  },
+  {
+   "number": "221",
+   "type": "Asset",
+   "names": {
+    "sk": "Bankové účty",
+    "en": "Bank accounts"
+   }
+  },
+  {
+   "number": "231",
+   "type": "Liability",
+   "names": {
+    "sk": "Krátkodobé bankové úvery",
+    "en": "Short-term bank loans"
+   }
+  },
+  {
+   "number": "232",
+   "type": "Liability",
+   "names": {
+    "sk": "Eskontné úvery",
+    "en": "Discount loans"
+   }
+  },
+  {
+   "number": "241",
+   "type": "Liability",
+   "names": {
+    "sk": "Vydané krátkodobé dlhopisy",
+    "en": "Short-term bonds issued"
+   }
+  },
+  {
+   "number": "249",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné krátkodobé finančné výpomoci",
+    "en": "Other short-term borrowings"
+   }
+  },
+  {
+   "number": "251",
+   "type": "Asset",
+   "names": {
+    "sk": "Majetkové cenné papiere na obchodovanie",
+    "en": "Equity securities held for trading"
+   }
+  },
+  {
+   "number": "252",
+   "type": "Asset",
+   "names": {
+    "sk": "Vlastné akcie a vlastné obchodné podiely",
+    "en": "Own shares and own business interests"
+   }
+  },
+  {
+   "number": "253",
+   "type": "Asset",
+   "names": {
+    "sk": "Dlhové cenné papiere na obchodovanie",
+    "en": "Debt securities held for trading"
+   }
+  },
+  {
+   "number": "255",
+   "type": "Asset",
+   "names": {
+    "sk": "Vlastné dlhopisy",
+    "en": "Own bonds"
+   }
+  },
+  {
+   "number": "256",
+   "type": "Asset",
+   "names": {
+    "sk": "Dlhové cenné papiere so splatnosťou do jedného roka držané do splatnosti",
+    "en": "Held-to-maturity debt securities due within one year"
+   }
+  },
+  {
+   "number": "257",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatné realizovateľné cenné papiere",
+    "en": "Other available-for-sale securities"
+   }
+  },
+  {
+   "number": "259",
+   "type": "Asset",
+   "names": {
+    "sk": "Obstarávanie krátkodobého finančného majetku",
+    "en": "Acquisition of short-term financial assets"
+   }
+  },
+  {
+   "number": "261",
+   "type": "Asset",
+   "names": {
+    "sk": "Peniaze na ceste",
+    "en": "Cash in transit"
+   }
+  },
+  {
+   "number": "291",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravné položky ku krátkodobému finančnému majetku",
+    "en": "Impairment of short-term financial assets"
+   }
+  },
+  {
+   "number": "311",
+   "type": "Asset",
+   "names": {
+    "sk": "Odberatelia",
+    "en": "Trade receivables (customers)"
+   }
+  },
+  {
+   "number": "312",
+   "type": "Asset",
+   "names": {
+    "sk": "Zmenky na inkaso",
+    "en": "Bills of exchange receivable"
+   }
+  },
+  {
+   "number": "313",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky za eskontované cenné papiere",
+    "en": "Receivables for discounted securities"
+   }
+  },
+  {
+   "number": "314",
+   "type": "Asset",
+   "names": {
+    "sk": "Poskytnuté preddavky",
+    "en": "Advances paid"
+   }
+  },
+  {
+   "number": "315",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatné pohľadávky",
+    "en": "Other receivables"
+   }
+  },
+  {
+   "number": "316",
+   "type": "Asset",
+   "names": {
+    "sk": "Čistá hodnota zákazky",
+    "en": "Net contract value"
+   }
+  },
+  {
+   "number": "321",
+   "type": "Liability",
+   "names": {
+    "sk": "Dodávatelia",
+    "en": "Trade payables (suppliers)"
+   }
+  },
+  {
+   "number": "322",
+   "type": "Liability",
+   "names": {
+    "sk": "Zmenky na úhradu",
+    "en": "Bills of exchange payable"
+   }
+  },
+  {
+   "number": "323",
+   "type": "Liability",
+   "names": {
+    "sk": "Krátkodobé rezervy",
+    "en": "Short-term provisions"
+   }
+  },
+  {
+   "number": "324",
+   "type": "Liability",
+   "names": {
+    "sk": "Prijaté preddavky",
+    "en": "Advances received"
+   }
+  },
+  {
+   "number": "325",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné záväzky",
+    "en": "Other payables"
+   }
+  },
+  {
+   "number": "326",
+   "type": "Liability",
+   "names": {
+    "sk": "Nevyfakturované dodávky",
+    "en": "Uninvoiced supplies"
+   }
+  },
+  {
+   "number": "331",
+   "type": "Liability",
+   "names": {
+    "sk": "Zamestnanci",
+    "en": "Employees"
+   }
+  },
+  {
+   "number": "333",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné záväzky voči zamestnancom",
+    "en": "Other payables to employees"
+   }
+  },
+  {
+   "number": "335",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky voči zamestnancom",
+    "en": "Receivables from employees"
+   }
+  },
+  {
+   "number": "336",
+   "type": "Liability",
+   "names": {
+    "sk": "Zúčtovanie s orgánmi sociálneho poistenia a zdravotného poistenia",
+    "en": "Social security and health insurance settlement"
+   }
+  },
+  {
+   "number": "341",
+   "type": "Liability",
+   "names": {
+    "sk": "Daň z príjmov",
+    "en": "Income tax"
+   }
+  },
+  {
+   "number": "342",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné priame dane",
+    "en": "Other direct taxes"
+   }
+  },
+  {
+   "number": "343",
+   "type": "Liability",
+   "names": {
+    "sk": "Daň z pridanej hodnoty",
+    "en": "Value added tax"
+   }
+  },
+  {
+   "number": "345",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné dane a poplatky",
+    "en": "Other taxes and fees"
+   }
+  },
+  {
+   "number": "346",
+   "type": "Asset",
+   "names": {
+    "sk": "Dotácie zo štátneho rozpočtu",
+    "en": "Subsidies from the state budget"
+   }
+  },
+  {
+   "number": "347",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatné dotácie",
+    "en": "Other subsidies"
+   }
+  },
+  {
+   "number": "351",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky voči prepojeným účtovným jednotkám",
+    "en": "Receivables from related entities"
+   }
+  },
+  {
+   "number": "353",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky za upísané vlastné imanie",
+    "en": "Receivables for subscribed capital"
+   }
+  },
+  {
+   "number": "354",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky voči spoločníkom a členom pri úhrade straty",
+    "en": "Receivables from partners for loss coverage"
+   }
+  },
+  {
+   "number": "355",
+   "type": "Asset",
+   "names": {
+    "sk": "Ostatné pohľadávky voči spoločníkom a členom",
+    "en": "Other receivables from partners and members"
+   }
+  },
+  {
+   "number": "358",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky voči účastníkom združenia",
+    "en": "Receivables from members of an association"
+   }
+  },
+  {
+   "number": "361",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky voči prepojeným účtovným jednotkám",
+    "en": "Payables to related entities"
+   }
+  },
+  {
+   "number": "364",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky voči spoločníkom pri rozdeľovaní zisku",
+    "en": "Payables to partners from profit distribution"
+   }
+  },
+  {
+   "number": "365",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné záväzky voči spoločníkom a združeniu",
+    "en": "Other payables to partners and the association"
+   }
+  },
+  {
+   "number": "367",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky z upísaných nesplatených cenných papierov a vkladov",
+    "en": "Payables for subscribed unpaid securities and contributions"
+   }
+  },
+  {
+   "number": "368",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky voči účastníkom združenia",
+    "en": "Payables to members of an association"
+   }
+  },
+  {
+   "number": "371",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky z predaja podniku",
+    "en": "Receivables from sale of a business"
+   }
+  },
+  {
+   "number": "372",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky z kúpy podniku",
+    "en": "Payables from purchase of a business"
+   }
+  },
+  {
+   "number": "373",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky a záväzky z pevných termínových operácií",
+    "en": "Receivables and payables from fixed-term operations"
+   }
+  },
+  {
+   "number": "374",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky z nájmu",
+    "en": "Lease receivables"
+   }
+  },
+  {
+   "number": "375",
+   "type": "Asset",
+   "names": {
+    "sk": "Pohľadávky z vydaných dlhopisov",
+    "en": "Receivables from bonds issued"
+   }
+  },
+  {
+   "number": "376",
+   "type": "Asset",
+   "names": {
+    "sk": "Nakúpené opcie",
+    "en": "Options purchased"
+   }
+  },
+  {
+   "number": "377",
+   "type": "Liability",
+   "names": {
+    "sk": "Predané opcie",
+    "en": "Options sold"
+   }
+  },
+  {
+   "number": "378",
+   "type": "Asset",
+   "names": {
+    "sk": "Iné pohľadávky",
+    "en": "Sundry receivables"
+   }
+  },
+  {
+   "number": "379",
+   "type": "Liability",
+   "names": {
+    "sk": "Iné záväzky",
+    "en": "Sundry payables"
+   }
+  },
+  {
+   "number": "381",
+   "type": "Asset",
+   "names": {
+    "sk": "Náklady budúcich období",
+    "en": "Prepaid expenses"
+   }
+  },
+  {
+   "number": "382",
+   "type": "Asset",
+   "names": {
+    "sk": "Komplexné náklady budúcich období",
+    "en": "Complex deferred expenses"
+   }
+  },
+  {
+   "number": "383",
+   "type": "Liability",
+   "names": {
+    "sk": "Výdavky budúcich období",
+    "en": "Accrued expenses"
+   }
+  },
+  {
+   "number": "384",
+   "type": "Liability",
+   "names": {
+    "sk": "Výnosy budúcich období",
+    "en": "Deferred income"
+   }
+  },
+  {
+   "number": "385",
+   "type": "Asset",
+   "names": {
+    "sk": "Príjmy budúcich období",
+    "en": "Accrued income"
+   }
+  },
+  {
+   "number": "391",
+   "type": "Asset",
+   "names": {
+    "sk": "Opravná položka k pohľadávkam",
+    "en": "Impairment of receivables"
+   }
+  },
+  {
+   "number": "395",
+   "type": "Asset",
+   "names": {
+    "sk": "Vnútorné zúčtovanie",
+    "en": "Internal settlement"
+   }
+  },
+  {
+   "number": "398",
+   "type": "Asset",
+   "names": {
+    "sk": "Spojovací účet pri združení",
+    "en": "Clearing account for an association"
+   }
+  },
+  {
+   "number": "411",
+   "type": "Liability",
+   "names": {
+    "sk": "Základné imanie",
+    "en": "Share capital"
+   }
+  },
+  {
+   "number": "412",
+   "type": "Liability",
+   "names": {
+    "sk": "Emisné ážio",
+    "en": "Share premium"
+   }
+  },
+  {
+   "number": "413",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné kapitálové fondy",
+    "en": "Other capital funds"
+   }
+  },
+  {
+   "number": "414",
+   "type": "Liability",
+   "names": {
+    "sk": "Oceňovacie rozdiely z precenenia majetku a záväzkov",
+    "en": "Revaluation differences on assets and liabilities"
+   }
+  },
+  {
+   "number": "415",
+   "type": "Liability",
+   "names": {
+    "sk": "Oceňovacie rozdiely z kapitálových účastí",
+    "en": "Revaluation differences on equity investments"
+   }
+  },
+  {
+   "number": "416",
+   "type": "Liability",
+   "names": {
+    "sk": "Oceňovacie rozdiely z precenenia pri zlúčení, splynutí a rozdelení",
+    "en": "Revaluation differences on mergers and divisions"
+   }
+  },
+  {
+   "number": "417",
+   "type": "Liability",
+   "names": {
+    "sk": "Zákonný rezervný fond z kapitálových vkladov",
+    "en": "Legal reserve fund from capital contributions"
+   }
+  },
+  {
+   "number": "418",
+   "type": "Liability",
+   "names": {
+    "sk": "Nedeliteľný fond z kapitálových vkladov",
+    "en": "Indivisible fund from capital contributions"
+   }
+  },
+  {
+   "number": "419",
+   "type": "Liability",
+   "names": {
+    "sk": "Zmeny základného imania",
+    "en": "Changes in share capital"
+   }
+  },
+  {
+   "number": "421",
+   "type": "Liability",
+   "names": {
+    "sk": "Zákonný rezervný fond",
+    "en": "Legal reserve fund"
+   }
+  },
+  {
+   "number": "422",
+   "type": "Liability",
+   "names": {
+    "sk": "Nedeliteľný fond",
+    "en": "Indivisible fund"
+   }
+  },
+  {
+   "number": "423",
+   "type": "Liability",
+   "names": {
+    "sk": "Štatutárne fondy",
+    "en": "Statutory funds"
+   }
+  },
+  {
+   "number": "427",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné fondy",
+    "en": "Other funds"
+   }
+  },
+  {
+   "number": "428",
+   "type": "Liability",
+   "names": {
+    "sk": "Nerozdelený zisk minulých rokov",
+    "en": "Retained earnings of previous years"
+   }
+  },
+  {
+   "number": "429",
+   "type": "Liability",
+   "names": {
+    "sk": "Neuhradená strata minulých rokov",
+    "en": "Accumulated losses of previous years"
+   }
+  },
+  {
+   "number": "431",
+   "type": "Liability",
+   "names": {
+    "sk": "Výsledok hospodárenia v schvaľovaní",
+    "en": "Profit or loss pending approval"
+   }
+  },
+  {
+   "number": "451",
+   "type": "Liability",
+   "names": {
+    "sk": "Rezervy zákonné",
+    "en": "Legal provisions"
+   }
+  },
+  {
+   "number": "459",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné rezervy",
+    "en": "Other provisions"
+   }
+  },
+  {
+   "number": "461",
+   "type": "Liability",
+   "names": {
+    "sk": "Bankové úvery",
+    "en": "Long-term bank loans"
+   }
+  },
+  {
+   "number": "471",
+   "type": "Liability",
+   "names": {
+    "sk": "Dlhodobé záväzky voči prepojeným účtovným jednotkám",
+    "en": "Long-term payables to related entities"
+   }
+  },
+  {
+   "number": "472",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky zo sociálneho fondu",
+    "en": "Social fund payables"
+   }
+  },
+  {
+   "number": "473",
+   "type": "Liability",
+   "names": {
+    "sk": "Vydané dlhopisy",
+    "en": "Bonds issued"
+   }
+  },
+  {
+   "number": "474",
+   "type": "Liability",
+   "names": {
+    "sk": "Záväzky z nájmu",
+    "en": "Lease liabilities"
+   }
+  },
+  {
+   "number": "475",
+   "type": "Liability",
+   "names": {
+    "sk": "Dlhodobé prijaté preddavky",
+    "en": "Long-term advances received"
+   }
+  },
+  {
+   "number": "476",
+   "type": "Liability",
+   "names": {
+    "sk": "Dlhodobé nevyfakturované dodávky",
+    "en": "Long-term uninvoiced supplies"
+   }
+  },
+  {
+   "number": "478",
+   "type": "Liability",
+   "names": {
+    "sk": "Dlhodobé zmenky na úhradu",
+    "en": "Long-term bills of exchange payable"
+   }
+  },
+  {
+   "number": "479",
+   "type": "Liability",
+   "names": {
+    "sk": "Ostatné dlhodobé záväzky",
+    "en": "Other long-term payables"
+   }
+  },
+  {
+   "number": "481",
+   "type": "Liability",
+   "names": {
+    "sk": "Odložený daňový záväzok a odložená daňová pohľadávka",
+    "en": "Deferred tax liability and asset"
+   }
+  },
+  {
+   "number": "491",
+   "type": "Liability",
+   "names": {
+    "sk": "Účet individuálneho podnikateľa",
+    "en": "Sole trader's account"
+   }
+  },
+  {
+   "number": "501",
+   "type": "Expense",
+   "names": {
+    "sk": "Spotreba materiálu",
+    "en": "Consumption of material"
+   }
+  },
+  {
+   "number": "502",
+   "type": "Expense",
+   "names": {
+    "sk": "Spotreba energie",
+    "en": "Consumption of energy"
+   }
+  },
+  {
+   "number": "503",
+   "type": "Expense",
+   "names": {
+    "sk": "Spotreba ostatných neskladovateľných dodávok",
+    "en": "Consumption of other non-stock supplies"
+   }
+  },
+  {
+   "number": "504",
+   "type": "Expense",
+   "names": {
+    "sk": "Predaný tovar",
+    "en": "Cost of goods sold"
+   }
+  },
+  {
+   "number": "505",
+   "type": "Expense",
+   "names": {
+    "sk": "Tvorba a zúčtovanie opravných položiek k zásobám",
+    "en": "Creation and release of inventory impairment"
+   }
+  },
+  {
+   "number": "507",
+   "type": "Expense",
+   "names": {
+    "sk": "Predaná nehnuteľnosť",
+    "en": "Cost of property sold"
+   }
+  },
+  {
+   "number": "511",
+   "type": "Expense",
+   "names": {
+    "sk": "Opravy a udržiavanie",
+    "en": "Repairs and maintenance"
+   }
+  },
+  {
+   "number": "512",
+   "type": "Expense",
+   "names": {
+    "sk": "Cestovné",
+    "en": "Travel expenses"
+   }
+  },
+  {
+   "number": "513",
+   "type": "Expense",
+   "names": {
+    "sk": "Náklady na reprezentáciu",
+    "en": "Representation expenses"
+   }
+  },
+  {
+   "number": "518",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné služby",
+    "en": "Other services"
+   }
+  },
+  {
+   "number": "521",
+   "type": "Expense",
+   "names": {
+    "sk": "Mzdové náklady",
+    "en": "Wages and salaries"
+   }
+  },
+  {
+   "number": "522",
+   "type": "Expense",
+   "names": {
+    "sk": "Príjmy spoločníkov a členov zo závislej činnosti",
+    "en": "Partners' and members' employment income"
+   }
+  },
+  {
+   "number": "523",
+   "type": "Expense",
+   "names": {
+    "sk": "Odmeny členom orgánov spoločnosti a družstva",
+    "en": "Remuneration of board members"
+   }
+  },
+  {
+   "number": "524",
+   "type": "Expense",
+   "names": {
+    "sk": "Zákonné sociálne poistenie",
+    "en": "Statutory social insurance"
+   }
+  },
+  {
+   "number": "525",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné sociálne poistenie",
+    "en": "Other social insurance"
+   }
+  },
+  {
+   "number": "526",
+   "type": "Expense",
+   "names": {
+    "sk": "Sociálne náklady individuálneho podnikateľa",
+    "en": "Sole trader's social costs"
+   }
+  },
+  {
+   "number": "527",
+   "type": "Expense",
+   "names": {
+    "sk": "Zákonné sociálne náklady",
+    "en": "Statutory social costs"
+   }
+  },
+  {
+   "number": "528",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné sociálne náklady",
+    "en": "Other social costs"
+   }
+  },
+  {
+   "number": "531",
+   "type": "Expense",
+   "names": {
+    "sk": "Daň z motorových vozidiel",
+    "en": "Motor vehicle tax"
+   }
+  },
+  {
+   "number": "532",
+   "type": "Expense",
+   "names": {
+    "sk": "Daň z nehnuteľností",
+    "en": "Property tax"
+   }
+  },
+  {
+   "number": "538",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné dane a poplatky",
+    "en": "Other taxes and fees"
+   }
+  },
+  {
+   "number": "541",
+   "type": "Expense",
+   "names": {
+    "sk": "Zostatková cena predaného dlhodobého nehmotného majetku a dlhodobého hmotného majetku",
+    "en": "Net book value of fixed assets sold"
+   }
+  },
+  {
+   "number": "542",
+   "type": "Expense",
+   "names": {
+    "sk": "Predaný materiál",
+    "en": "Material sold"
+   }
+  },
+  {
+   "number": "543",
+   "type": "Expense",
+   "names": {
+    "sk": "Dary",
+    "en": "Donations"
+   }
+  },
+  {
+   "number": "544",
+   "type": "Expense",
+   "names": {
+    "sk": "Zmluvné pokuty, penále a úroky z omeškania",
+    "en": "Contractual penalties and default interest"
+   }
+  },
+  {
+   "number": "545",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné pokuty, penále a úroky z omeškania",
+    "en": "Other fines, penalties and default interest"
+   }
+  },
+  {
+   "number": "546",
+   "type": "Expense",
+   "names": {
+    "sk": "Odpis pohľadávky",
+    "en": "Receivables written off"
+   }
+  },
+  {
+   "number": "548",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné náklady na hospodársku činnosť",
+    "en": "Other operating expenses"
+   }
+  },
+  {
+   "number": "549",
+   "type": "Expense",
+   "names": {
+    "sk": "Manká a škody na majetku",
+    "en": "Shortages and damage to assets"
+   }
+  },
+  {
+   "number": "551",
+   "type": "Expense",
+   "names": {
+    "sk": "Odpisy dlhodobého nehmotného majetku a dlhodobého hmotného majetku",
+    "en": "Depreciation and amortisation of fixed assets"
+   }
+  },
+  {
+   "number": "552",
+   "type": "Expense",
+   "names": {
+    "sk": "Tvorba a zúčtovanie rezerv",
+    "en": "Creation and release of provisions"
+   }
+  },
+  {
+   "number": "553",
+   "type": "Expense",
+   "names": {
+    "sk": "Tvorba a zúčtovanie komplexných nákladov budúcich období",
+    "en": "Creation and release of complex deferred expenses"
+   }
+  },
+  {
+   "number": "557",
+   "type": "Expense",
+   "names": {
+    "sk": "Zúčtovanie oprávky k opravnej položke k nadobudnutému majetku",
+    "en": "Amortisation of the adjustment to acquired assets"
+   }
+  },
+  {
+   "number": "558",
+   "type": "Expense",
+   "names": {
+    "sk": "Tvorba a zúčtovanie opravných položiek",
+    "en": "Creation and release of impairments"
+   }
+  },
+  {
+   "number": "561",
+   "type": "Expense",
+   "names": {
+    "sk": "Predané cenné papiere a podiely",
+    "en": "Securities and interests sold"
+   }
+  },
+  {
+   "number": "562",
+   "type": "Expense",
+   "names": {
+    "sk": "Úroky",
+    "en": "Interest expense"
+   }
+  },
+  {
+   "number": "563",
+   "type": "Expense",
+   "names": {
+    "sk": "Kurzové straty",
+    "en": "Foreign exchange losses"
+   }
+  },
+  {
+   "number": "564",
+   "type": "Expense",
+   "names": {
+    "sk": "Náklady na precenenie cenných papierov",
+    "en": "Revaluation losses on securities"
+   }
+  },
+  {
+   "number": "565",
+   "type": "Expense",
+   "names": {
+    "sk": "Náklady na krátkodobý finančný majetok",
+    "en": "Expenses on short-term financial assets"
+   }
+  },
+  {
+   "number": "566",
+   "type": "Expense",
+   "names": {
+    "sk": "Náklady na dlhodobý finančný majetok",
+    "en": "Expenses on long-term financial assets"
+   }
+  },
+  {
+   "number": "567",
+   "type": "Expense",
+   "names": {
+    "sk": "Náklady na derivátové operácie",
+    "en": "Derivative expenses"
+   }
+  },
+  {
+   "number": "568",
+   "type": "Expense",
+   "names": {
+    "sk": "Ostatné finančné náklady",
+    "en": "Other financial expenses"
+   }
+  },
+  {
+   "number": "569",
+   "type": "Expense",
+   "names": {
+    "sk": "Manká a škody na finančnom majetku",
+    "en": "Shortages and damage to financial assets"
+   }
+  },
+  {
+   "number": "574",
+   "type": "Expense",
+   "names": {
+    "sk": "Tvorba a zúčtovanie finančných rezerv",
+    "en": "Creation and release of financial provisions"
+   }
+  },
+  {
+   "number": "579",
+   "type": "Expense",
+   "names": {
+    "sk": "Tvorba a zúčtovanie opravných položiek k finančným nákladom",
+    "en": "Creation and release of financial impairments"
+   }
+  },
+  {
+   "number": "591",
+   "type": "Expense",
+   "names": {
+    "sk": "Splatná daň z príjmov",
+    "en": "Current income tax"
+   }
+  },
+  {
+   "number": "592",
+   "type": "Expense",
+   "names": {
+    "sk": "Odložená daň z príjmov",
+    "en": "Deferred income tax"
+   }
+  },
+  {
+   "number": "595",
+   "type": "Expense",
+   "names": {
+    "sk": "Dodatočné odvody dane z príjmov",
+    "en": "Additional income tax payments"
+   }
+  },
+  {
+   "number": "597",
+   "type": "Expense",
+   "names": {
+    "sk": "Prevod podielu na výsledku hospodárenia spoločníkom",
+    "en": "Transfer of profit share to partners"
+   }
+  },
+  {
+   "number": "601",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby za vlastné výrobky",
+    "en": "Sales of own products"
+   }
+  },
+  {
+   "number": "602",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby z predaja služieb",
+    "en": "Sales of services"
+   }
+  },
+  {
+   "number": "604",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby za tovar",
+    "en": "Sales of goods"
+   }
+  },
+  {
+   "number": "607",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby z nehnuteľnosti na predaj",
+    "en": "Sales of property held for sale"
+   }
+  },
+  {
+   "number": "611",
+   "type": "Revenue",
+   "names": {
+    "sk": "Zmena stavu nedokončenej výroby",
+    "en": "Change in work in progress"
+   }
+  },
+  {
+   "number": "612",
+   "type": "Revenue",
+   "names": {
+    "sk": "Zmena stavu polotovarov vlastnej výroby",
+    "en": "Change in semi-finished products"
+   }
+  },
+  {
+   "number": "613",
+   "type": "Revenue",
+   "names": {
+    "sk": "Zmena stavu výrobkov",
+    "en": "Change in finished products"
+   }
+  },
+  {
+   "number": "614",
+   "type": "Revenue",
+   "names": {
+    "sk": "Zmena stavu zvierat",
+    "en": "Change in animals"
+   }
+  },
+  {
+   "number": "621",
+   "type": "Revenue",
+   "names": {
+    "sk": "Aktivácia materiálu a tovaru",
+    "en": "Own work capitalised – material and goods"
+   }
+  },
+  {
+   "number": "622",
+   "type": "Revenue",
+   "names": {
+    "sk": "Aktivácia vnútroorganizačných služieb",
+    "en": "Own work capitalised – internal services"
+   }
+  },
+  {
+   "number": "623",
+   "type": "Revenue",
+   "names": {
+    "sk": "Aktivácia dlhodobého nehmotného majetku",
+    "en": "Own work capitalised – intangible assets"
+   }
+  },
+  {
+   "number": "624",
+   "type": "Revenue",
+   "names": {
+    "sk": "Aktivácia dlhodobého hmotného majetku",
+    "en": "Own work capitalised – tangible assets"
+   }
+  },
+  {
+   "number": "641",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby z predaja dlhodobého nehmotného majetku a dlhodobého hmotného majetku",
+    "en": "Proceeds from sale of fixed assets"
+   }
+  },
+  {
+   "number": "642",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby z predaja materiálu",
+    "en": "Proceeds from sale of material"
+   }
+  },
+  {
+   "number": "644",
+   "type": "Revenue",
+   "names": {
+    "sk": "Zmluvné pokuty, penále a úroky z omeškania",
+    "en": "Contractual penalties and default interest received"
+   }
+  },
+  {
+   "number": "645",
+   "type": "Revenue",
+   "names": {
+    "sk": "Ostatné pokuty, penále a úroky z omeškania",
+    "en": "Other fines, penalties and default interest received"
+   }
+  },
+  {
+   "number": "646",
+   "type": "Revenue",
+   "names": {
+    "sk": "Výnosy z odpísaných pohľadávok",
+    "en": "Recoveries of written-off receivables"
+   }
+  },
+  {
+   "number": "648",
+   "type": "Revenue",
+   "names": {
+    "sk": "Ostatné výnosy z hospodárskej činnosti",
+    "en": "Other operating income"
+   }
+  },
+  {
+   "number": "661",
+   "type": "Revenue",
+   "names": {
+    "sk": "Tržby z predaja cenných papierov a podielov",
+    "en": "Proceeds from sale of securities and interests"
+   }
+  },
+  {
+   "number": "662",
+   "type": "Revenue",
+   "names": {
+    "sk": "Úroky",
+    "en": "Interest income"
+   }
+  },
+  {
+   "number": "663",
+   "type": "Revenue",
+   "names": {
+    "sk": "Kurzové zisky",
+    "en": "Foreign exchange gains"
+   }
+  },
+  {
+   "number": "664",
+   "type": "Revenue",
+   "names": {
+    "sk": "Výnosy z precenenia cenných papierov",
+    "en": "Revaluation gains on securities"
+   }
+  },
+  {
+   "number": "665",
+   "type": "Revenue",
+   "names": {
+    "sk": "Výnosy z dlhodobého finančného majetku",
+    "en": "Income from long-term financial assets"
+   }
+  },
+  {
+   "number": "666",
+   "type": "Revenue",
+   "names": {
+    "sk": "Výnosy z krátkodobého finančného majetku",
+    "en": "Income from short-term financial assets"
+   }
+  },
+  {
+   "number": "667",
+   "type": "Revenue",
+   "names": {
+    "sk": "Výnosy z derivátových operácií",
+    "en": "Derivative income"
+   }
+  },
+  {
+   "number": "668",
+   "type": "Revenue",
+   "names": {
+    "sk": "Ostatné finančné výnosy",
+    "en": "Other financial income"
+   }
+  },
+  {
+   "number": "701",
+   "type": "Closing",
+   "names": {
+    "sk": "Začiatočný účet súvahový",
+    "en": "Opening balance account"
+   }
+  },
+  {
+   "number": "702",
+   "type": "Closing",
+   "names": {
+    "sk": "Konečný účet súvahový",
+    "en": "Closing balance account"
+   }
+  },
+  {
+   "number": "710",
+   "type": "Closing",
+   "names": {
+    "sk": "Účet ziskov a strát",
+    "en": "Profit and loss account"
+   }
+  }
+ ]
+}

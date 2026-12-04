@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@erp/ui/theme.css";
+
+/* Tailwind scans the workspace packages for class names too. */
+@source "../../../../packages";
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}

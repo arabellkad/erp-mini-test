@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ErpMini.Accounting.Application\ErpMini.Accounting.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\ErpMini.Infrastructure\ErpMini.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Seed/chart-of-accounts.json" LogicalName="chart-of-accounts.json" />
+  </ItemGroup>
+
+</Project>

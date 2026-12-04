@@ -1,0 +1,40 @@
+{
+  "shell": {
+    "navigation": "Navigácia",
+    "home": "Prehľad",
+    "menu": "Menu",
+    "company": "Firma",
+    "newCompany": "Nová firma",
+    "signOut": "Odhlásiť"
+  },
+  "home": {
+    "noCompany": "Zatiaľ nemáte žiadnu firmu.",
+    "noCompanyHint": "Založte firmu (účtovnú jednotku), v ktorej budete účtovať."
+  },
+  "login": {
+    "title": "Prihlásenie",
+    "registerTitle": "Registrácia",
+    "subtitle": "ERP Mini – podvojné účtovníctvo",
+    "email": "E-mail",
+    "password": "Heslo",
+    "passwordHint": "Aspoň 8 znakov, veľké a malé písmeno a číslica.",
+    "displayName": "Meno",
+    "submit": "Prihlásiť sa",
+    "register": "Zaregistrovať sa",
+    "noAccount": "Nemáte účet? Zaregistrujte sa",
+    "haveAccount": "Máte účet? Prihláste sa"
+  },
+  "company": {
+    "newTitle": "Nová firma",
+    "newDescription": "Údaje účtovnej jednotky. Stanete sa jej prvým používateľom.",
+    "fields": {
+      "name": "Obchodné meno",
+      "ico": "IČO",
+      "dic": "DIČ",
+      "icDph": "IČ DPH",
+      "street": "Ulica a číslo",
+      "city": "Obec",
+      "postalCode": "PSČ"
+    }
+  }
+}

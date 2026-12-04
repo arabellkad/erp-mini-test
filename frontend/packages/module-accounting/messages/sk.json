@@ -1,0 +1,233 @@
+{
+  "accounting": {
+    "nav": {
+      "module": "Účtovníctvo",
+      "journal": "Účtovný denník",
+      "chart": "Účtový rozvrh",
+      "reports": "Zostavy",
+      "fiscalYears": "Účtovné obdobia",
+      "closing": "Uzávierka"
+    },
+    "fiscalYear": {
+      "label": "Obdobie",
+      "title": "Účtovné obdobia",
+      "description": "Účtovné obdobia firmy a ich mesiace. Uzamknutý mesiac nepovoľuje účtovanie.",
+      "new": "Nové účtovné obdobie",
+      "start": "Začiatok",
+      "end": "Koniec",
+      "chartHint": "Účtový rozvrh sa prevezme z predchádzajúceho obdobia, pri prvom období zo štandardnej účtovej osnovy.",
+      "empty": "Zatiaľ nemáte žiadne účtovné obdobie.",
+      "emptyHint": "Založte prvé obdobie formulárom vyššie.",
+      "select": "Vybrať",
+      "selected": "Vybrané",
+      "status": {
+        "open": "Otvorené",
+        "closed": "Uzavreté"
+      }
+    },
+    "period": {
+      "lock": "Uzamknúť mesiac",
+      "unlock": "Odomknúť mesiac",
+      "locked": "Uzamknutý",
+      "open": "Otvorený"
+    },
+    "chart": {
+      "title": "Účtový rozvrh",
+      "description": "Syntetické účty podľa účtovej osnovy a vaše analytické účty.",
+      "class": "Účtová trieda",
+      "allClasses": "Všetky",
+      "search": "Číslo alebo názov účtu",
+      "showInactive": "Zobraziť neaktívne",
+      "newAccount": "Nový účet",
+      "newAccountHint": "Analytický účet = syntetický účet + 1 až 6 číslic (napr. 221001). Trojmiestne číslo, ktoré v osnove nie je, vytvorí vlastný syntetický účet (napr. podsúvahový).",
+      "classes": {
+        "0": "Dlhodobý majetok",
+        "1": "Zásoby",
+        "2": "Finančné účty",
+        "3": "Zúčtovacie vzťahy",
+        "4": "Kapitálové účty a dlhodobé záväzky",
+        "5": "Náklady",
+        "6": "Výnosy",
+        "7": "Závierkové a podsúvahové účty",
+        "8": "Vnútroorganizačné účty",
+        "9": "Vnútroorganizačné účty"
+      }
+    },
+    "account": {
+      "number": "Účet",
+      "name": "Názov",
+      "type": "Druh",
+      "tax": "Daňový",
+      "status": "Stav",
+      "taxable": "Daňový",
+      "nonTaxable": "Nedaňový",
+      "inactive": "Neaktívny",
+      "hasAnalytics": "Má analytiku",
+      "deactivate": "Deaktivovať",
+      "activate": "Aktivovať",
+      "types": {
+        "asset": "Aktívny súvahový",
+        "liability": "Pasívny súvahový",
+        "expense": "Nákladový",
+        "revenue": "Výnosový",
+        "closing": "Závierkový",
+        "offBalance": "Podsúvahový"
+      }
+    },
+    "journal": {
+      "title": "Účtovný denník",
+      "description": "Účtovné doklady a zápisy vybraného obdobia.",
+      "new": "Nový zápis",
+      "searchPlaceholder": "Číslo dokladu alebo popis",
+      "allStatuses": "Všetky stavy",
+      "allTypes": "Všetky typy dokladov",
+      "empty": "V tomto období zatiaľ nie sú žiadne zápisy.",
+      "count": "{count, plural, one {# zápis} few {# zápisy} other {# zápisov}}"
+    },
+    "entry": {
+      "status": "Stav",
+      "statuses": {
+        "draft": "Rozpracovaný",
+        "posted": "Zaúčtovaný"
+      },
+      "kinds": {
+        "regular": "Bežný",
+        "reversal": "Storno",
+        "closing": "Uzávierka",
+        "opening": "Otvorenie"
+      },
+      "documentType": "Typ dokladu",
+      "documentDate": "Dátum dokladu",
+      "accountingDate": "Dátum účtovania",
+      "number": "Číslo dokladu",
+      "noNumber": "(koncept)",
+      "description": "Popis",
+      "amount": "Suma",
+      "reversed": "Stornovaný",
+      "editDraft": "Úprava konceptu",
+      "editorHint": "Má dať (MD) a Dal (D) musia byť v rovnováhe. Číslo dokladu sa pridelí pri zaúčtovaní.",
+      "account": "Účet",
+      "debit": "MD",
+      "credit": "D",
+      "lineText": "Text",
+      "notPostable": "Na tento účet nemožno účtovať (použite analytický účet).",
+      "unknownAccount": "Účet neexistuje.",
+      "removeLine": "Odstrániť riadok",
+      "addLine": "Pridať riadok",
+      "balanced": "MD = D",
+      "difference": "Rozdiel {amount}",
+      "deleteDraft": "Zmazať koncept",
+      "saveDraft": "Uložiť koncept",
+      "post": "Zaúčtovať",
+      "showOriginal": "Pôvodný doklad",
+      "showReversal": "Storno doklad",
+      "externalReference": "Zdroj",
+      "reverseTitle": "Stornovať doklad",
+      "reverseHint": "Vytvorí sa opravný zápis s rovnakými účtami a zápornými sumami (červené storno).",
+      "reverse": "Stornovať",
+      "confirmReverse": "Áno, stornovať"
+    },
+    "reports": {
+      "title": "Zostavy",
+      "description": "Obratová predvaha, hlavná kniha, karta účtu a účtovný denník.",
+      "trialBalance": {
+        "title": "Obratová predvaha",
+        "hint": "Počiatočný stav obsahuje otváracie zápisy (doklady OT). Zápisy uzávierky sú skryté, kým ich nezapnete."
+      },
+      "generalLedger": {
+        "title": "Hlavná kniha"
+      },
+      "accountCard": {
+        "title": "Karta účtu",
+        "choose": "Vyberte účet"
+      },
+      "journal": {
+        "title": "Denník"
+      },
+      "fromPeriod": "Od",
+      "toPeriod": "Do",
+      "level": "Úroveň",
+      "synthetic": "Syntetické účty",
+      "analytic": "Analytické účty",
+      "includeClosing": "Vrátane uzávierky",
+      "opening": "Počiatočný stav",
+      "turnover": "Obraty",
+      "closing": "Konečný stav",
+      "period": "Obdobie",
+      "balance": "Zostatok",
+      "from": "Od dátumu",
+      "to": "Do dátumu"
+    },
+    "closing": {
+      "title": "Ročná uzávierka",
+      "description": "Uzavretie výsledkových a súvahových účtov a otvorenie účtov v ďalšom období.",
+      "closedInfo": "Obdobie {year} je uzavreté.",
+      "reopenHint": "Opätovné otvorenie zmaže zápisy uzávierky aj otváracie zápisy v nasledujúcom období. Mesiace zostanú uzamknuté.",
+      "reopen": "Znovu otvoriť",
+      "confirmReopen": "Áno, otvoriť obdobie",
+      "checkDrafts": "Koncepty",
+      "noDrafts": "Žiadne rozpracované zápisy.",
+      "drafts": "{count, plural, one {# rozpracovaný zápis – zaúčtujte ho alebo zmažte} few {# rozpracované zápisy – zaúčtujte ich alebo zmažte} other {# rozpracovaných zápisov – zaúčtujte ich alebo zmažte}}",
+      "checkPeriods": "Mesiace",
+      "allLocked": "Všetky mesiace sú uzamknuté.",
+      "willLock": "{count, plural, one {# otvorený mesiac sa uzamkne} few {# otvorené mesiace sa uzamknú} other {# otvorených mesiacov sa uzamkne}}.",
+      "checkNextYear": "Nasledujúce obdobie",
+      "nextYearExists": "Počiatočné stavy sa zaúčtujú do existujúceho obdobia.",
+      "nextYearCreated": "Nasledujúce obdobie sa vytvorí automaticky.",
+      "profit": "Zisk",
+      "loss": "Strata",
+      "entriesPreview": "Zápisy, ktoré sa vytvoria",
+      "confirmText": "Uzávierka zaúčtuje zápisy vyššie, uzamkne všetky mesiace a uzavrie obdobie {year}.",
+      "close": "Uzavrieť obdobie",
+      "confirmClose": "Áno, uzavrieť {year}",
+      "done": "Obdobie je uzavreté a ďalšie obdobie otvorené."
+    }
+  },
+  "errors": {
+    "accounting": {
+      "fiscal_year": {
+        "not_found": "Účtovné obdobie neexistuje.",
+        "invalid_range": "Obdobie musí začínať prvým a končiť posledným dňom mesiaca a trvať 1 až 15 mesiacov.",
+        "overlaps": "Obdobie sa prekrýva s existujúcim obdobím.",
+        "closed": "Účtovné obdobie je uzavreté.",
+        "not_closed": "Účtovné obdobie nie je uzavreté.",
+        "previous_not_closed": "Najprv uzavrite predchádzajúce obdobie.",
+        "next_closed": "Nasledujúce obdobie je uzavreté; najprv ho otvorte.",
+        "has_drafts": "V období sú rozpracované zápisy. Zaúčtujte ich alebo zmažte.",
+        "no_chart": "Vyberte zdroj účtového rozvrhu."
+      },
+      "period": {
+        "not_found": "Mesiac neexistuje.",
+        "locked": "Mesiac je uzamknutý.",
+        "date_outside_year": "Dátum účtovania je mimo účtovného obdobia."
+      },
+      "account": {
+        "not_found": "Účet neexistuje.",
+        "invalid_number": "Analytický účet = trojmiestny syntetický účet + 1 až 6 číslic.",
+        "duplicate_number": "Účet s týmto číslom už existuje.",
+        "inactive": "Účet je neaktívny.",
+        "not_postable": "Na syntetický účet s analytikou nemožno účtovať.",
+        "synthetic_immutable": "Syntetický účet nemožno meniť.",
+        "in_use": "Na účet sa už účtovalo; namiesto zmazania ho deaktivujte.",
+        "closing_account_missing": "Na uzávierku sú potrebné účty 701, 702, 710 a 431.",
+        "name_required": "Zadajte názov účtu."
+      },
+      "entry": {
+        "not_found": "Zápis neexistuje.",
+        "not_draft": "Meniť a mazať možno len rozpracované zápisy.",
+        "too_few_lines": "Zápis potrebuje aspoň dva riadky.",
+        "unbalanced": "Strany MD a D nie sú v rovnováhe.",
+        "zero_total": "Suma zápisu nesmie byť nulová.",
+        "invalid_line": "Každý riadok musí mať sumu práve na jednej strane (MD alebo D).",
+        "invalid_amount": "Sumy môžu mať najviac dve desatinné miesta.",
+        "not_reversible": "Stornovať možno len zaúčtovaný, ešte nestornovaný bežný zápis.",
+        "system": "Zápisy uzávierky a otvorenia spravuje ročná uzávierka."
+      },
+      "number_series": {
+        "not_found": "Pre tento typ dokladu neexistuje číselný rad.",
+        "duplicate": "Číselný rad pre tento typ dokladu už existuje.",
+        "invalid_code": "Kód typu dokladu má 1 až 10 veľkých písmen alebo číslic."
+      }
+    }
+  }
+}
