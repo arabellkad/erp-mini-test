@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DateField } from "../components/DateField";
 import { useLocale, useTranslations } from "next-intl";
 import { formatDate } from "@erp/i18n";
 import { Alert, Badge, Button, Card, CardBody, EmptyState, Field, Input, PageHeader, Spinner } from "@erp/ui";
@@ -48,10 +49,10 @@ export function FiscalYearsPage() {
             }}
           >
             <Field label={t("fiscalYear.start")} htmlFor="fy-start">
-              <Input id="fy-start" type="date" required value={values.start} onChange={(e) => setForm({ ...values, start: e.target.value })} />
+              <DateField id="fy-start" required value={values.start} onChange={(v) => setForm({ ...values, start: v })} />
             </Field>
             <Field label={t("fiscalYear.end")} htmlFor="fy-end">
-              <Input id="fy-end" type="date" required value={values.end} onChange={(e) => setForm({ ...values, end: e.target.value })} />
+              <DateField id="fy-end" required value={values.end} onChange={(v) => setForm({ ...values, end: v })} />
             </Field>
             <Button type="submit" disabled={create.isPending}>{tc("create")}</Button>
           </form>

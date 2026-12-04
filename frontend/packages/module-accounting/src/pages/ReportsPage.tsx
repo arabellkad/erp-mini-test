@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { DateField } from "../components/DateField";
 import { useLocale, useTranslations } from "next-intl";
 import type { FiscalYear } from "@erp/api-client";
 import { formatAmount, formatAmountOrBlank, formatDate } from "@erp/i18n";
@@ -240,10 +241,10 @@ function AccountCardReport({ year }: { year: FiscalYear }) {
           <option value="">{t("reports.accountCard.choose")}</option>
           {(accounts ?? []).map((a) => <option key={a.id} value={a.number}>{a.number} – {a.name}</option>)}
         </Select>
-        <Input type="date" className="w-auto" value={q.from} min={year.startDate} max={year.endDate}
-          aria-label={t("reports.from")} onChange={(e) => setQ({ ...q, from: e.target.value })} />
-        <Input type="date" className="w-auto" value={q.to} min={year.startDate} max={year.endDate}
-          aria-label={t("reports.to")} onChange={(e) => setQ({ ...q, to: e.target.value })} />
+        <DateField className="w-auto" value={q.from} min={year.startDate} max={year.endDate}
+          aria-label={t("reports.from")} onChange={(v) => setQ({ ...q, from: v })} />
+        <DateField className="w-auto" value={q.to} min={year.startDate} max={year.endDate}
+          aria-label={t("reports.to")} onChange={(v) => setQ({ ...q, to: v })} />
       </Toolbar>
       {!q.accountNumber ? <EmptyState title={t("reports.accountCard.choose")} /> : <ReportState isLoading={isLoading} error={error} />}
       {data ? (
@@ -302,10 +303,10 @@ function JournalReport({ year }: { year: FiscalYear }) {
   return (
     <>
       <Toolbar csv={csvUrl("journal", { fiscalYearId: year.id, from: q.from, to: q.to })}>
-        <Input type="date" className="w-auto" value={q.from} min={year.startDate} max={year.endDate}
-          aria-label={t("reports.from")} onChange={(e) => setQ({ ...q, from: e.target.value })} />
-        <Input type="date" className="w-auto" value={q.to} min={year.startDate} max={year.endDate}
-          aria-label={t("reports.to")} onChange={(e) => setQ({ ...q, to: e.target.value })} />
+        <DateField className="w-auto" value={q.from} min={year.startDate} max={year.endDate}
+          aria-label={t("reports.from")} onChange={(v) => setQ({ ...q, from: v })} />
+        <DateField className="w-auto" value={q.to} min={year.startDate} max={year.endDate}
+          aria-label={t("reports.to")} onChange={(v) => setQ({ ...q, to: v })} />
       </Toolbar>
       <ReportState isLoading={isLoading} error={error} />
       {data ? (

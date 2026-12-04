@@ -17,6 +17,9 @@
     "total": "Total",
     "exportCsv": "Export CSV",
     "language": "Language",
+    "pickDate": "Choose date",
+    "invalidDate": "Enter the date as {format}.",
+    "dateOutOfRange": "Enter a date from {from} to {to}.",
     "noData": "No data"
   },
   "errors": {

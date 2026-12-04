@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { DateField } from "../components/DateField";
 import { useLocale, useTranslations } from "next-intl";
 import type { Account, JournalEntry, JournalEntryRequest } from "@erp/api-client";
 import { formatAmount, formatAmountOrBlank, formatDate, parseAmount } from "@erp/i18n";
@@ -131,13 +132,13 @@ function EntryEditor({ entry }: { entry?: JournalEntry }) {
               </Select>
             </Field>
             <Field label={t("entry.documentDate")} htmlFor="e-docdate">
-              <Input id="e-docdate" type="date" required value={header.documentDate}
-                onChange={(e) => setHeader({ ...header, documentDate: e.target.value })} />
+              <DateField id="e-docdate" required value={header.documentDate}
+                onChange={(v) => setHeader({ ...header, documentDate: v })} />
             </Field>
             <Field label={t("entry.accountingDate")} htmlFor="e-accdate">
-              <Input id="e-accdate" type="date" required value={header.accountingDate}
+              <DateField id="e-accdate" required value={header.accountingDate}
                 min={year?.startDate} max={year?.endDate}
-                onChange={(e) => setHeader({ ...header, accountingDate: e.target.value })} />
+                onChange={(v) => setHeader({ ...header, accountingDate: v })} />
             </Field>
             <Field label={t("entry.description")} htmlFor="e-desc">
               <Input id="e-desc" required maxLength={500} value={header.description}
@@ -318,8 +319,8 @@ function PostedEntryView({ entry }: { entry: JournalEntry }) {
             <p className="mb-4 mt-1 text-sm text-fg-muted">{t("entry.reverseHint")}</p>
             <div className="flex flex-wrap items-end gap-3">
               <Field label={t("entry.accountingDate")} htmlFor="rev-date">
-                <Input id="rev-date" type="date" value={reverseDate} min={year?.startDate} max={year?.endDate}
-                  onChange={(e) => setReverseDate(e.target.value)} />
+                <DateField id="rev-date" value={reverseDate} min={year?.startDate} max={year?.endDate}
+                  onChange={(v) => setReverseDate(v)} />
               </Field>
               {!asking ? (
                 <Button variant="secondary" onClick={() => setAsking(true)}>{t("entry.reverse")}</Button>

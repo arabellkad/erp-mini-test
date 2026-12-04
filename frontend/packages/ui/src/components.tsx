@@ -185,3 +185,113 @@ export function ConfirmButton({ label, confirmLabel, cancelLabel, onConfirm, var
     </span>
   );
 }
+
+export interface DateInputProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "min" | "max"> {
+  /** ISO date (yyyy-mm-dd), or "" when empty. */
+  value: string;
+  onChange: (isoDate: string) => void;
+  min?: string;
+  max?: string;
+  /** Shows an ISO date in the user's language. */
+  format: (isoDate: string) => string;
+  /** Parses typed text to an ISO date; "" for empty, null if invalid. */
+  parse: (text: string) => string | null;
+  pickLabel: string;
+  invalidMessage: string;
+  outOfRangeMessage?: string;
+}
+
+/**
+ * Date field that shows and accepts dates in the user's language (dd.mm.rrrr in Slovak).
+ * A native `<input type="date">` would use the browser's or OS's format instead, so it is kept
+ * hidden and only used for its calendar popup.
+ */
+export function DateInput({
+  value, onChange, min, max, format, parse, pickLabel, invalidMessage, outOfRangeMessage,
+  className, onBlur, disabled, ...rest
+}: DateInputProps) {
+  const [draft, setDraft] = React.useState<string | null>(null);
+  const textRef = React.useRef<HTMLInputElement>(null);
+  const pickerRef = React.useRef<HTMLInputElement>(null);
+
+  const check = (text: string): { iso: string | null; error: string } => {
+    const iso = parse(text);
+    if (iso === null) return { iso: null, error: invalidMessage };
+    if (iso && ((min && iso < min) || (max && iso > max))) return { iso: null, error: outOfRangeMessage ?? invalidMessage };
+    return { iso, error: "" };
+  };
+
+  const type = (text: string) => {
+    setDraft(text);
+    const { iso, error } = check(text);
+    textRef.current?.setCustomValidity(error);
+    if (iso !== null && iso !== value) onChange(iso);
+  };
+
+  const pick = (iso: string) => {
+    setDraft(null);
+    textRef.current?.setCustomValidity("");
+    onChange(iso);
+  };
+
+  const openPicker = () => {
+    const picker = pickerRef.current;
+    if (!picker) return;
+    try {
+      picker.showPicker();
+    } catch {
+      picker.focus();
+      picker.click();
+    }
+  };
+
+  const invalid = draft !== null && check(draft).iso === null;
+
+  return (
+    <div className={cn("relative w-full", className)}>
+      <input
+        ref={textRef}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        disabled={disabled}
+        className={cn(fieldClass, "pr-10")}
+        value={draft ?? (value ? format(value) : "")}
+        aria-invalid={invalid || undefined}
+        onChange={(e) => type(e.target.value)}
+        onBlur={(e) => {
+          // Show the typed date in the canonical form (4.12.26 → 04.12.2026).
+          if (draft !== null && check(draft).iso !== null) setDraft(null);
+          onBlur?.(e);
+        }}
+        {...rest}
+      />
+      <button
+        type="button"
+        tabIndex={-1}
+        disabled={disabled}
+        title={pickLabel}
+        aria-label={pickLabel}
+        onClick={openPicker}
+        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-md text-fg-muted hover:text-fg disabled:opacity-50"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M3 10h18M8 3v4M16 3v4" />
+        </svg>
+      </button>
+      <input
+        ref={pickerRef}
+        type="date"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 h-px w-px opacity-0"
+        value={value}
+        min={min}
+        max={max}
+        onChange={(e) => pick(e.target.value)}
+      />
+    </div>
+  );
+}

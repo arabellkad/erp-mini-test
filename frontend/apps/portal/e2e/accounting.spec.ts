@@ -18,14 +18,16 @@ test("register → company → fiscal year → post entry → trial balance", as
   await page.getByRole("button", { name: "Vytvoriť" }).click();
 
   await expect(page).toHaveURL(/accounting\/fiscal-years/);
-  await page.getByLabel("Začiatok").fill("2026-01-01");
-  await page.getByLabel("Koniec").fill("2026-12-31");
+  await page.getByLabel("Začiatok").fill("1.1.2026");
+  await page.getByLabel("Koniec").fill("31.12.2026");
   await page.getByRole("button", { name: "Vytvoriť" }).click();
   await expect(page.getByRole("heading", { name: "2026" })).toBeVisible();
 
   await page.goto("/sk/accounting/journal/new");
-  await page.getByLabel("Dátum dokladu").fill("2026-03-10");
-  await page.getByLabel("Dátum účtovania").fill("2026-03-10");
+  await page.getByLabel("Dátum dokladu").fill("10.3.2026");
+  await page.getByLabel("Dátum účtovania").fill("10.3.26");
+  await page.getByLabel("Popis").focus();
+  await expect(page.getByLabel("Dátum účtovania")).toHaveValue("10.03.2026");
   await page.getByLabel("Popis").fill("Faktúra za služby");
   await page.getByLabel("Účet 1").fill("311");
   await page.getByLabel("MD 1").fill("1 200,00");
@@ -39,6 +41,7 @@ test("register → company → fiscal year → post entry → trial balance", as
   await page.getByRole("button", { name: "Zaúčtovať" }).click();
 
   await expect(page.getByRole("heading", { name: /ID2600001/ })).toBeVisible();
+  await expect(page.getByText("10.03.2026").first()).toBeVisible();
 
   await page.goto("/sk/accounting/reports");
   const row = page.getByRole("row", { name: /311 Odberatelia/ });

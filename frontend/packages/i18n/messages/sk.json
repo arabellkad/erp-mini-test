@@ -17,6 +17,9 @@
     "total": "Spolu",
     "exportCsv": "Export CSV",
     "language": "Jazyk",
+    "pickDate": "Vybrať dátum",
+    "invalidDate": "Zadajte dátum v tvare {format}.",
+    "dateOutOfRange": "Zadajte dátum od {from} do {to}.",
     "noData": "Žiadne údaje"
   },
   "errors": {
