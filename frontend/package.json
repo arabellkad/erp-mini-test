@@ -1,7 +1,7 @@
 {
   "name": "erp-mini-frontend",
   "private": true,
-  "packageManager": "pnpm@10.25.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
