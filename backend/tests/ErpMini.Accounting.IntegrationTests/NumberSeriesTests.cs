@@ -135,4 +135,68 @@ public sealed class NumberSeriesTests(ApiFactory factory)
         // Series without documents keep their values.
         all.Where(s => s.Id != series.Id).ShouldAllBe(s => s.LastNumber == 0 && s.NextNumber == 1);
     }
+
+    [Fact]
+    public async Task Duplicate_prefix_cleanup_finds_free_names_even_when_the_obvious_one_is_taken()
+    {
+        var (http, companyId) = await factory.NewTenantAsync("Duplicity s.r.o.");
+        var year = await Read<FiscalYearDto>(await http.PostAsJsonAsync("/api/accounting/fiscal-years",
+            new CreateFiscalYearRequest(new DateOnly(2026, 1, 1), new DateOnly(2026, 12, 31), null, null)));
+
+        await using var connection = new Npgsql.NpgsqlConnection(factory.ConnectionString);
+        await connection.OpenAsync();
+        await using var transaction = await connection.BeginTransactionAsync();
+
+        async Task Run(string sql)
+        {
+            await using var command = new Npgsql.NpgsqlCommand(sql, connection, transaction);
+            command.Parameters.AddWithValue("company", companyId);
+            command.Parameters.AddWithValue("year", year.Id);
+            await command.ExecuteNonQueryAsync();
+        }
+
+        // The database as before the migration: no unique prefix index, duplicates present.
+        await Run("DROP INDEX accounting.ix_number_series_fiscal_year_id_prefix");
+        const string Twenty = "ABCDEFGHIJKLMNOPQRST";
+        var seeds = new (string Type, string Prefix, int Last)[]
+        {
+            ("X0", "SAME", 5), ("X1", "SAME", 0), ("X2", "SAME", 0),
+            ("Y", "X1-SAME", 0),                         // the obvious new name of X1
+            ("Z", "X2-SAME", 0), ("W", "X2-SAME-2", 0),  // X2's first two candidates
+            ("X3", Twenty, 1), ("X4", Twenty, 0),
+            ("V", "X4-ABCDEFGHIJKLMNOPQ", 0),            // X4's cut-to-20 name
+        };
+        foreach (var (type, prefix, last) in seeds)
+        {
+            await Run($$"""
+                INSERT INTO accounting.number_series (id, company_id, fiscal_year_id, document_type, names, prefix, next_number, padding, last_number)
+                VALUES (gen_random_uuid(), @company, @year, '{{type}}', '{"sk":"{{type}}"}', '{{prefix}}', {{last + 1}}, 5, {{last}})
+                """);
+        }
+
+        await Run(ErpMini.Accounting.Infrastructure.Persistence.Migrations.NumberSeriesUniquePrefix.RenameDuplicatePrefixesSql);
+        await Run("CREATE UNIQUE INDEX ix_number_series_fiscal_year_id_prefix ON accounting.number_series (fiscal_year_id, prefix)");
+
+        var prefixes = new Dictionary<string, string>();
+        await using (var read = new Npgsql.NpgsqlCommand(
+            "SELECT document_type, prefix FROM accounting.number_series WHERE fiscal_year_id = @year", connection, transaction))
+        {
+            read.Parameters.AddWithValue("year", year.Id);
+            await using var reader = await read.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                prefixes[reader.GetString(0)] = reader.GetString(1);
+            }
+        }
+
+        await transaction.RollbackAsync();
+
+        prefixes["X0"].ShouldBe("SAME");                     // most numbers used: keeps the prefix
+        prefixes["X1"].ShouldBe("X1-SAME-2");
+        prefixes["X2"].ShouldBe("X2-SAME-3");
+        prefixes["X3"].ShouldBe(Twenty);
+        prefixes["X4"].ShouldBe("X4-ABCDEFGHIJKLMNO-2");    // cut to stay within 20 characters
+        prefixes.Values.ShouldBeUnique();
+        prefixes.Values.ShouldAllBe(p => p.Length <= 20);
+    }
 }
