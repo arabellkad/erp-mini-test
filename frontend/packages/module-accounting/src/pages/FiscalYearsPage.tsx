@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { DateField } from "../components/DateField";
 import { useLocale, useTranslations } from "next-intl";
-import { formatDate } from "@erp/i18n";
+import { formatDate, formatMonth } from "@erp/i18n";
 import { Alert, Badge, Button, Card, CardBody, EmptyState, Field, Input, PageHeader, Spinner } from "@erp/ui";
 import { useCreateFiscalYear, useErrorMessage, useSetPeriodLock } from "../api";
 import { useAccounting } from "../context";
@@ -83,25 +83,25 @@ export function FiscalYearsPage() {
                   <Badge tone="info">{t("fiscalYear.selected")}</Badge>
                 )}
               </div>
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-6">
                 {y.periods.map((p) => {
                   const locked = p.status === "locked";
                   return (
-                    <li key={p.number} className="flex items-center justify-between gap-2 rounded-md border border-line px-3 py-2 text-sm">
-                      <span>
-                        <span className="font-medium">{String(p.number).padStart(2, "0")}</span>
-                        <span className="ml-1 text-fg-muted">{p.startDate.slice(0, 7)}</span>
+                    <li key={p.number} className="flex flex-col gap-1 rounded-md border border-line px-3 py-2 text-sm">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="font-medium tabular-nums">{String(p.number).padStart(2, "0")}</span>
+                        <button
+                          type="button"
+                          disabled={y.status === "closed" || lock.isPending}
+                          onClick={() => lock.mutate({ yearId: y.id, period: p.number, locked: !locked })}
+                          className="-mr-1.5 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
+                          aria-label={locked ? t("period.unlock") : t("period.lock")}
+                          title={locked ? t("period.unlock") : t("period.lock")}
+                        >
+                          {locked ? <span className="text-warning">🔒 {t("period.locked")}</span> : <span className="text-success">{t("period.open")}</span>}
+                        </button>
                       </span>
-                      <button
-                        type="button"
-                        disabled={y.status === "closed" || lock.isPending}
-                        onClick={() => lock.mutate({ yearId: y.id, period: p.number, locked: !locked })}
-                        className="rounded px-1.5 py-0.5 text-xs font-medium hover:bg-muted disabled:opacity-50"
-                        aria-label={locked ? t("period.unlock") : t("period.lock")}
-                        title={locked ? t("period.unlock") : t("period.lock")}
-                      >
-                        {locked ? <span className="text-warning">🔒 {t("period.locked")}</span> : <span className="text-success">{t("period.open")}</span>}
-                      </button>
+                      <span className="truncate text-fg-muted">{formatMonth(p.startDate, locale)}</span>
                     </li>
                   );
                 })}

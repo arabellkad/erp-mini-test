@@ -72,6 +72,14 @@ export function formatDate(isoDate: string, locale: string): string {
   return order.split("").map((p) => parts[p as keyof typeof parts]).join(separator) + suffix;
 }
 
+/** Month and year of an ISO date in words: "január 2026" in Slovak, "January 2026" in English. */
+export function formatMonth(isoDate: string, locale: string): string {
+  const [y, m] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(Date.UTC(y!, m! - 1, 1)),
+  );
+}
+
 /**
  * Parses a user-typed date in the locale's order ("4.12.2026", "04. 12. 26") or ISO
  * ("2026-12-04"). Any of . / - and spaces separate the parts; a two-digit year means 20yy.
