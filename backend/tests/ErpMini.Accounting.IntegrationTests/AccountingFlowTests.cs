@@ -66,6 +66,13 @@ public sealed class AccountingFlowTests(ApiFactory factory)
         closed.Profit.ShouldBe(700);
         closed.OpeningEntryId.ShouldNotBeNull();
 
+        // The closed year's number series cannot change any more.
+        var closedSeries = (await Read<List<NumberSeriesDto>>(await http.GetAsync($"/api/accounting/fiscal-years/{year.Id}/number-series"))).First();
+        var edit = await http.PutAsJsonAsync($"/api/accounting/number-series/{closedSeries.Id}",
+            new UpdateNumberSeriesRequest(closedSeries.Names, closedSeries.Prefix, closedSeries.NextNumber + 5, closedSeries.Padding));
+        edit.StatusCode.ShouldBe(System.Net.HttpStatusCode.Conflict);
+        (await edit.Content.ReadAsStringAsync()).ShouldContain("accounting.fiscal_year.closed");
+
         // Closing balances of the old year = opening balances of the new one.
         var opening = await Read<TrialBalanceDto>(await http.GetAsync(
             $"/api/accounting/reports/trial-balance?fiscalYearId={closed.NextFiscalYearId}&level=analytic"));

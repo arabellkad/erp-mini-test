@@ -1864,6 +1864,8 @@ export interface components {
             /** Format: int32 */
             nextNumber: number;
             /** Format: int32 */
+            lastNumber: number;
+            /** Format: int32 */
             padding: number;
             nextPreview: string;
         };

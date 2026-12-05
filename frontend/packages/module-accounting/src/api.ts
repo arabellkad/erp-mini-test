@@ -21,7 +21,10 @@ export function useErrorMessage() {
   return (error: unknown): string => {
     if (error instanceof ApiError) {
       const key = `errors.${error.code}`;
-      if (t.has(key)) return t(key);
+      // Details (e.g. lastNumber) fill the message's placeholders; only plain values are passed.
+      const values = Object.fromEntries(Object.entries(error.details ?? {})
+        .filter(([, v]) => typeof v === "string" || typeof v === "number")) as Record<string, string | number>;
+      if (t.has(key)) return t(key, values);
       return error.message || t("errors.generic");
     }
     if (error instanceof TypeError) return t("errors.network");

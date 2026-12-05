@@ -60,6 +60,9 @@
         "not_used": "The VAT ID is not used in this country."
       },
       "country_mismatch": "The company must be from the country the system is set up for."
+    },
+    "conflict": {
+      "duplicate": "A record with the same key already exists. Reload and try again."
     }
   }
 }

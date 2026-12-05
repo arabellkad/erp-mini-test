@@ -60,6 +60,9 @@
         "not_used": "IČ DPH sa v tejto krajine nepoužíva."
       },
       "country_mismatch": "Firma musí byť z krajiny, pre ktorú je systém nastavený."
+    },
+    "conflict": {
+      "duplicate": "Záznam s rovnakým kľúčom už existuje. Načítajte stránku a skúste to znova."
     }
   }
 }

@@ -351,6 +351,10 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("fiscal_year_id");
 
+                    b.Property<int>("LastNumber")
+                        .HasColumnType("integer")
+                        .HasColumnName("last_number");
+
                     b.Property<string>("Names")
                         .IsRequired()
                         .HasColumnType("jsonb")

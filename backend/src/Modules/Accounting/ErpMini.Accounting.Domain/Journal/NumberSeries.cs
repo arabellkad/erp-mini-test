@@ -7,7 +7,12 @@ namespace ErpMini.Accounting.Domain.Journal;
 /// <summary>A document type a fiscal year starts with; the country pack lists them.</summary>
 public sealed record NumberSeriesDefinition(string DocumentType, LocalizedText Names);
 
-/// <summary>Číselný rad: numbers documents of one type within a fiscal year, e.g. ID2600001.</summary>
+/// <summary>
+/// Číselný rad: numbers documents of one type within a fiscal year, e.g. ID2600001. Numbers are
+/// assigned when a document is posted and only ever increase, whatever the document's date: the
+/// next number can be raised but never set to or below <see cref="LastNumber"/>, so no document is
+/// numbered into a gap. Once a number is used, the format (prefix, padding) is fixed.
+/// </summary>
 public sealed partial class NumberSeries : Entity, ITenantOwned
 {
     /// <summary>Document types of year closing; every country pack defines series for them.</summary>
@@ -23,6 +28,9 @@ public sealed partial class NumberSeries : Entity, ITenantOwned
     public string Prefix { get; private set; } = "";
     public int NextNumber { get; private set; } = 1;
     public int Padding { get; private set; } = 5;
+
+    /// <summary>The highest number this series has given to a document; 0 when none yet.</summary>
+    public int LastNumber { get; private set; }
 
     /// <summary>Optimistic concurrency token (PostgreSQL xmin), so two posts never take the same number.</summary>
     public uint Version { get; private set; }
@@ -44,13 +52,23 @@ public sealed partial class NumberSeries : Entity, ITenantOwned
 
     public void Update(LocalizedText names, string prefix, int nextNumber, int padding)
     {
+        padding = Math.Clamp(padding, 1, 10);
+        Guard.Against(nextNumber < 1 || nextNumber <= LastNumber, AccountingErrors.NumberSeries.NumberAlreadyUsed,
+            new Dictionary<string, object?> { ["lastNumber"] = LastNumber });
+        Guard.Against(LastNumber > 0 && (prefix != Prefix || padding != Padding), AccountingErrors.NumberSeries.FormatLocked);
+
         Names = names;
         Prefix = prefix;
-        NextNumber = Math.Max(1, nextNumber);
-        Padding = Math.Clamp(padding, 1, 10);
+        NextNumber = nextNumber;
+        Padding = padding;
     }
 
-    public string Take() => $"{Prefix}{(NextNumber++).ToString().PadLeft(Padding, '0')}";
+    /// <summary>Gives the next number to a document being posted.</summary>
+    public string Take()
+    {
+        LastNumber = NextNumber++;
+        return $"{Prefix}{LastNumber.ToString(System.Globalization.CultureInfo.InvariantCulture).PadLeft(Padding, '0')}";
+    }
 
     [GeneratedRegex("^[A-Z0-9]{1,10}$")]
     private static partial Regex CodePattern();

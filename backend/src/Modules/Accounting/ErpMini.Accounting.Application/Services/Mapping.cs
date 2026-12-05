@@ -53,6 +53,7 @@ internal static class Mapping
         series.Names,
         series.Prefix,
         series.NextNumber,
+        series.LastNumber,
         series.Padding,
         $"{series.Prefix}{series.NextNumber.ToString(CultureInfo.InvariantCulture).PadLeft(series.Padding, '0')}");
 

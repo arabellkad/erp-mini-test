@@ -301,7 +301,10 @@
       "number_series": {
         "not_found": "Pre tento typ dokladu neexistuje číselný rad.",
         "duplicate": "Číselný rad pre tento typ dokladu už existuje.",
-        "invalid_code": "Kód typu dokladu má 1 až 10 veľkých písmen alebo číslic."
+        "invalid_code": "Kód typu dokladu má 1 až 10 veľkých písmen alebo číslic.",
+        "number_already_used": "Nasledujúce číslo musí byť vyššie ako posledné použité číslo ({lastNumber}). Do medzery sa číslovať nedá.",
+        "format_locked": "Predponu a počet číslic nemožno zmeniť, keď už rad očísloval doklad.",
+        "prefix_in_use": "Túto predponu už používa iný číselný rad v účtovnom období."
       },
       "template": {
         "not_found": "Predkontácia neexistuje.",

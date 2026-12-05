@@ -56,6 +56,10 @@ public sealed record UpdateAccountRequest(
 
 // ---------- Number series ----------
 
+/// <summary>
+/// Číselný rad. <see cref="LastNumber"/> is the highest number already given to a document (0: none);
+/// <see cref="NextNumber"/> must stay above it, and the prefix and padding are fixed once it is not 0.
+/// </summary>
 public sealed record NumberSeriesDto(
     Guid Id,
     string DocumentType,
@@ -63,6 +67,7 @@ public sealed record NumberSeriesDto(
     IReadOnlyDictionary<string, string> Names,
     string Prefix,
     int NextNumber,
+    int LastNumber,
     int Padding,
     string NextPreview);
 

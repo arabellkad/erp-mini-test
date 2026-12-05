@@ -22,6 +22,9 @@ public sealed class ErpExceptionHandler(IProblemDetailsService problemDetails) :
             ValidationException validation => FromValidation(validation),
             DbUpdateConcurrencyException => FromError(new Error(
                 "concurrency.conflict", "The record was changed by someone else. Reload and try again.", ErrorKind.Conflict), null),
+            // A unique index caught what the business checks did not (e.g. two concurrent requests).
+            DbUpdateException { InnerException: Npgsql.PostgresException { SqlState: Npgsql.PostgresErrorCodes.UniqueViolation } } =>
+                FromError(new Error("conflict.duplicate", "A record with the same key already exists.", ErrorKind.Conflict), null),
             BadHttpRequestException bad => FromError(new Error("request.invalid", bad.Message), null),
             _ => null,
         };

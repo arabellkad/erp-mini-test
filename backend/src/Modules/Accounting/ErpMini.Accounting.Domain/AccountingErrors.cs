@@ -110,5 +110,12 @@ public static class AccountingErrors
             "A number series for this document type already exists in the fiscal year.", ErrorKind.Conflict);
         public static readonly Error InvalidCode = new("accounting.number_series.invalid_code",
             "Document type codes have 1 to 10 upper-case letters or digits.");
+        public static readonly Error NumberAlreadyUsed = new("accounting.number_series.number_already_used",
+            "The next number must be higher than the last number already used; documents cannot be numbered into a gap.",
+            ErrorKind.Conflict);
+        public static readonly Error FormatLocked = new("accounting.number_series.format_locked",
+            "The prefix and padding cannot change once the series has numbered a document.", ErrorKind.Conflict);
+        public static readonly Error PrefixInUse = new("accounting.number_series.prefix_in_use",
+            "Another number series of the fiscal year already uses this prefix.", ErrorKind.Conflict);
     }
 }
