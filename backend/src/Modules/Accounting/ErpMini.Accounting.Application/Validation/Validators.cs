@@ -1,4 +1,5 @@
 using ErpMini.Accounting.Contracts;
+using ErpMini.Accounting.Domain.Journal;
 using FluentValidation;
 
 namespace ErpMini.Accounting.Application.Validation;
@@ -39,7 +40,9 @@ public sealed class CreateNumberSeriesRequestValidator : AbstractValidator<Creat
     {
         RuleFor(x => x.DocumentType).NotEmpty().Matches("^[A-Z0-9]{1,10}$").WithErrorCode("accounting.number_series.invalid_code");
         RuleFor(x => x.Names).NotEmpty();
-        RuleFor(x => x.Prefix).MaximumLength(20);
+        // Null means the default prefix (document type + year); an explicit prefix must be valid.
+        RuleFor(x => x.Prefix).Must(NumberSeries.IsValidPrefix).When(x => x.Prefix is not null)
+            .WithErrorCode("accounting.number_series.invalid_prefix");
         RuleFor(x => x.Padding).InclusiveBetween(1, 10).When(x => x.Padding is not null);
     }
 }
@@ -49,7 +52,7 @@ public sealed class UpdateNumberSeriesRequestValidator : AbstractValidator<Updat
     public UpdateNumberSeriesRequestValidator()
     {
         RuleFor(x => x.Names).NotEmpty();
-        RuleFor(x => x.Prefix).MaximumLength(20);
+        RuleFor(x => x.Prefix).Must(NumberSeries.IsValidPrefix).WithErrorCode("accounting.number_series.invalid_prefix");
         RuleFor(x => x.NextNumber).GreaterThanOrEqualTo(1);
         RuleFor(x => x.Padding).InclusiveBetween(1, 10);
     }

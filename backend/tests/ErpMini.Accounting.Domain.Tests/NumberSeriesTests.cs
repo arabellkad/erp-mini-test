@@ -70,4 +70,19 @@ public class NumberSeriesTests
     {
         NumberSeries.PrefixesOverlap(a, b).ShouldBe(overlap);
     }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("DF 26")]
+    [InlineData("ABCDEFGHIJKLMNOPQRSTU")]
+    public void Prefix_is_required_without_spaces(string? prefix)
+    {
+        ErrorCode(() => NumberSeries.Create(Guid.NewGuid(), Guid.NewGuid(), "DF", Names, prefix!))
+            .ShouldBe("accounting.number_series.invalid_prefix");
+        var series = NumberSeries.Create(Guid.NewGuid(), Guid.NewGuid(), "DF", Names, "DF26");
+        ErrorCode(() => series.Update(Names, prefix!, 1, 5)).ShouldBe("accounting.number_series.invalid_prefix");
+        series.Prefix.ShouldBe("DF26");
+    }
 }

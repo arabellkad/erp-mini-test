@@ -39,6 +39,7 @@ public sealed partial class NumberSeries : Entity, ITenantOwned
         Guid companyId, Guid fiscalYearId, string documentType, LocalizedText names, string prefix, int padding = 5)
     {
         Guard.Against(!CodePattern().IsMatch(documentType), AccountingErrors.NumberSeries.InvalidCode);
+        Guard.Against(!IsValidPrefix(prefix), AccountingErrors.NumberSeries.InvalidPrefix);
         return new NumberSeries
         {
             CompanyId = companyId,
@@ -53,6 +54,7 @@ public sealed partial class NumberSeries : Entity, ITenantOwned
     public void Update(LocalizedText names, string prefix, int nextNumber, int padding)
     {
         padding = Math.Clamp(padding, 1, 10);
+        Guard.Against(!IsValidPrefix(prefix), AccountingErrors.NumberSeries.InvalidPrefix);
         Guard.Against(nextNumber < 1 || nextNumber <= LastNumber, AccountingErrors.NumberSeries.NumberAlreadyUsed,
             new Dictionary<string, object?> { ["lastNumber"] = LastNumber });
         Guard.Against(LastNumber > 0 && (prefix != Prefix || padding != Padding), AccountingErrors.NumberSeries.FormatLocked);
@@ -62,6 +64,10 @@ public sealed partial class NumberSeries : Entity, ITenantOwned
         NextNumber = nextNumber;
         Padding = padding;
     }
+
+    /// <summary>A prefix is 1 to 20 characters without whitespace (it starts every document number).</summary>
+    public static bool IsValidPrefix(string? prefix) =>
+        !string.IsNullOrEmpty(prefix) && prefix.Length <= 20 && !prefix.Any(char.IsWhiteSpace);
 
     /// <summary>
     /// Whether two prefixes can produce the same document number: one is the other followed only by

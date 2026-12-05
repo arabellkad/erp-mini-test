@@ -54,6 +54,19 @@ public sealed class NumberSeriesTests(ApiFactory factory)
         (await ErrorCode(prefix)).ShouldBe("accounting.number_series.format_locked");
 
         var bank = (await Read<List<NumberSeriesDto>>(await http.GetAsync(seriesUrl))).Single(s => s.DocumentType == "BV");
+
+        // A null or blank prefix is a validation error (400), not a server error, even with other series in the year.
+        foreach (var json in new[] { "null", "\"\"", "\"  \"" })
+        {
+            var blank = await http.PutAsync($"/api/accounting/number-series/{bank.Id}", new StringContent(
+                $$"""{"names":{"sk":"Banka"},"prefix":{{json}},"nextNumber":1,"padding":5}""",
+                System.Text.Encoding.UTF8, "application/json"));
+            blank.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+            (await blank.Content.ReadAsStringAsync()).ShouldContain("accounting.number_series.invalid_prefix");
+        }
+
+        var blankCreate = await http.PostAsJsonAsync(seriesUrl, new CreateNumberSeriesRequest("XX", bank.Names, " ", null));
+        blankCreate.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         var shared = await http.PutAsJsonAsync($"/api/accounting/number-series/{bank.Id}",
             new UpdateNumberSeriesRequest(bank.Names, "ID26", 1, bank.Padding));
         (await ErrorCode(shared)).ShouldBe("accounting.number_series.prefix_in_use");

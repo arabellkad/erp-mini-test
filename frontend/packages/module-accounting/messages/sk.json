@@ -305,7 +305,8 @@
         "number_already_used": "Nasledujúce číslo musí byť vyššie ako posledné použité číslo ({lastNumber}). Do medzery sa číslovať nedá.",
         "format_locked": "Predponu a počet číslic nemožno zmeniť, keď už rad očísloval doklad.",
         "prefix_in_use": "Túto predponu už používa iný číselný rad v účtovnom období.",
-        "prefix_overlaps": "Predpona sa prekrýva s predponou iného radu ({prefix}): čísla dokladov by sa mohli zhodovať."
+        "prefix_overlaps": "Predpona sa prekrýva s predponou iného radu ({prefix}): čísla dokladov by sa mohli zhodovať.",
+        "invalid_prefix": "Predpona je povinná, má najviac 20 znakov a nesmie obsahovať medzery."
       },
       "template": {
         "not_found": "Predkontácia neexistuje.",
