@@ -138,6 +138,60 @@ public sealed record JournalEntrySummaryDto(
 
 public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSize, int TotalCount);
 
+// ---------- Posting templates (predkontácie) ----------
+
+/// <summary>
+/// A template line. <see cref="Side"/> is <c>debit</c> (MD) or <c>credit</c> (D); <see cref="Amount"/> is
+/// <c>total</c>, <c>base</c>, <c>vat</c> or <c>manual</c>.
+/// </summary>
+public sealed record PostingTemplateLineDto(int LineNo, string AccountNumber, string Side, string Amount, string? Text);
+
+/// <summary>Predkontácia. <see cref="Agenda"/> is <c>general</c>, <c>purchaseInvoice</c>, <c>salesInvoice</c>, <c>bank</c> or <c>cash</c>.</summary>
+public sealed record PostingTemplateDto(
+    Guid Id,
+    string Code,
+    string Name,
+    IReadOnlyDictionary<string, string> Names,
+    string Agenda,
+    string? DocumentType,
+    string? Description,
+    decimal? VatRate,
+    bool IsActive,
+    IReadOnlyList<PostingTemplateLineDto> Lines);
+
+public sealed record PostingTemplateLineRequest(string AccountNumber, string Side, string Amount, string? Text);
+
+public sealed record PostingTemplateRequest(
+    string Code,
+    IReadOnlyDictionary<string, string> Names,
+    string Agenda,
+    string? DocumentType,
+    string? Description,
+    decimal? VatRate,
+    bool IsActive,
+    IReadOnlyList<PostingTemplateLineRequest> Lines);
+
+/// <summary>
+/// Applies a template to a document amount: the total with VAT when <see cref="AmountIncludesVat"/>,
+/// else the base. <see cref="VatRate"/> overrides the template's rate for this document.
+/// </summary>
+public sealed record ApplyPostingTemplateRequest(decimal Amount, bool AmountIncludesVat, decimal? VatRate);
+
+/// <summary>
+/// Journal lines produced by a template. Manual lines have zero on both sides and are completed by
+/// the user. <see cref="Description"/> is the template's default entry description, or its name.
+/// </summary>
+public sealed record AppliedPostingTemplateDto(
+    Guid TemplateId,
+    string Code,
+    string? DocumentType,
+    string Description,
+    decimal? VatRate,
+    decimal Base,
+    decimal Vat,
+    decimal Total,
+    IReadOnlyList<JournalLineRequest> Lines);
+
 // ---------- Reports ----------
 
 public sealed record TrialBalanceRow(

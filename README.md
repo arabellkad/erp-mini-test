@@ -43,6 +43,11 @@ The Slovak chart of accounts (účtová osnova) is created for you.
     number series (`ID2600001`).
   - Posted entries are immutable. A correction is a **storno**: the same lines with negative
     amounts (červené storno).
+- **Posting templates** (predkontácie): named posting patterns such as "nákup materiálu:
+  112 základ + 343 DPH / 321 celkom", grouped by agenda (general, received invoices, issued
+  invoices, bank, cash). In a journal entry you pick one, enter the amount with or without VAT,
+  and the lines are filled in with the VAT split. A company gets a standard set of 27 with its
+  first fiscal year, and can edit them or add its own.
 - **Reports**: trial balance (obratová predvaha), general ledger (hlavná kniha), account
   statement (karta účtu) and journal, each with CSV export.
 - **Year closing**:

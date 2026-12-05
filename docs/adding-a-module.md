@@ -19,6 +19,8 @@ Example: `Inventory`.
    `dotnet ef migrations add Initial -p src/Modules/Inventory/ErpMini.Inventory.Infrastructure -s src/Hosts/ErpMini.Host -c InventoryDbContext -o Persistence/Migrations`
 6. To post to accounting, reference `ErpMini.Accounting.Contracts` only, and call
    `IJournalPostingApi.PostAsync` with an `ExternalReference` such as `inventory:receipt/123`.
+   To let users choose how a document is posted, list templates with
+   `IPostingTemplateApi.ListForAgendaAsync` and build the lines with `ApplyAsync`.
 7. Extend `ErpMini.ArchitectureTests` with the new module's boundaries.
 
 ## Frontend

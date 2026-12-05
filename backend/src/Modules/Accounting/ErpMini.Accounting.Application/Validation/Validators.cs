@@ -73,6 +73,48 @@ public sealed class JournalEntryRequestValidator : AbstractValidator<JournalEntr
     }
 }
 
+public sealed class PostingTemplateRequestValidator : AbstractValidator<PostingTemplateRequest>
+{
+    private static readonly string[] Agendas = ["general", "purchaseInvoice", "salesInvoice", "bank", "cash"];
+    private static readonly string[] Sides = ["debit", "credit"];
+    private static readonly string[] Amounts = ["total", "base", "vat", "manual"];
+
+    public PostingTemplateRequestValidator()
+    {
+        RuleFor(x => x.Code).NotEmpty().Matches(@"^\s*[A-Za-z0-9._\-]{1,15}\s*$").WithErrorCode("accounting.template.invalid_code");
+        RuleFor(x => x.Names).NotEmpty().Must(n => n.Values.Any(v => !string.IsNullOrWhiteSpace(v)))
+            .WithErrorCode("accounting.template.name_required");
+        RuleForEach(x => x.Names).Must(kv => kv.Key.Length is >= 2 and <= 5 && kv.Value.Length <= 200);
+        RuleFor(x => x.Agenda).Must(a => Agendas.Contains(a, StringComparer.OrdinalIgnoreCase))
+            .WithErrorCode("accounting.template.invalid_agenda");
+        RuleFor(x => x.DocumentType).MaximumLength(10);
+        RuleFor(x => x.Description).MaximumLength(500);
+        RuleFor(x => x.VatRate).InclusiveBetween(0, 100).When(x => x.VatRate is not null)
+            .WithErrorCode("accounting.template.invalid_vat_rate");
+        RuleFor(x => x.Lines).NotNull();
+        RuleForEach(x => x.Lines).ChildRules(line =>
+        {
+            line.RuleFor(l => l.AccountNumber).NotEmpty().Matches(@"^\d{3,9}$").WithErrorCode("accounting.account.invalid_number");
+            line.RuleFor(l => l.Side).Must(s => Sides.Contains(s, StringComparer.OrdinalIgnoreCase))
+                .WithErrorCode("accounting.template.invalid_agenda");
+            line.RuleFor(l => l.Amount).Must(a => Amounts.Contains(a, StringComparer.OrdinalIgnoreCase))
+                .WithErrorCode("accounting.template.invalid_agenda");
+            line.RuleFor(l => l.Text).MaximumLength(500);
+        });
+    }
+}
+
+public sealed class ApplyPostingTemplateRequestValidator : AbstractValidator<ApplyPostingTemplateRequest>
+{
+    public ApplyPostingTemplateRequestValidator()
+    {
+        RuleFor(x => x.Amount).NotEqual(0).WithErrorCode("accounting.template.zero_amount")
+            .InclusiveBetween(-999_999_999_999m, 999_999_999_999m);
+        RuleFor(x => x.VatRate).InclusiveBetween(0, 100).When(x => x.VatRate is not null)
+            .WithErrorCode("accounting.template.invalid_vat_rate");
+    }
+}
+
 public sealed class ReverseEntryRequestValidator : AbstractValidator<ReverseEntryRequest>
 {
     public ReverseEntryRequestValidator()

@@ -7,6 +7,7 @@ import {
   ApiError,
   createErpClient,
   type JournalEntryRequest,
+  type PostingTemplateRequest,
 } from "@erp/api-client";
 
 export function useErpClient() {
@@ -32,6 +33,7 @@ const keys = {
   years: ["accounting", "fiscal-years"] as const,
   accounts: (yearId: string) => ["accounting", "accounts", yearId] as const,
   series: (yearId: string) => ["accounting", "number-series", yearId] as const,
+  templates: ["accounting", "posting-templates"] as const,
   journal: ["accounting", "journal"] as const,
   entry: (id: string) => ["accounting", "journal", id] as const,
   reports: ["accounting", "reports"] as const,
@@ -127,6 +129,65 @@ export function useNumberSeries(yearId: string | undefined) {
     enabled: !!yearId,
     queryFn: async () =>
       (await client.GET("/api/accounting/fiscal-years/{id}/number-series", { params: { path: { id: yearId! } } })).data!,
+  });
+}
+
+// ---------- Posting templates (predkontácie) ----------
+
+export type TemplateAgenda = "general" | "purchaseInvoice" | "salesInvoice" | "bank" | "cash";
+export const templateAgendas: readonly TemplateAgenda[] = ["general", "purchaseInvoice", "salesInvoice", "bank", "cash"];
+
+export function usePostingTemplates(opts: { agenda?: TemplateAgenda; includeInactive?: boolean } = {}) {
+  const client = useErpClient();
+  return useQuery({
+    queryKey: [...keys.templates, opts.agenda ?? "all", opts.includeInactive ?? false],
+    queryFn: async () =>
+      (await client.GET("/api/accounting/posting-templates", {
+        params: { query: { agenda: opts.agenda, includeInactive: opts.includeInactive } },
+      })).data!,
+  });
+}
+
+export function useSavePostingTemplate() {
+  const client = useErpClient();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, body }: { id?: string; body: PostingTemplateRequest }) =>
+      id
+        ? (await client.PUT("/api/accounting/posting-templates/{id}", { params: { path: { id } }, body })).data!
+        : (await client.POST("/api/accounting/posting-templates", { body })).data!,
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.templates }),
+  });
+}
+
+export function useDeletePostingTemplate() {
+  const client = useErpClient();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await client.DELETE("/api/accounting/posting-templates/{id}", { params: { path: { id } } });
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.templates }),
+  });
+}
+
+export function useAddStandardTemplates() {
+  const client = useErpClient();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => (await client.POST("/api/accounting/posting-templates/standard")).data!,
+    onSuccess: () => qc.invalidateQueries({ queryKey: keys.templates }),
+  });
+}
+
+export function useApplyPostingTemplate() {
+  const client = useErpClient();
+  return useMutation({
+    mutationFn: async ({ id, amount, amountIncludesVat, vatRate }: { id: string; amount: number; amountIncludesVat: boolean; vatRate: number | null }) =>
+      (await client.POST("/api/accounting/posting-templates/{id}/apply", {
+        params: { path: { id } },
+        body: { amount, amountIncludesVat, vatRate },
+      })).data!,
   });
 }
 

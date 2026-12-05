@@ -24,7 +24,8 @@ frontend
   migrations. It never reads another module's tables.
 - Modules talk to each other only through `<Module>.Contracts`:
   - DTOs and service interfaces, e.g. `IJournalPostingApi`, through which inventory or payroll
-    will post to accounting;
+    will post to accounting, and `IPostingTemplateApi`, which turns a document amount into
+    journal lines using the company's predkontácie of an agenda;
   - integration events written to the module's transactional outbox (`outbox_messages`).
 - The domain project has no EF Core or ASP.NET Core dependency.
 - Each module exposes `Add<Module>Module(services, configuration)` and `Map<Module>Endpoints(routes)`.

@@ -54,3 +54,41 @@ test("register → company → fiscal year → post entry → trial balance", as
   await expect(page.getByRole("heading", { name: "Reports" })).toBeVisible();
   await expect(page.getByRole("row", { name: /311 Trade receivables/ })).toContainText("1,200.00");
 });
+
+test("predkontácia fills a received invoice with the VAT split", async ({ page }) => {
+  await page.goto("/sk/login");
+  await page.getByRole("button", { name: "Nemáte účet? Zaregistrujte sa" }).click();
+  await page.getByLabel("Meno").fill("E2E Templates");
+  await page.getByLabel("E-mail").fill(`e2e-tpl-${Date.now()}@example.com`);
+  await page.getByLabel("Heslo").fill("E2eTest123");
+  await page.getByRole("button", { name: "Zaregistrovať sa" }).click();
+  await page.getByRole("link", { name: "Nová firma" }).click();
+  await page.getByLabel("Obchodné meno").fill("Predkontácie s.r.o.");
+  await page.getByLabel("IČO").fill("87654321");
+  await page.getByRole("button", { name: "Vytvoriť" }).click();
+  await page.getByLabel("Začiatok").fill("1.1.2026");
+  await page.getByLabel("Koniec").fill("31.12.2026");
+  await page.getByRole("button", { name: "Vytvoriť" }).click();
+  await expect(page.getByRole("heading", { name: "2026" })).toBeVisible();
+
+  // The first fiscal year brings the standard templates.
+  await page.getByRole("link", { name: "Predkontácie" }).click();
+  await expect(page.getByRole("heading", { name: "Záväzky – došlé faktúry" })).toBeVisible();
+  await expect(page.getByRole("row", { name: /DF-MAT Nákup materiálu na sklad/ })).toBeVisible();
+
+  await page.goto("/sk/accounting/journal/new");
+  await page.getByLabel("Predkontácia").selectOption({ label: "DF-MAT – Nákup materiálu na sklad" });
+  await page.getByLabel("Suma", { exact: true }).fill("1 230");
+  await expect(page.getByLabel("Sadzba DPH (%)")).toHaveValue("23");
+  await page.getByRole("button", { name: "Použiť" }).click();
+
+  await expect(page.getByLabel("Účet 1")).toHaveValue("112");
+  await expect(page.getByLabel("MD 1", { exact: true })).toHaveValue("1000,00");
+  await expect(page.getByLabel("MD 2", { exact: true })).toHaveValue("230,00");
+  await expect(page.getByLabel("D 3", { exact: true })).toHaveValue("1230,00");
+  await expect(page.getByLabel("Typ dokladu")).toHaveValue("DF");
+  await expect(page.getByLabel("Popis")).toHaveValue("Nákup materiálu na sklad");
+  await expect(page.getByText("MD = D")).toBeVisible();
+  await page.getByRole("button", { name: "Zaúčtovať" }).click();
+  await expect(page.getByRole("heading", { name: /DF2600001/ })).toBeVisible();
+});

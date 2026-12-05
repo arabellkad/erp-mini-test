@@ -26,7 +26,6 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ErpMini.Accounting.Domain.Accounts.Account", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -79,7 +78,6 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ErpMini.Accounting.Domain.FiscalYears.AccountingPeriod", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -118,7 +116,6 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ErpMini.Accounting.Domain.FiscalYears.FiscalYear", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -170,7 +167,6 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ErpMini.Accounting.Domain.Journal.JournalEntry", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -277,7 +273,6 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ErpMini.Accounting.Domain.Journal.JournalLine", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -339,7 +334,6 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ErpMini.Accounting.Domain.Journal.NumberSeries", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
@@ -393,6 +387,124 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("ix_number_series_fiscal_year_id_document_type");
 
                     b.ToTable("number_series", "accounting");
+                });
+
+            modelBuilder.Entity("ErpMini.Accounting.Domain.Templates.PostingTemplate", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Agenda")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("agenda");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("character varying(15)")
+                        .HasColumnName("code");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("description");
+
+                    b.Property<string>("DocumentType")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("document_type");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean")
+                        .HasColumnName("is_active");
+
+                    b.Property<string>("Names")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("names");
+
+                    b.Property<decimal?>("VatRate")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)")
+                        .HasColumnName("vat_rate");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id")
+                        .HasName("pk_posting_templates");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_posting_templates_company_id");
+
+                    b.HasIndex("CompanyId", "Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_posting_templates_company_id_code");
+
+                    b.ToTable("posting_templates", "accounting");
+                });
+
+            modelBuilder.Entity("ErpMini.Accounting.Domain.Templates.PostingTemplateLine", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("AccountNumber")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("character varying(9)")
+                        .HasColumnName("account_number");
+
+                    b.Property<string>("Amount")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("amount");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("company_id");
+
+                    b.Property<int>("LineNo")
+                        .HasColumnType("integer")
+                        .HasColumnName("line_no");
+
+                    b.Property<Guid>("PostingTemplateId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("posting_template_id");
+
+                    b.Property<string>("Side")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("side");
+
+                    b.Property<string>("Text")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("text");
+
+                    b.HasKey("Id")
+                        .HasName("pk_posting_template_lines");
+
+                    b.HasIndex("CompanyId")
+                        .HasDatabaseName("ix_posting_template_lines_company_id");
+
+                    b.HasIndex("PostingTemplateId")
+                        .HasDatabaseName("ix_posting_template_lines_posting_template_id");
+
+                    b.ToTable("posting_template_lines", "accounting");
                 });
 
             modelBuilder.Entity("ErpMini.Infrastructure.Persistence.OutboxMessage", b =>
@@ -496,12 +608,27 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
                         .HasConstraintName("fk_number_series_fiscal_years_fiscal_year_id");
                 });
 
+            modelBuilder.Entity("ErpMini.Accounting.Domain.Templates.PostingTemplateLine", b =>
+                {
+                    b.HasOne("ErpMini.Accounting.Domain.Templates.PostingTemplate", null)
+                        .WithMany("Lines")
+                        .HasForeignKey("PostingTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_posting_template_lines_posting_templates_posting_template_id");
+                });
+
             modelBuilder.Entity("ErpMini.Accounting.Domain.FiscalYears.FiscalYear", b =>
                 {
                     b.Navigation("Periods");
                 });
 
             modelBuilder.Entity("ErpMini.Accounting.Domain.Journal.JournalEntry", b =>
+                {
+                    b.Navigation("Lines");
+                });
+
+            modelBuilder.Entity("ErpMini.Accounting.Domain.Templates.PostingTemplate", b =>
                 {
                     b.Navigation("Lines");
                 });

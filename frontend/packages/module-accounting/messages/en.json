@@ -4,6 +4,7 @@
       "module": "Accounting",
       "journal": "Journal",
       "chart": "Chart of accounts",
+      "templates": "Posting templates",
       "reports": "Reports",
       "fiscalYears": "Fiscal years",
       "closing": "Year closing"
@@ -181,6 +182,67 @@
       "close": "Close fiscal year",
       "confirmClose": "Yes, close {year}",
       "done": "The year is closed and the next one is open."
+    },
+    "templates": {
+      "title": "Posting templates",
+      "description": "Reusable posting patterns. Pick one in a journal entry, enter the amount and the lines are filled in, VAT included.",
+      "new": "New template",
+      "edit": "Edit template",
+      "addStandard": "Add standard templates",
+      "empty": "No posting templates yet.",
+      "emptyHint": "Add the standard set for a Slovak VAT payer or create your own.",
+      "all": "All",
+      "showInactive": "Show inactive",
+      "inactive": "Inactive",
+      "active": "Active",
+      "code": "Code",
+      "name": "Name",
+      "agenda": "Agenda",
+      "documentType": "Document type",
+      "anyDocumentType": "any",
+      "vat": "VAT",
+      "vatRate": "VAT rate (%)",
+      "noVat": "Empty = no VAT",
+      "defaultDescription": "Default entry description",
+      "posting": "Posting",
+      "lines": "Lines",
+      "side": "Side",
+      "amount": "Amount",
+      "agendas": {
+        "general": "General and internal documents",
+        "purchaseInvoice": "Payables – received invoices",
+        "salesInvoice": "Receivables – issued invoices",
+        "bank": "Bank",
+        "cash": "Cash"
+      },
+      "amounts": {
+        "total": "Total",
+        "base": "Tax base",
+        "vat": "VAT",
+        "manual": "Entered manually"
+      },
+      "amountsShort": {
+        "total": "total",
+        "base": "base",
+        "vat": "VAT",
+        "manual": "manual"
+      },
+      "balance": {
+        "balanced": "The template balances for any amount.",
+        "unbalanced": "Debit and credit would not receive the same amounts (total = base + VAT).",
+        "manual": "Manual lines are completed in the entry."
+      },
+      "vatLinesNeedRate": "Lines with the base or VAT amount need a VAT rate.",
+      "picker": "Posting template",
+      "choose": "Choose a template…",
+      "amountLabel": "Amount",
+      "amountIs": "Amount is",
+      "withVat": "incl. VAT",
+      "withoutVat": "excl. VAT",
+      "apply": "Apply",
+      "applyHint": "Applying replaces the entry's lines; you can edit them afterwards.",
+      "manage": "Manage templates",
+      "pickerEmpty": "You have no posting templates to fill in the lines for you yet."
     }
   },
   "errors": {
@@ -227,6 +289,19 @@
         "not_found": "There is no number series for this document type.",
         "duplicate": "A number series for this document type already exists.",
         "invalid_code": "Document type codes have 1 to 10 upper-case letters or digits."
+      },
+      "template": {
+        "not_found": "The posting template does not exist.",
+        "invalid_code": "A code has 1 to 15 letters, digits, dots, hyphens or underscores.",
+        "duplicate_code": "A posting template with this code already exists.",
+        "too_few_lines": "A template needs at least one debit and one credit line (at most 50 lines).",
+        "unbalanced": "The template does not balance: both sides must receive the same amounts.",
+        "vat_without_rate": "Lines with the base or VAT amount need a VAT rate.",
+        "invalid_vat_rate": "The VAT rate is a percentage from 0 to 100.",
+        "inactive": "The posting template is inactive.",
+        "zero_amount": "Enter a non-zero amount.",
+        "invalid_agenda": "Unknown agenda, side or amount kind.",
+        "name_required": "Enter the template name."
       }
     }
   }

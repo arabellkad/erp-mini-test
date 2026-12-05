@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ErpMini.Accounting.Application.Services;
 
-public sealed class FiscalYearService(IAccountingDb db, IChartTemplate template, ITenantContext tenant)
+public sealed class FiscalYearService(IAccountingDb db, IChartTemplate template, ITenantContext tenant, PostingTemplateService postingTemplates)
 {
     public async Task<IReadOnlyList<FiscalYearDto>> ListAsync(CancellationToken ct) =>
         (await db.FiscalYears.Include(y => y.Periods).OrderByDescending(y => y.StartDate).ToListAsync(ct))
@@ -51,6 +51,12 @@ public sealed class FiscalYearService(IAccountingDb db, IChartTemplate template,
                 Account.CreateSynthetic(companyId, year.Id, t.Number, new LocalizedText(t.Names), t.Type, t.TaxRelevant)));
             db.NumberSeries.AddRange(Domain.Journal.NumberSeries.Defaults.Select(s =>
                 Domain.Journal.NumberSeries.Create(companyId, year.Id, s.Code, new LocalizedText(s.Names), DefaultPrefix(s.Code, start))));
+
+            // A company's first fiscal year also brings the standard predkontácie.
+            if (!await db.FiscalYears.AnyAsync(ct))
+            {
+                await postingTemplates.AddMissingStandardAsync(ct);
+            }
         }
         else
         {

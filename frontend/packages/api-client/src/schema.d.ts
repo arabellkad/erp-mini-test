@@ -799,6 +799,224 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/accounting/posting-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    agenda?: string;
+                    includeInactive?: boolean;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PostingTemplateDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PostingTemplateRequest"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PostingTemplateDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accounting/posting-templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PostingTemplateDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PostingTemplateRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PostingTemplateDto"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accounting/posting-templates/standard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PostingTemplateDto"][];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/accounting/posting-templates/{id}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ApplyPostingTemplateRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AppliedPostingTemplateDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/accounting/journal-entries": {
         parameters: {
             query?: never;
@@ -1295,6 +1513,29 @@ export interface components {
             endDate: string;
             status: string;
         };
+        AppliedPostingTemplateDto: {
+            /** Format: uuid */
+            templateId: string;
+            code: string;
+            documentType: null | string;
+            description: string;
+            /** Format: double */
+            vatRate: null | number;
+            /** Format: double */
+            base: number;
+            /** Format: double */
+            vat: number;
+            /** Format: double */
+            total: number;
+            lines: components["schemas"]["JournalLineRequest"][];
+        };
+        ApplyPostingTemplateRequest: {
+            /** Format: double */
+            amount: number;
+            amountIncludesVat: boolean;
+            /** Format: double */
+            vatRate: null | number;
+        };
         AuthResponse: {
             accessToken: string;
             /** Format: date-time */
@@ -1552,6 +1793,49 @@ export interface components {
             pageSize: number;
             /** Format: int32 */
             totalCount: number;
+        };
+        PostingTemplateDto: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name: string;
+            names: {
+                [key: string]: string;
+            };
+            agenda: string;
+            documentType: null | string;
+            description: null | string;
+            /** Format: double */
+            vatRate: null | number;
+            isActive: boolean;
+            lines: components["schemas"]["PostingTemplateLineDto"][];
+        };
+        PostingTemplateLineDto: {
+            /** Format: int32 */
+            lineNo: number;
+            accountNumber: string;
+            side: string;
+            amount: string;
+            text: null | string;
+        };
+        PostingTemplateLineRequest: {
+            accountNumber: string;
+            side: string;
+            amount: string;
+            text: null | string;
+        };
+        PostingTemplateRequest: {
+            code: string;
+            names: {
+                [key: string]: string;
+            };
+            agenda: string;
+            documentType: null | string;
+            description: null | string;
+            /** Format: double */
+            vatRate: null | number;
+            isActive: boolean;
+            lines: components["schemas"]["PostingTemplateLineRequest"][];
         };
         RefreshRequest: {
             refreshToken: string;

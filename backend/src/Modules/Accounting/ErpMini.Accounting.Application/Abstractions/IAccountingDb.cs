@@ -1,6 +1,7 @@
 using ErpMini.Accounting.Domain.Accounts;
 using ErpMini.Accounting.Domain.FiscalYears;
 using ErpMini.Accounting.Domain.Journal;
+using ErpMini.Accounting.Domain.Templates;
 using Microsoft.EntityFrameworkCore;
 
 namespace ErpMini.Accounting.Application.Abstractions;
@@ -13,6 +14,7 @@ public interface IAccountingDb
     DbSet<NumberSeries> NumberSeries { get; }
     DbSet<JournalEntry> JournalEntries { get; }
     DbSet<JournalLine> JournalLines { get; }
+    DbSet<PostingTemplate> PostingTemplates { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 

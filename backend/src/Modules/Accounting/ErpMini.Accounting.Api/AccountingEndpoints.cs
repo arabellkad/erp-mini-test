@@ -16,6 +16,7 @@ internal static class AccountingEndpoints
         MapFiscalYears(api.MapGroup("/fiscal-years").WithTags("Accounting: fiscal years"));
         MapAccounts(api.MapGroup("/accounts").WithTags("Accounting: chart of accounts"));
         MapNumberSeries(api.MapGroup("/number-series").WithTags("Accounting: number series"));
+        MapPostingTemplates(api.MapGroup("/posting-templates").WithTags("Accounting: posting templates"));
         MapJournal(api.MapGroup("/journal-entries").WithTags("Accounting: journal"));
         MapReports(api.MapGroup("/reports").WithTags("Accounting: reports"));
     }
@@ -80,6 +81,31 @@ internal static class AccountingEndpoints
         g.MapPut("/{id:guid}", (Guid id, UpdateNumberSeriesRequest request, NumberSeriesService s, CancellationToken ct) =>
                 s.UpdateAsync(id, request, ct))
             .Validate<UpdateNumberSeriesRequest>().RequirePermission(AccountingPermissions.ManageFiscalYears);
+    }
+
+    private static void MapPostingTemplates(RouteGroupBuilder g)
+    {
+        g.MapGet("/", (string? agenda, bool? includeInactive, PostingTemplateService s, CancellationToken ct) =>
+            s.ListAsync(agenda, includeInactive ?? false, ct)).RequirePermission(AccountingPermissions.View);
+        g.MapGet("/{id:guid}", (Guid id, PostingTemplateService s, CancellationToken ct) => s.GetAsync(id, ct))
+            .RequirePermission(AccountingPermissions.View);
+        g.MapPost("/", async (PostingTemplateRequest request, PostingTemplateService s, CancellationToken ct) =>
+            {
+                var template = await s.CreateAsync(request, ct);
+                return TypedResults.Created($"/api/accounting/posting-templates/{template.Id}", template);
+            })
+            .Validate<PostingTemplateRequest>().RequirePermission(AccountingPermissions.ManageTemplates);
+        g.MapPut("/{id:guid}", (Guid id, PostingTemplateRequest request, PostingTemplateService s, CancellationToken ct) =>
+            s.UpdateAsync(id, request, ct)).Validate<PostingTemplateRequest>().RequirePermission(AccountingPermissions.ManageTemplates);
+        g.MapDelete("/{id:guid}", async (Guid id, PostingTemplateService s, CancellationToken ct) =>
+        {
+            await s.DeleteAsync(id, ct);
+            return TypedResults.NoContent();
+        }).RequirePermission(AccountingPermissions.ManageTemplates);
+        g.MapPost("/standard", (PostingTemplateService s, CancellationToken ct) => s.AddStandardAsync(ct))
+            .RequirePermission(AccountingPermissions.ManageTemplates);
+        g.MapPost("/{id:guid}/apply", (Guid id, ApplyPostingTemplateRequest request, PostingTemplateService s, CancellationToken ct) =>
+            s.ApplyAsync(id, request, ct)).Validate<ApplyPostingTemplateRequest>().RequirePermission(AccountingPermissions.EditJournal);
     }
 
     private static void MapJournal(RouteGroupBuilder g)

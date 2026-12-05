@@ -15,6 +15,8 @@ public static class AccountingApplication
         services.AddScoped<NumberSeriesService>();
         services.AddScoped<JournalService>();
         services.AddScoped<IJournalPostingApi>(sp => sp.GetRequiredService<JournalService>());
+        services.AddScoped<PostingTemplateService>();
+        services.AddScoped<IPostingTemplateApi>(sp => sp.GetRequiredService<PostingTemplateService>());
         services.AddScoped<ReportService>();
         services.AddScoped<YearClosingService>();
         services.AddValidatorsFromAssemblyContaining<JournalEntryRequestValidator>();

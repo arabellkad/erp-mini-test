@@ -4,8 +4,9 @@ import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DateField } from "../components/DateField";
+import { TemplatePicker } from "../components/TemplatePicker";
 import { useLocale, useTranslations } from "next-intl";
-import type { Account, JournalEntry, JournalEntryRequest } from "@erp/api-client";
+import type { Account, AppliedPostingTemplate, JournalEntry, JournalEntryRequest } from "@erp/api-client";
 import { formatAmount, formatAmountOrBlank, formatDate, parseAmount } from "@erp/i18n";
 import {
   Alert, Badge, Button, Card, CardBody, ConfirmButton, DataTable, Field, Input, PageHeader, Select, Spinner, Td, Th, cn,
@@ -26,6 +27,9 @@ interface LineState {
 let nextKey = 1;
 const blankLine = (): LineState => ({ key: nextKey++, accountNumber: "", debit: "", credit: "", text: "" });
 const today = () => new Date().toISOString().slice(0, 10);
+
+/** An amount as the user would type it: two decimals, the locale's decimal separator, no grouping. */
+const amountInput = (value: number, locale: string) => (value ? value.toFixed(2).replace(".", locale === "en" ? "." : ",") : "");
 
 /** Journal entry: editor for new entries and drafts, read-only view with storno for posted entries. */
 export function JournalEntryPage({ entryId }: { entryId?: string }) {
@@ -61,8 +65,8 @@ function EntryEditor({ entry }: { entry?: JournalEntry }) {
       ? entry.lines.map((l) => ({
           key: nextKey++,
           accountNumber: l.accountNumber,
-          debit: l.debit ? String(l.debit).replace(".", locale === "en" ? "." : ",") : "",
-          credit: l.credit ? String(l.credit).replace(".", locale === "en" ? "." : ",") : "",
+          debit: amountInput(l.debit, locale),
+          credit: amountInput(l.credit, locale),
           text: l.text ?? "",
         }))
       : [blankLine(), blankLine()],
@@ -94,6 +98,19 @@ function EntryEditor({ entry }: { entry?: JournalEntry }) {
         text: l.text || null,
       })),
     };
+  }
+
+  /** Replaces the lines with those of a predkontácia; fills the document type and description when sensible. */
+  function applyTemplate(applied: AppliedPostingTemplate) {
+    setLines(applied.lines.map((l) => ({
+      key: nextKey++, accountNumber: l.accountNumber, debit: amountInput(l.debit, locale), credit: amountInput(l.credit, locale), text: l.text ?? "",
+    })));
+    setHeader((h) => ({
+      ...h,
+      documentType: applied.documentType && userSeries.some((s) => s.documentType === applied.documentType)
+        ? applied.documentType : h.documentType,
+      description: h.description || applied.description,
+    }));
   }
 
   function update(key: number, patch: Partial<LineState>) {
@@ -146,6 +163,8 @@ function EntryEditor({ entry }: { entry?: JournalEntry }) {
             </Field>
           </CardBody>
         </Card>
+
+        <TemplatePicker onApply={applyTemplate} />
 
         <datalist id={listId}>
           {postable.map((a) => <option key={a.id} value={a.number}>{a.name}</option>)}

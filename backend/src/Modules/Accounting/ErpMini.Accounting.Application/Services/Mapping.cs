@@ -3,6 +3,7 @@ using ErpMini.Accounting.Contracts;
 using ErpMini.Accounting.Domain.Accounts;
 using ErpMini.Accounting.Domain.FiscalYears;
 using ErpMini.Accounting.Domain.Journal;
+using ErpMini.Accounting.Domain.Templates;
 
 namespace ErpMini.Accounting.Application.Services;
 
@@ -76,6 +77,19 @@ internal static class Mapping
         entry.Lines.Select(l => new JournalLineDto(
             l.Id, l.LineNo, l.AccountId, l.AccountNumber,
             accountNames.GetValueOrDefault(l.AccountId, ""), l.Debit, l.Credit, l.Text)).ToList());
+
+    public static PostingTemplateDto ToDto(this PostingTemplate template) => new(
+        template.Id,
+        template.Code,
+        template.Names.Get(Language),
+        template.Names,
+        template.Agenda.ToCamel(),
+        template.DocumentType,
+        template.Description,
+        template.VatRate,
+        template.IsActive,
+        template.Lines.Select(l => new PostingTemplateLineDto(
+            l.LineNo, l.AccountNumber, l.Side.ToCamel(), l.Amount.ToCamel(), l.Text)).ToList());
 
     public static bool TryParseAccountType(string? value, out AccountType type) =>
         Enum.TryParse(value, ignoreCase: true, out type) && Enum.IsDefined(type);

@@ -4,6 +4,7 @@
       "module": "Účtovníctvo",
       "journal": "Účtovný denník",
       "chart": "Účtový rozvrh",
+      "templates": "Predkontácie",
       "reports": "Zostavy",
       "fiscalYears": "Účtovné obdobia",
       "closing": "Uzávierka"
@@ -181,6 +182,67 @@
       "close": "Uzavrieť obdobie",
       "confirmClose": "Áno, uzavrieť {year}",
       "done": "Obdobie je uzavreté a ďalšie obdobie otvorené."
+    },
+    "templates": {
+      "title": "Predkontácie",
+      "description": "Vzory účtovania pre opakujúce sa prípady. V zápise vyberiete predkontáciu, zadáte sumu a riadky sa doplnia aj s DPH.",
+      "new": "Nová predkontácia",
+      "edit": "Upraviť predkontáciu",
+      "addStandard": "Doplniť štandardné",
+      "empty": "Zatiaľ nemáte žiadne predkontácie.",
+      "emptyHint": "Doplňte štandardnú sadu pre slovenského platiteľa DPH alebo vytvorte vlastnú.",
+      "all": "Všetky",
+      "showInactive": "Zobraziť neaktívne",
+      "inactive": "Neaktívna",
+      "active": "Aktívna",
+      "code": "Kód",
+      "name": "Názov",
+      "agenda": "Agenda",
+      "documentType": "Typ dokladu",
+      "anyDocumentType": "ľubovoľný",
+      "vat": "DPH",
+      "vatRate": "Sadzba DPH (%)",
+      "noVat": "Prázdne = bez DPH",
+      "defaultDescription": "Predvolený popis zápisu",
+      "posting": "Účtovanie",
+      "lines": "Riadky",
+      "side": "Strana",
+      "amount": "Suma",
+      "agendas": {
+        "general": "Všeobecné a interné doklady",
+        "purchaseInvoice": "Záväzky – došlé faktúry",
+        "salesInvoice": "Pohľadávky – odoslané faktúry",
+        "bank": "Banka",
+        "cash": "Pokladňa"
+      },
+      "amounts": {
+        "total": "Celková suma",
+        "base": "Základ dane",
+        "vat": "DPH",
+        "manual": "Zadá sa ručne"
+      },
+      "amountsShort": {
+        "total": "celkom",
+        "base": "základ",
+        "vat": "DPH",
+        "manual": "ručne"
+      },
+      "balance": {
+        "balanced": "Predkontácia je vyvážená pre každú sumu.",
+        "unbalanced": "Strany MD a D nedostanú rovnaké sumy (celková suma = základ + DPH).",
+        "manual": "Ručné riadky doplníte v zápise."
+      },
+      "vatLinesNeedRate": "Riadky so základom alebo DPH potrebujú sadzbu DPH.",
+      "picker": "Predkontácia",
+      "choose": "Vyberte predkontáciu…",
+      "amountLabel": "Suma",
+      "amountIs": "Suma je",
+      "withVat": "s DPH",
+      "withoutVat": "bez DPH",
+      "apply": "Použiť",
+      "applyHint": "Použitie nahradí riadky zápisu; potom ich môžete upraviť.",
+      "manage": "Spravovať predkontácie",
+      "pickerEmpty": "Zatiaľ nemáte predkontácie, ktoré by vyplnili riadky za vás."
     }
   },
   "errors": {
@@ -227,6 +289,19 @@
         "not_found": "Pre tento typ dokladu neexistuje číselný rad.",
         "duplicate": "Číselný rad pre tento typ dokladu už existuje.",
         "invalid_code": "Kód typu dokladu má 1 až 10 veľkých písmen alebo číslic."
+      },
+      "template": {
+        "not_found": "Predkontácia neexistuje.",
+        "invalid_code": "Kód má 1 až 15 písmen, číslic, bodiek, pomlčiek alebo podčiarkovníkov.",
+        "duplicate_code": "Predkontácia s týmto kódom už existuje.",
+        "too_few_lines": "Predkontácia potrebuje aspoň jeden riadok MD a jeden riadok D (najviac 50 riadkov).",
+        "unbalanced": "Predkontácia nie je vyvážená: obe strany musia dostať rovnaké sumy.",
+        "vat_without_rate": "Riadky so základom alebo DPH potrebujú sadzbu DPH.",
+        "invalid_vat_rate": "Sadzba DPH je percento od 0 do 100.",
+        "inactive": "Predkontácia je neaktívna.",
+        "zero_amount": "Zadajte nenulovú sumu.",
+        "invalid_agenda": "Neznáma agenda, strana alebo druh sumy.",
+        "name_required": "Zadajte názov predkontácie."
       }
     }
   }

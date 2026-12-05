@@ -75,6 +75,29 @@ public static class AccountingErrors
             "Closing and opening entries are managed by year closing.", ErrorKind.Conflict);
     }
 
+    public static class Template
+    {
+        public static readonly Error NotFound = Errors.NotFound("accounting.template");
+        public static readonly Error InvalidCode = new("accounting.template.invalid_code",
+            "A template code has 1 to 15 letters, digits, dots, hyphens or underscores.");
+        public static readonly Error DuplicateCode = new("accounting.template.duplicate_code",
+            "A posting template with this code already exists.", ErrorKind.Conflict);
+        public static readonly Error TooFewLines = new("accounting.template.too_few_lines",
+            "A posting template needs at least one debit (MD) and one credit (D) line, and at most 50 lines.");
+        public static readonly Error Unbalanced = new("accounting.template.unbalanced",
+            "The template does not balance: both sides must take the same amounts (total = base + VAT).");
+        public static readonly Error VatWithoutRate = new("accounting.template.vat_without_rate",
+            "Lines with the base or VAT amount need a VAT rate on the template.");
+        public static readonly Error InvalidVatRate = new("accounting.template.invalid_vat_rate",
+            "The VAT rate is a percentage from 0 to 100 with at most two decimal places.");
+        public static readonly Error Inactive = new("accounting.template.inactive",
+            "The posting template is inactive.");
+        public static readonly Error ZeroAmount = new("accounting.template.zero_amount",
+            "Enter a non-zero amount.");
+        public static readonly Error InvalidAgenda = new("accounting.template.invalid_agenda",
+            "Unknown agenda, side or amount kind.");
+    }
+
     public static class NumberSeries
     {
         public static readonly Error NotFound = new("accounting.number_series.not_found",

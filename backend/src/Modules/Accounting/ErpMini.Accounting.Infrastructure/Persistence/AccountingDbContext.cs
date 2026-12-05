@@ -3,6 +3,7 @@ using ErpMini.Accounting.Application.Abstractions;
 using ErpMini.Accounting.Domain.Accounts;
 using ErpMini.Accounting.Domain.FiscalYears;
 using ErpMini.Accounting.Domain.Journal;
+using ErpMini.Accounting.Domain.Templates;
 using ErpMini.Infrastructure.Persistence;
 using ErpMini.SharedKernel;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ public sealed class AccountingDbContext(DbContextOptions<AccountingDbContext> op
     public DbSet<NumberSeries> NumberSeries => Set<NumberSeries>();
     public DbSet<JournalEntry> JournalEntries => Set<JournalEntry>();
     public DbSet<JournalLine> JournalLines => Set<JournalLine>();
+    public DbSet<PostingTemplate> PostingTemplates => Set<PostingTemplate>();
 
     public async Task<T> InTransactionAsync<T>(Func<Task<T>> work, CancellationToken cancellationToken = default)
     {
@@ -45,6 +47,8 @@ public sealed class AccountingDbContext(DbContextOptions<AccountingDbContext> op
         modelBuilder.Entity<NumberSeries>(ConfigureNumberSeries);
         modelBuilder.Entity<JournalEntry>(ConfigureEntry);
         modelBuilder.Entity<JournalLine>(ConfigureLine);
+        modelBuilder.Entity<PostingTemplate>(ConfigureTemplate);
+        modelBuilder.Entity<PostingTemplateLine>(ConfigureTemplateLine);
     }
 
     private static void ConfigureFiscalYear(EntityTypeBuilder<FiscalYear> b)
@@ -112,6 +116,30 @@ public sealed class AccountingDbContext(DbContextOptions<AccountingDbContext> op
         b.Property(x => x.Text).HasMaxLength(500);
         b.HasIndex(x => x.AccountNumber);
         b.HasOne<Account>().WithMany().HasForeignKey(x => x.AccountId).OnDelete(DeleteBehavior.Restrict);
+    }
+
+    private static void ConfigureTemplate(EntityTypeBuilder<PostingTemplate> b)
+    {
+        b.ToTable("posting_templates");
+        b.Property(x => x.Code).HasMaxLength(15);
+        b.Property(x => x.Names).HasColumnType("jsonb").HasConversion(LocalizedTextConverter, LocalizedTextComparer);
+        b.Property(x => x.Agenda).HasConversion<string>().HasMaxLength(20);
+        b.Property(x => x.DocumentType).HasMaxLength(10);
+        b.Property(x => x.Description).HasMaxLength(500);
+        b.Property(x => x.VatRate).HasPrecision(5, 2);
+        b.Property(x => x.Version).IsRowVersion();
+        b.HasIndex(x => new { x.CompanyId, x.Code }).IsUnique();
+        b.HasMany(x => x.Lines).WithOne().HasForeignKey(l => l.PostingTemplateId).OnDelete(DeleteBehavior.Cascade);
+        b.Navigation(x => x.Lines).HasField("_lines").UsePropertyAccessMode(PropertyAccessMode.Field);
+    }
+
+    private static void ConfigureTemplateLine(EntityTypeBuilder<PostingTemplateLine> b)
+    {
+        b.ToTable("posting_template_lines");
+        b.Property(x => x.AccountNumber).HasMaxLength(9);
+        b.Property(x => x.Side).HasConversion<string>().HasMaxLength(10);
+        b.Property(x => x.Amount).HasConversion<string>().HasMaxLength(10);
+        b.Property(x => x.Text).HasMaxLength(500);
     }
 
     private static readonly Microsoft.EntityFrameworkCore.Storage.ValueConversion.ValueConverter<LocalizedText, string> LocalizedTextConverter =

@@ -20,6 +20,10 @@ export type AccountCard = Schemas["AccountCardDto"];
 export type JournalReport = Schemas["JournalReportDto"];
 export type YearClosingPreview = Schemas["YearClosingPreviewDto"];
 export type YearClosingResult = Schemas["YearClosingResultDto"];
+export type PostingTemplate = Schemas["PostingTemplateDto"];
+export type PostingTemplateLine = Schemas["PostingTemplateLineDto"];
+export type PostingTemplateRequest = Schemas["PostingTemplateRequest"];
+export type AppliedPostingTemplate = Schemas["AppliedPostingTemplateDto"];
 // Platform
 export type Company = Schemas["CompanyDto"];
 export type CompanyRequest = Schemas["CompanyRequest"];
