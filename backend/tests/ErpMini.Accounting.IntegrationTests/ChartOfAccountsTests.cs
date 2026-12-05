@@ -31,6 +31,10 @@ public sealed class ChartOfAccountsTests(ApiFactory factory)
         (await Rejected("901", "asset")).ShouldBe("accounting.account.class_not_allowed");
         (await Rejected("519", "expense")).ShouldBe("accounting.account.synthetic_not_in_chart");
 
+        var rules = (await http.GetFromJsonAsync<ChartRulesDto>("/api/accounting/chart-rules"))!;
+        rules.AllowedClasses.ShouldBe([0, 1, 2, 3, 4, 5, 6, 7]);
+        rules.SyntheticAccounts.ShouldBe("chartOnly");
+
         var analytic = await http.PostAsJsonAsync(url, new CreateAccountRequest("518100", names, null, null));
         analytic.StatusCode.ShouldBe(HttpStatusCode.Created);
     }

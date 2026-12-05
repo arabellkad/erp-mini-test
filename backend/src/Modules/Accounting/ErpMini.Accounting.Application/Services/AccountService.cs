@@ -19,6 +19,9 @@ public sealed class AccountService(IAccountingDb db, FiscalYearService years, IT
         return accounts.Select(a => a.ToDto(IsPostable(a, withAnalytics))).ToList();
     }
 
+    public ChartRulesDto ChartRules() =>
+        new(pack.ChartRules.AllowedClasses.Order().ToList(), pack.ChartRules.SyntheticAccounts.ToCamel());
+
     public async Task<AccountDto> CreateAsync(Guid fiscalYearId, CreateAccountRequest request, CancellationToken ct)
     {
         var year = await years.LoadAsync(fiscalYearId, ct);

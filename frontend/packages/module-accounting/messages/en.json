@@ -40,7 +40,7 @@
       "search": "Account number or name",
       "showInactive": "Show inactive",
       "newAccount": "New account",
-      "newAccountHint": "An analytic account is a synthetic account plus 1 to 6 digits (e.g. 221001). A 3-digit number not in the chart creates a custom synthetic account (e.g. off-balance).",
+      "newAccountHint": "An analytic account is a synthetic account of the chart followed by 1 to 6 digits (e.g. 221001).",
       "classes": {
         "0": "Fixed assets",
         "1": "Inventory",
@@ -52,7 +52,12 @@
         "7": "Closing and off-balance accounts",
         "8": "Internal accounts",
         "9": "Internal accounts"
-      }
+      },
+      "classNotAllowed": "Accounts of class {class} are not used.",
+      "syntheticNotInChart": "This synthetic account is not in the chart of accounts. Create an analytic account.",
+      "groupNotInChart": "Account group {group} is not in the chart of accounts.",
+      "syntheticMissing": "Synthetic account {synthetic} does not exist.",
+      "newAccountHintGroups": "An analytic account is a synthetic account followed by 1 to 6 digits (e.g. 221001). A 3-digit number that is not in the chart creates your own synthetic account in an existing account group."
     },
     "account": {
       "number": "Account",

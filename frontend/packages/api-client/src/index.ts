@@ -25,6 +25,7 @@ export type PostingTemplateLine = Schemas["PostingTemplateLineDto"];
 export type PostingTemplateRequest = Schemas["PostingTemplateRequest"];
 export type AppliedPostingTemplate = Schemas["AppliedPostingTemplateDto"];
 export type VatRate = Schemas["VatRateDto"];
+export type ChartRules = Schemas["ChartRulesDto"];
 export type Instance = Schemas["InstanceDto"];
 // Platform
 export type Company = Schemas["CompanyDto"];

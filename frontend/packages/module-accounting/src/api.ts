@@ -195,6 +195,16 @@ export function useApplyPostingTemplate() {
   });
 }
 
+/** The country's rules for the chart of accounts (allowed classes, own synthetic accounts). */
+export function useChartRules() {
+  const client = useErpClient();
+  return useQuery({
+    queryKey: ["accounting", "chart-rules"],
+    queryFn: async () => (await client.GET("/api/accounting/chart-rules")).data!,
+    staleTime: Infinity,
+  });
+}
+
 export type VatKind = "standard" | "reduced" | "secondReduced" | "zero" | "custom";
 export const vatKinds: readonly VatKind[] = ["standard", "reduced", "secondReduced", "zero", "custom"];
 

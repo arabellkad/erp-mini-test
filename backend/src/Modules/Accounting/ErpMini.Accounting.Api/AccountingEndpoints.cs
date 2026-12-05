@@ -17,6 +17,8 @@ internal static class AccountingEndpoints
         MapAccounts(api.MapGroup("/accounts").WithTags("Accounting: chart of accounts"));
         MapNumberSeries(api.MapGroup("/number-series").WithTags("Accounting: number series"));
         MapPostingTemplates(api.MapGroup("/posting-templates").WithTags("Accounting: posting templates"));
+        api.MapGet("/chart-rules", (AccountService s) => s.ChartRules())
+            .WithTags("Accounting: chart of accounts").RequirePermission(AccountingPermissions.View);
         api.MapGet("/vat-rates", (DateOnly? date, PostingTemplateService s) => s.VatRates(date))
             .WithTags("Accounting: posting templates").RequirePermission(AccountingPermissions.View);
         MapJournal(api.MapGroup("/journal-entries").WithTags("Accounting: journal"));

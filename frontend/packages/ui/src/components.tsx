@@ -49,17 +49,19 @@ export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLab
   return <label className={cn("text-sm font-medium text-fg", className)} {...props} />;
 }
 
-export function Field({ label, htmlFor, hint, children }: {
+export function Field({ label, htmlFor, hint, error, children }: {
   label: string;
   htmlFor: string;
   hint?: string;
+  /** A problem with the value, shown instead of the hint. */
+  error?: string;
   children: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-1.5">
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {hint ? <p className="text-xs text-fg-muted">{hint}</p> : null}
+      {error ? <p className="text-xs text-danger" role="alert">{error}</p> : hint ? <p className="text-xs text-fg-muted">{hint}</p> : null}
     </div>
   );
 }

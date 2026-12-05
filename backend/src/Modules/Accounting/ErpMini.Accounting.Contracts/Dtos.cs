@@ -43,6 +43,13 @@ public sealed record AccountDto(
 /// a 3-digit number that is not in the chart yet creates a custom synthetic account (e.g. off-balance
 /// 75x–79x or internal classes 8 and 9), which needs <see cref="Type"/>.
 /// </summary>
+/// <summary>
+/// The country's rules for a company's chart of accounts. <see cref="AllowedClasses"/> are the account
+/// classes accounts may belong to; <see cref="SyntheticAccounts"/> is <c>chartOnly</c> (only synthetic
+/// accounts of the official chart) or <c>withinChartGroups</c> (own synthetic accounts inside a chart group).
+/// </summary>
+public sealed record ChartRulesDto(IReadOnlyList<int> AllowedClasses, string SyntheticAccounts);
+
 public sealed record CreateAccountRequest(
     string Number,
     IReadOnlyDictionary<string, string> Names,

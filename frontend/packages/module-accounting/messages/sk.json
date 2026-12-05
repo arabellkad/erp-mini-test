@@ -40,7 +40,7 @@
       "search": "Číslo alebo názov účtu",
       "showInactive": "Zobraziť neaktívne",
       "newAccount": "Nový účet",
-      "newAccountHint": "Analytický účet = syntetický účet + 1 až 6 číslic (napr. 221001). Trojmiestne číslo, ktoré v osnove nie je, vytvorí vlastný syntetický účet (napr. podsúvahový).",
+      "newAccountHint": "Analytický účet = syntetický účet z účtovej osnovy + 1 až 6 číslic (napr. 221001).",
       "classes": {
         "0": "Dlhodobý majetok",
         "1": "Zásoby",
@@ -52,7 +52,12 @@
         "7": "Závierkové a podsúvahové účty",
         "8": "Vnútroorganizačné účty",
         "9": "Vnútroorganizačné účty"
-      }
+      },
+      "classNotAllowed": "Účty triedy {class} sa nepoužívajú.",
+      "syntheticNotInChart": "Syntetický účet nie je v účtovej osnove. Založte analytický účet.",
+      "groupNotInChart": "Účtová skupina {group} nie je v účtovej osnove.",
+      "syntheticMissing": "Syntetický účet {synthetic} neexistuje.",
+      "newAccountHintGroups": "Analytický účet = syntetický účet + 1 až 6 číslic (napr. 221001). Trojmiestne číslo, ktoré v osnove nie je, vytvorí vlastný syntetický účet v existujúcej účtovej skupine."
     },
     "account": {
       "number": "Účet",
