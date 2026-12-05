@@ -390,6 +390,10 @@ namespace ErpMini.Accounting.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_number_series_fiscal_year_id_document_type");
 
+                    b.HasIndex("FiscalYearId", "Prefix")
+                        .IsUnique()
+                        .HasDatabaseName("ix_number_series_fiscal_year_id_prefix");
+
                     b.ToTable("number_series", "accounting");
                 });
 

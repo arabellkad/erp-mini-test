@@ -58,8 +58,28 @@ public sealed class NumberSeriesTests(ApiFactory factory)
             new UpdateNumberSeriesRequest(bank.Names, "ID26", 1, bank.Padding));
         (await ErrorCode(shared)).ShouldBe("accounting.number_series.prefix_in_use");
 
+        var overlapping = await http.PutAsJsonAsync($"/api/accounting/number-series/{bank.Id}",
+            new UpdateNumberSeriesRequest(bank.Names, "ID2", 1, bank.Padding));
+        (await ErrorCode(overlapping)).ShouldBe("accounting.number_series.prefix_overlaps");
+
         await Read<NumberSeriesDto>(await http.PutAsJsonAsync($"/api/accounting/number-series/{series.Id}",
             new UpdateNumberSeriesRequest(series.Names, series.Prefix, 10, series.Padding)));
         (await Read<JournalEntryDto>(await Post(http, new DateOnly(2026, 2, 1)))).Number.ShouldBe("ID2600010");
+    }
+
+    [Fact]
+    public async Task Concurrent_series_with_one_prefix_end_in_a_conflict_not_a_server_error()
+    {
+        var (http, _) = await factory.NewTenantAsync("Súbeh s.r.o.");
+        var year = await Read<FiscalYearDto>(await http.PostAsJsonAsync("/api/accounting/fiscal-years",
+            new CreateFiscalYearRequest(new DateOnly(2026, 1, 1), new DateOnly(2026, 12, 31), null, null)));
+        var url = $"/api/accounting/fiscal-years/{year.Id}/number-series";
+        var names = new Dictionary<string, string> { ["sk"] = "Rad" };
+
+        var responses = await Task.WhenAll(Enumerable.Range(0, 6).Select(i =>
+            http.PostAsJsonAsync(url, new CreateNumberSeriesRequest($"X{i}", names, "SAME", null))));
+
+        responses.Count(r => r.StatusCode == HttpStatusCode.Created).ShouldBe(1);
+        responses.Where(r => r.StatusCode != HttpStatusCode.Created).ShouldAllBe(r => r.StatusCode == HttpStatusCode.Conflict);
     }
 }

@@ -117,5 +117,8 @@ public static class AccountingErrors
             "The prefix and padding cannot change once the series has numbered a document.", ErrorKind.Conflict);
         public static readonly Error PrefixInUse = new("accounting.number_series.prefix_in_use",
             "Another number series of the fiscal year already uses this prefix.", ErrorKind.Conflict);
+        public static readonly Error PrefixOverlaps = new("accounting.number_series.prefix_overlaps",
+            "The prefix overlaps another series' prefix: one is the other followed by digits, so their numbers could coincide.",
+            ErrorKind.Conflict);
     }
 }

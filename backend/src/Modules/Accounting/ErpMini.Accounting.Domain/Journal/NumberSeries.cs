@@ -63,6 +63,16 @@ public sealed partial class NumberSeries : Entity, ITenantOwned
         Padding = padding;
     }
 
+    /// <summary>
+    /// Whether two prefixes can produce the same document number: one is the other followed only by
+    /// digits (e.g. <c>DF</c> and <c>DF2</c>: DF2600001 is both DF + 2600001 and DF2 + 600001).
+    /// </summary>
+    public static bool PrefixesOverlap(string a, string b)
+    {
+        var (shorter, longer) = a.Length <= b.Length ? (a, b) : (b, a);
+        return longer.StartsWith(shorter, StringComparison.Ordinal) && longer[shorter.Length..].All(char.IsAsciiDigit);
+    }
+
     /// <summary>Gives the next number to a document being posted.</summary>
     public string Take()
     {

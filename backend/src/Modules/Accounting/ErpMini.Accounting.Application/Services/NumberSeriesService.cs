@@ -50,11 +50,19 @@ public sealed class NumberSeriesService(IAccountingDb db, FiscalYearService year
         return series.ToDto();
     }
 
-    /// <summary>Two series of a year with one prefix would give the same numbers to different documents.</summary>
+    /// <summary>
+    /// Two series of a year whose prefixes are equal, or overlap, could give the same number to
+    /// different documents. The unique index on (fiscal year, prefix) settles concurrent requests for
+    /// equal prefixes (409); the journal's unique document number is the final guard for overlaps.
+    /// </summary>
     private async Task EnsurePrefixFreeAsync(Guid fiscalYearId, string prefix, Guid? exceptId, CancellationToken ct)
     {
-        var taken = await db.NumberSeries.AnyAsync(s => s.FiscalYearId == fiscalYearId && s.Prefix == prefix && s.Id != exceptId, ct);
-        Guard.Against(taken, AccountingErrors.NumberSeries.PrefixInUse);
+        var others = await db.NumberSeries.Where(s => s.FiscalYearId == fiscalYearId && s.Id != exceptId)
+            .Select(s => s.Prefix).ToListAsync(ct);
+        Guard.Against(others.Contains(prefix), AccountingErrors.NumberSeries.PrefixInUse);
+        var overlapping = others.FirstOrDefault(o => Series.PrefixesOverlap(o, prefix));
+        Guard.Against(overlapping is not null, AccountingErrors.NumberSeries.PrefixOverlaps,
+            new Dictionary<string, object?> { ["prefix"] = overlapping });
     }
 
     /// <summary>Takes the next document number for the type. Concurrent posts conflict on the row version.</summary>

@@ -304,7 +304,8 @@
         "invalid_code": "Kód typu dokladu má 1 až 10 veľkých písmen alebo číslic.",
         "number_already_used": "Nasledujúce číslo musí byť vyššie ako posledné použité číslo ({lastNumber}). Do medzery sa číslovať nedá.",
         "format_locked": "Predponu a počet číslic nemožno zmeniť, keď už rad očísloval doklad.",
-        "prefix_in_use": "Túto predponu už používa iný číselný rad v účtovnom období."
+        "prefix_in_use": "Túto predponu už používa iný číselný rad v účtovnom období.",
+        "prefix_overlaps": "Predpona sa prekrýva s predponou iného radu ({prefix}): čísla dokladov by sa mohli zhodovať."
       },
       "template": {
         "not_found": "Predkontácia neexistuje.",

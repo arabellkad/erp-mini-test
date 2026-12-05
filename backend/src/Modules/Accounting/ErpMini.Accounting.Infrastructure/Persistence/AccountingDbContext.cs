@@ -86,6 +86,7 @@ public sealed class AccountingDbContext(DbContextOptions<AccountingDbContext> op
         b.Property(x => x.Names).HasColumnType("jsonb").HasConversion(LocalizedTextConverter, LocalizedTextComparer);
         b.Property(x => x.Version).IsRowVersion();
         b.HasIndex(x => new { x.FiscalYearId, x.DocumentType }).IsUnique();
+        b.HasIndex(x => new { x.FiscalYearId, x.Prefix }).IsUnique();
         b.HasOne<FiscalYear>().WithMany().HasForeignKey(x => x.FiscalYearId).OnDelete(DeleteBehavior.Restrict);
     }
 

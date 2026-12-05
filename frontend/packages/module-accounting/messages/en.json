@@ -304,7 +304,8 @@
         "invalid_code": "Document type codes have 1 to 10 upper-case letters or digits.",
         "number_already_used": "The next number must be higher than the last number used ({lastNumber}). Documents cannot be numbered into a gap.",
         "format_locked": "The prefix and padding cannot change once the series has numbered a document.",
-        "prefix_in_use": "Another number series of the fiscal year already uses this prefix."
+        "prefix_in_use": "Another number series of the fiscal year already uses this prefix.",
+        "prefix_overlaps": "The prefix overlaps the prefix of another series ({prefix}), so document numbers could coincide."
       },
       "template": {
         "not_found": "The posting template does not exist.",

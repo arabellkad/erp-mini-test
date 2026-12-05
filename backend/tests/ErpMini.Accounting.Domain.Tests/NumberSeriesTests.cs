@@ -59,4 +59,15 @@ public class NumberSeriesTests
         ErrorCode(() => series.Update(Names, "FA26", 2, 5)).ShouldBe("accounting.number_series.format_locked");
         series.Update(new LocalizedText { ["sk"] = "Faktúry" }, "FA26", 2, 6);
     }
+
+    [Theory]
+    [InlineData("DF", "DF2", true)]       // DF2600001 = DF + 2600001 = DF2 + 600001
+    [InlineData("DF26", "DF", true)]
+    [InlineData("DF", "DFX", false)]
+    [InlineData("DF26", "DF27", false)]
+    [InlineData("ID", "DF", false)]
+    public void Prefixes_overlap_when_one_is_the_other_followed_by_digits(string a, string b, bool overlap)
+    {
+        NumberSeries.PrefixesOverlap(a, b).ShouldBe(overlap);
+    }
 }
