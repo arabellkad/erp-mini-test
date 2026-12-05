@@ -61,18 +61,22 @@ frontend
 
 - Business errors are RFC 7807 responses with a stable `code` (e.g. `accounting.entry.unbalanced`).
   The frontend translates the code, so the API stays language-neutral.
-- Account names and similar reference data are stored per language (`jsonb`). The API picks the
-  language from `Accept-Language` (supported: sk, en, cs, pl, hu).
-- Frontend: `next-intl` with `/sk/...` and `/en/...` routes. Every package has `messages/<locale>.json`.
-  To add Czech, Polish or Hungarian, move the locale from `plannedLocales` to `locales` in
-  `@erp/i18n` and add the message files.
+- An instance runs for one country (`Erp:Country`, ADR 0005). Its UI languages are the country's
+  language and English; the API accepts only those in `Accept-Language` and tells clients about them
+  at `GET /api/instance`.
+- Account names and similar reference data are stored per language (`jsonb`); a missing translation
+  falls back to English.
+- Frontend: `next-intl` with `/<language>/...` routes. The portal takes its locales from
+  `NEXT_PUBLIC_ERP_COUNTRY` (build time) and checks it against `/api/instance` at start. Every package
+  has `messages/<locale>.json`; to support a country's language add the message files and list the
+  language in `localesWithMessages` in `@erp/i18n`.
 
 ## Accounting specifics
 
 | Concept | Implementation |
 | --- | --- |
 | Účtové obdobie | `FiscalYear` with monthly `AccountingPeriod`s (Open/Locked) |
-| Účtový rozvrh | `Account` per fiscal year; seeded from `Seed/chart-of-accounts.json`, copied to the next year |
+| Účtový rozvrh | `Account` per fiscal year; seeded from the country pack's `chart-of-accounts.json`, copied to the next year |
 | Číselné rady | `NumberSeries` per document type and year; xmin concurrency token |
 | Doklad / zápis | `JournalEntry` (Draft → Posted) with `JournalLine`s (Debit = MD, Credit = D) |
 | Storno | `Kind = Reversal`, same lines with negated amounts |

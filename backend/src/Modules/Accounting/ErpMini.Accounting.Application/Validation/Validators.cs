@@ -78,6 +78,7 @@ public sealed class PostingTemplateRequestValidator : AbstractValidator<PostingT
     private static readonly string[] Agendas = ["general", "purchaseInvoice", "salesInvoice", "bank", "cash"];
     private static readonly string[] Sides = ["debit", "credit"];
     private static readonly string[] Amounts = ["total", "base", "vat", "manual"];
+    private static readonly string[] VatKinds = ["standard", "reduced", "secondReduced", "zero", "custom"];
 
     public PostingTemplateRequestValidator()
     {
@@ -89,8 +90,14 @@ public sealed class PostingTemplateRequestValidator : AbstractValidator<PostingT
             .WithErrorCode("accounting.template.invalid_agenda");
         RuleFor(x => x.DocumentType).MaximumLength(10);
         RuleFor(x => x.Description).MaximumLength(500);
-        RuleFor(x => x.VatRate).InclusiveBetween(0, 100).When(x => x.VatRate is not null)
+        RuleFor(x => x.VatKind).Must(k => VatKinds.Contains(k, StringComparer.OrdinalIgnoreCase))
+            .When(x => !string.IsNullOrEmpty(x.VatKind))
             .WithErrorCode("accounting.template.invalid_vat_rate");
+        RuleFor(x => x.VatRate).Must(r => r is >= 0 and <= 100 && decimal.Round(r.Value, 2) == r)
+            .When(x => string.Equals(x.VatKind, "custom", StringComparison.OrdinalIgnoreCase))
+            .WithErrorCode("accounting.template.invalid_vat_rate");
+        RuleFor(x => x.ReverseCharge).Equal(false).When(x => string.IsNullOrEmpty(x.VatKind))
+            .WithErrorCode("accounting.template.reverse_charge_without_vat");
         RuleFor(x => x.Lines).NotNull();
         RuleForEach(x => x.Lines).ChildRules(line =>
         {

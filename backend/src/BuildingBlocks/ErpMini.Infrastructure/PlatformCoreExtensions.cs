@@ -1,8 +1,10 @@
 using System.Text;
 using ErpMini.Infrastructure.Auth;
+using ErpMini.Infrastructure.Countries;
 using ErpMini.Infrastructure.Tenancy;
 using ErpMini.Infrastructure.Web;
 using ErpMini.SharedKernel;
+using ErpMini.SharedKernel.Countries;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
@@ -15,11 +17,13 @@ namespace ErpMini.Infrastructure;
 public static class PlatformCoreExtensions
 {
     /// <summary>
-    /// Services every host needs, whichever modules it runs: JWT validation, tenancy,
-    /// permission-based authorization, ProblemDetails error handling and OpenAPI.
+    /// Services every host needs, whichever modules it runs: the instance country, JWT validation,
+    /// tenancy, permission-based authorization, ProblemDetails error handling and OpenAPI.
     /// </summary>
     public static IServiceCollection AddErpPlatformCore(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddSingleton(CountryProfiles.Resolve(configuration[CountryProfiles.ConfigurationKey]));
+
         services.AddOptions<JwtOptions>()
             .Bind(configuration.GetSection(JwtOptions.SectionName))
             .ValidateDataAnnotations()
@@ -64,17 +68,19 @@ public static class PlatformCoreExtensions
         return services;
     }
 
-    /// <summary>Languages the platform serves. Add a culture here and a message file in the frontend.</summary>
-    public static readonly string[] SupportedCultures = ["sk", "en", "cs", "pl", "hu"];
-
-    /// <summary>Middleware order: errors → language → authentication → tenant → authorization.</summary>
+    /// <summary>
+    /// Middleware order: errors → language → authentication → tenant → authorization.
+    /// Only the instance's languages (the country's and English) are served; others fall back to the country's.
+    /// </summary>
     public static WebApplication UseErpPlatformCore(this WebApplication app)
     {
+        var country = app.Services.GetRequiredService<ICountryProfile>();
+        var cultures = country.Languages.ToArray();
         app.UseExceptionHandler();
         app.UseRequestLocalization(options => options
-            .SetDefaultCulture(SupportedCultures[0])
-            .AddSupportedCultures(SupportedCultures)
-            .AddSupportedUICultures(SupportedCultures));
+            .SetDefaultCulture(country.Language)
+            .AddSupportedCultures(cultures)
+            .AddSupportedUICultures(cultures));
         app.UseStatusCodePages();
         app.UseAuthentication();
         app.UseMiddleware<TenantMiddleware>();

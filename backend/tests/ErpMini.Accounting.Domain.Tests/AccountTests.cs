@@ -41,11 +41,12 @@ public class AccountTests
     }
 
     [Fact]
-    public void Name_falls_back_to_slovak()
+    public void Name_falls_back_to_english_then_to_any_language()
     {
         var names = new LocalizedText { ["sk"] = "Bankové účty", ["en"] = "Bank accounts" };
 
-        names.Get("en").ShouldBe("Bank accounts");
-        names.Get("hu").ShouldBe("Bankové účty");
+        names.Get("sk").ShouldBe("Bankové účty");
+        names.Get("cs").ShouldBe("Bank accounts");
+        new LocalizedText { ["sk"] = "Bankové účty" }.Get("cs").ShouldBe("Bankové účty");
     }
 }

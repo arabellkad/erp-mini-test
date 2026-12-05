@@ -4,6 +4,7 @@ using ErpMini.Platform.Identity.Domain;
 using ErpMini.Platform.Identity.Persistence;
 using ErpMini.Platform.Identity.Services;
 using ErpMini.SharedKernel;
+using ErpMini.SharedKernel.Countries;
 using FluentValidation;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -28,12 +29,13 @@ public sealed record MeResponse(UserDto User, IReadOnlyList<CompanyDto> Companie
 
 public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest>
 {
-    public RegisterRequestValidator()
+    public RegisterRequestValidator(ICountryProfile country)
     {
         RuleFor(x => x.Email).NotEmpty().EmailAddress().MaximumLength(256);
         RuleFor(x => x.Password).NotEmpty().MinimumLength(8);
         RuleFor(x => x.DisplayName).NotEmpty().MaximumLength(200);
-        RuleFor(x => x.PreferredLanguage).MaximumLength(10);
+        RuleFor(x => x.PreferredLanguage).Must(l => country.Languages.Contains(l!))
+            .WithErrorCode("auth.language_not_supported").When(x => x.PreferredLanguage is not null);
     }
 }
 
@@ -79,6 +81,7 @@ internal static class AuthEndpoints
         TokenService tokens,
         IOptions<IdentityModuleOptions> options,
         IClock clock,
+        ICountryProfile country,
         CancellationToken ct)
     {
         Guard.Against(!options.Value.AllowSelfRegistration, RegistrationDisabled);
@@ -88,7 +91,7 @@ internal static class AuthEndpoints
             UserName = request.Email,
             Email = request.Email,
             DisplayName = request.DisplayName,
-            PreferredLanguage = request.PreferredLanguage ?? "sk",
+            PreferredLanguage = request.PreferredLanguage ?? country.Language,
             CreatedAt = clock.UtcNow,
         };
         var result = await users.CreateAsync(user, request.Password);

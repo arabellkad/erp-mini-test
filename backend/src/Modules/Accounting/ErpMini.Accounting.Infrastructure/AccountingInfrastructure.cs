@@ -1,6 +1,8 @@
 using ErpMini.Accounting.Application.Abstractions;
+using ErpMini.Accounting.Infrastructure.Countries;
 using ErpMini.Accounting.Infrastructure.Persistence;
 using ErpMini.Infrastructure.Persistence;
+using ErpMini.SharedKernel.Countries;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -12,7 +14,7 @@ public static class AccountingInfrastructure
     {
         services.AddModuleDbContext<AccountingDbContext>(configuration, AccountingDbContext.SchemaName);
         services.AddScoped<IAccountingDb>(sp => sp.GetRequiredService<AccountingDbContext>());
-        services.AddSingleton<IChartTemplate, EmbeddedChartTemplate>();
+        services.AddSingleton(sp => AccountingCountryPacks.For(sp.GetRequiredService<ICountryProfile>().Code));
         return services;
     }
 }

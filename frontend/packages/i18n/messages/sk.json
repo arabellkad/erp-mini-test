@@ -25,8 +25,12 @@
   "errors": {
     "generic": "Nastala chyba. Skúste to znova.",
     "network": "Server je nedostupný.",
-    "validation": { "failed": "Skontrolujte zadané údaje." },
-    "concurrency": { "conflict": "Záznam medzitým zmenil niekto iný. Načítajte ho znova." },
+    "validation": {
+      "failed": "Skontrolujte zadané údaje."
+    },
+    "concurrency": {
+      "conflict": "Záznam medzitým zmenil niekto iný. Načítajte ho znova."
+    },
     "tenant": {
       "not_selected": "Vyberte firmu.",
       "not_member": "Do tejto firmy nemáte prístup."
@@ -38,13 +42,24 @@
       "email_taken": "Účet s týmto e-mailom už existuje.",
       "password_too_weak": "Heslo musí mať aspoň 8 znakov, veľké a malé písmeno a číslicu.",
       "registration_disabled": "Registrácia je vypnutá.",
-      "invalid_refresh_token": "Prihlásenie vypršalo. Prihláste sa znova."
+      "invalid_refresh_token": "Prihlásenie vypršalo. Prihláste sa znova.",
+      "language_not_supported": "Tento jazyk nie je v systéme k dispozícii."
     },
     "company": {
       "not_found": "Firma neexistuje.",
-      "ico": { "invalid": "IČO má 8 číslic." },
-      "dic": { "invalid": "DIČ má 10 číslic." },
-      "icdph": { "invalid": "IČ DPH má tvar SK1234567890." }
+      "ico": {
+        "invalid": "IČO má 8 číslic.",
+        "not_used": "IČO sa v tejto krajine nepoužíva."
+      },
+      "dic": {
+        "invalid": "DIČ má 10 číslic.",
+        "not_used": "DIČ sa v tejto krajine nepoužíva."
+      },
+      "icdph": {
+        "invalid": "IČ DPH má tvar SK1234567890.",
+        "not_used": "IČ DPH sa v tejto krajine nepoužíva."
+      },
+      "country_mismatch": "Firma musí byť z krajiny, pre ktorú je systém nastavený."
     }
   }
 }

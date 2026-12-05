@@ -123,10 +123,10 @@ public sealed class LocalizedText : Dictionary<string, string>
 
     public LocalizedText(IDictionary<string, string> values) : base(values, StringComparer.OrdinalIgnoreCase) { }
 
-    /// <summary>The name in <paramref name="language"/>, else Slovak, else any.</summary>
+    /// <summary>The name in <paramref name="language"/>, else English, else any (names are stored in the instance's languages).</summary>
     public string Get(string language) =>
         TryGetValue(language, out var value) ? value
-        : TryGetValue("sk", out var sk) ? sk
+        : TryGetValue("en", out var en) ? en
         : Values.FirstOrDefault() ?? "";
 }
 

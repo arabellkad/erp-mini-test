@@ -25,8 +25,12 @@
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "network": "The server is unavailable.",
-    "validation": { "failed": "Please check the entered data." },
-    "concurrency": { "conflict": "Someone else changed this record. Reload it and try again." },
+    "validation": {
+      "failed": "Please check the entered data."
+    },
+    "concurrency": {
+      "conflict": "Someone else changed this record. Reload it and try again."
+    },
     "tenant": {
       "not_selected": "Select a company.",
       "not_member": "You have no access to this company."
@@ -38,13 +42,24 @@
       "email_taken": "An account with this email already exists.",
       "password_too_weak": "The password needs at least 8 characters with upper- and lower-case letters and a digit.",
       "registration_disabled": "Registration is disabled.",
-      "invalid_refresh_token": "Your session expired. Please sign in again."
+      "invalid_refresh_token": "Your session expired. Please sign in again.",
+      "language_not_supported": "This language is not available in the system."
     },
     "company": {
       "not_found": "The company does not exist.",
-      "ico": { "invalid": "IČO has 8 digits." },
-      "dic": { "invalid": "DIČ has 10 digits." },
-      "icdph": { "invalid": "VAT ID looks like SK1234567890." }
+      "ico": {
+        "invalid": "IČO has 8 digits.",
+        "not_used": "The company ID (IČO) is not used in this country."
+      },
+      "dic": {
+        "invalid": "DIČ has 10 digits.",
+        "not_used": "The tax ID (DIČ) is not used in this country."
+      },
+      "icdph": {
+        "invalid": "VAT ID looks like SK1234567890.",
+        "not_used": "The VAT ID is not used in this country."
+      },
+      "country_mismatch": "The company must be from the country the system is set up for."
     }
   }
 }

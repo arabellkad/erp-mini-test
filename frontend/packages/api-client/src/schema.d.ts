@@ -4,6 +4,41 @@
  */
 
 export interface paths {
+    "/api/instance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InstanceDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/register": {
         parameters: {
             query?: never;
@@ -1017,6 +1052,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/accounting/vat-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    date?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VatRateDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/accounting/journal-entries": {
         parameters: {
             query?: never;
@@ -1535,6 +1607,8 @@ export interface components {
             amountIncludesVat: boolean;
             /** Format: double */
             vatRate: null | number;
+            /** Format: date */
+            date?: null | string;
         };
         AuthResponse: {
             accessToken: string;
@@ -1650,6 +1724,14 @@ export interface components {
             credit: number;
             /** Format: double */
             balance: number;
+        };
+        InstanceDto: {
+            country: string;
+            defaultLanguage: string;
+            languages: string[];
+            currency: string;
+            timeZone: string;
+            companyIdentifiers: string[];
         };
         JournalEntryDto: {
             /** Format: uuid */
@@ -1805,8 +1887,12 @@ export interface components {
             agenda: string;
             documentType: null | string;
             description: null | string;
+            vatKind: null | string;
             /** Format: double */
             vatRate: null | number;
+            reverseCharge: boolean;
+            /** Format: double */
+            currentVatRate: null | number;
             isActive: boolean;
             lines: components["schemas"]["PostingTemplateLineDto"][];
         };
@@ -1832,8 +1918,10 @@ export interface components {
             agenda: string;
             documentType: null | string;
             description: null | string;
+            vatKind: null | string;
             /** Format: double */
             vatRate: null | number;
+            reverseCharge: boolean;
             isActive: boolean;
             lines: components["schemas"]["PostingTemplateLineRequest"][];
         };
@@ -1902,6 +1990,15 @@ export interface components {
             email: string;
             displayName: string;
             preferredLanguage: string;
+        };
+        VatRateDto: {
+            kind: string;
+            /** Format: double */
+            rate: number;
+            /** Format: date */
+            validFrom: null | string;
+            /** Format: date */
+            validTo: null | string;
         };
         YearClosingPreviewDto: {
             /** Format: uuid */

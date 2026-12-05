@@ -9,7 +9,7 @@ import {
 } from "@erp/ui";
 import {
   templateAgendas, useAccounts, useAddStandardTemplates, useDeletePostingTemplate, useErrorMessage, useNumberSeries,
-  usePostingTemplates, useSavePostingTemplate, type TemplateAgenda,
+  usePostingTemplates, useSavePostingTemplate, useVatRates, vatKinds, type TemplateAgenda, type VatKind,
 } from "../api";
 import { useAccounting } from "../context";
 
@@ -17,7 +17,6 @@ type Side = "debit" | "credit";
 type AmountKind = "total" | "base" | "vat" | "manual";
 
 const amountKinds: readonly AmountKind[] = ["total", "base", "vat", "manual"];
-const commonVatRates = [23, 19, 5, 0];
 
 /** Predkontácie: list grouped by agenda, with an editor for new and existing templates. */
 export function PostingTemplatesPage() {
@@ -124,7 +123,10 @@ export function PostingTemplatesPage() {
                       {!x.isActive ? <Badge className="ml-2">{t("templates.inactive")}</Badge> : null}
                     </Td>
                     <Td>{x.documentType ?? "—"}</Td>
-                    <Td className="tabular-nums">{x.vatRate === null ? "—" : formatPercent(x.vatRate, locale)}</Td>
+                    <Td className="whitespace-nowrap tabular-nums">
+                      {x.vatKind === null ? "—" : x.currentVatRate === null ? t(`templates.vatKinds.${x.vatKind}`) : formatPercent(x.currentVatRate, locale)}
+                      {x.reverseCharge ? <Badge className="ml-2" title={t("templates.reverseCharge")}>{t("templates.reverseChargeShort")}</Badge> : null}
+                    </Td>
                     <Td><PostingSummary template={x} /></Td>
                     <Td className="whitespace-nowrap text-right">
                       <Button variant="ghost" size="sm" onClick={() => startEditing(x)}>{tc("edit")}</Button>
@@ -185,7 +187,7 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
   const { data: series } = useNumberSeries(year?.id);
   const save = useSavePostingTemplate();
   const listId = useId();
-  const ratesId = useId();
+  const { data: rates } = useVatRates();
 
   const [form, setForm] = useState(() => ({
     code: template?.code ?? "",
@@ -194,7 +196,9 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
     agenda: (template?.agenda ?? "general") as TemplateAgenda,
     documentType: template?.documentType ?? "",
     description: template?.description ?? "",
-    vatRate: template?.vatRate === null || template?.vatRate === undefined ? "" : String(template.vatRate).replace(".", locale === "en" ? "." : ","),
+    vatKind: (template?.vatKind ?? "") as VatKind | "",
+    customRate: template?.vatRate === null || template?.vatRate === undefined ? "" : String(template.vatRate).replace(".", locale === "en" ? "." : ","),
+    reverseCharge: template?.reverseCharge ?? false,
     isActive: template?.isActive ?? true,
   }));
   const [lines, setLines] = useState<LineState[]>(() =>
@@ -214,9 +218,10 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
     return form.documentType && !codes.includes(form.documentType) ? [...codes, form.documentType] : codes;
   }, [series, form.documentType]);
 
-  const vatRate = form.vatRate.trim() === "" ? null : parseAmount(form.vatRate);
-  const vatInvalid = form.vatRate.trim() !== "" && (vatRate === null || vatRate < 0 || vatRate > 100);
-  const hasVat = vatRate !== null && !vatInvalid;
+  const customRate = parseAmount(form.customRate);
+  const vatInvalid = form.vatKind === "custom" && (form.customRate.trim() === "" || customRate === null || customRate < 0 || customRate > 100);
+  const hasVat = form.vatKind !== "" && !vatInvalid;
+  const reverseCharge = hasVat && form.reverseCharge;
   const balance = useMemo(() => {
     if (lines.some((l) => l.amount === "manual")) return "manual" as const;
     let bases = 0;
@@ -224,10 +229,11 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
     for (const l of lines) {
       const sign = l.side === "debit" ? 1 : -1;
       if (l.amount === "total" || l.amount === "base") bases += sign;
-      if (l.amount === "total" || l.amount === "vat") vats += sign;
+      // With reverse charge the total is the base alone; the VAT is self-assessed on both sides.
+      if (l.amount === "vat" || (l.amount === "total" && !reverseCharge)) vats += sign;
     }
     return bases === 0 && vats === 0 ? ("balanced" as const) : ("unbalanced" as const);
-  }, [lines]);
+  }, [lines, reverseCharge]);
   const vatLinesWithoutRate = !hasVat && lines.some((l) => l.amount === "base" || l.amount === "vat");
 
   function update(key: number, patch: Partial<LineState>) {
@@ -252,7 +258,9 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
                   agenda: form.agenda,
                   documentType: form.documentType || null,
                   description: form.description.trim() || null,
-                  vatRate: hasVat ? vatRate : null,
+                  vatKind: hasVat ? form.vatKind : null,
+                  vatRate: hasVat && form.vatKind === "custom" ? customRate : null,
+                  reverseCharge,
                   isActive: form.isActive,
                   lines: lines.map((l) => ({ accountNumber: l.accountNumber, side: l.side, amount: l.amount, text: l.text.trim() || null })),
                 },
@@ -273,7 +281,7 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
               <Input id="tpl-en" maxLength={200} value={form.en} onChange={(e) => setForm({ ...form, en: e.target.value })} />
             </Field>
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_9rem_9rem_1fr]">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_9rem_17rem_1fr]">
             <Field label={t("templates.agenda")} htmlFor="tpl-agenda">
               <Select id="tpl-agenda" value={form.agenda} onChange={(e) => setForm({ ...form, agenda: e.target.value as TemplateAgenda })}>
                 {templateAgendas.map((a) => <option key={a} value={a}>{t(`templates.agendas.${a}`)}</option>)}
@@ -285,10 +293,32 @@ function TemplateEditor({ template, onDone }: { template?: PostingTemplate; onDo
                 {documentTypes.map((c) => <option key={c} value={c}>{c}</option>)}
               </Select>
             </Field>
-            <Field label={t("templates.vatRate")} htmlFor="tpl-vat" hint={hasVat ? undefined : t("templates.noVat")}>
-              <Input id="tpl-vat" inputMode="decimal" list={ratesId} aria-invalid={vatInvalid || undefined} value={form.vatRate}
-                onChange={(e) => setForm({ ...form, vatRate: e.target.value })} />
-              <datalist id={ratesId}>{commonVatRates.map((r) => <option key={r} value={r} />)}</datalist>
+            <Field label={t("templates.vatRate")} htmlFor="tpl-vat" hint={t("templates.vatKindHint")}>
+              <div className="flex gap-2">
+                <Select id="tpl-vat" value={form.vatKind} onChange={(e) => setForm({ ...form, vatKind: e.target.value as VatKind | "" })}>
+                  <option value="">{t("templates.noVat")}</option>
+                  {vatKinds.map((k) => {
+                    const rate = rates?.find((r) => r.kind === k);
+                    if (k !== "custom" && !rate && form.vatKind !== k) return null;
+                    return (
+                      <option key={k} value={k}>
+                        {t(`templates.vatKinds.${k}`)}{rate ? ` (${formatPercent(rate.rate, locale)})` : ""}
+                      </option>
+                    );
+                  })}
+                </Select>
+                {form.vatKind === "custom" ? (
+                  <Input aria-label={t("templates.customRate")} inputMode="decimal" className="w-20 text-right tabular-nums"
+                    aria-invalid={vatInvalid || undefined} value={form.customRate}
+                    onChange={(e) => setForm({ ...form, customRate: e.target.value })} />
+                ) : null}
+              </div>
+              {form.vatKind !== "" ? (
+                <label className="mt-2 flex items-center gap-2 text-sm">
+                  <input type="checkbox" checked={form.reverseCharge} onChange={(e) => setForm({ ...form, reverseCharge: e.target.checked })} />
+                  {t("templates.reverseCharge")}
+                </label>
+              ) : null}
             </Field>
             <Field label={t("templates.defaultDescription")} htmlFor="tpl-desc">
               <Input id="tpl-desc" maxLength={500} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />

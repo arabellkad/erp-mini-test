@@ -183,11 +183,28 @@ export function useAddStandardTemplates() {
 export function useApplyPostingTemplate() {
   const client = useErpClient();
   return useMutation({
-    mutationFn: async ({ id, amount, amountIncludesVat, vatRate }: { id: string; amount: number; amountIncludesVat: boolean; vatRate: number | null }) =>
+    mutationFn: async ({ id, amount, amountIncludesVat, vatRate, date }:
+      { id: string; amount: number; amountIncludesVat: boolean; vatRate: number | null; date?: string | null }) =>
       (await client.POST("/api/accounting/posting-templates/{id}/apply", {
         params: { path: { id } },
-        body: { amount, amountIncludesVat, vatRate },
+        body: { amount, amountIncludesVat, vatRate, date: date || null },
       })).data!,
+  });
+}
+
+export type VatKind = "standard" | "reduced" | "secondReduced" | "zero" | "custom";
+export const vatKinds: readonly VatKind[] = ["standard", "reduced", "secondReduced", "zero", "custom"];
+
+/** The country's VAT rates valid on <paramref name="date"/> (default: today). */
+export function useVatRates(date?: string | null) {
+  const client = useErpClient();
+  return useQuery({
+    queryKey: ["accounting", "vat-rates", date ?? "today"],
+    queryFn: async () =>
+      (await client.GET("/api/accounting/vat-rates", {
+        params: { query: { date: date ?? new Date().toISOString().slice(0, 10) } },
+      })).data!,
+    staleTime: Infinity,
   });
 }
 

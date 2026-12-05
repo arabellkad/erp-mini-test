@@ -146,7 +146,12 @@ public sealed record PagedResult<T>(IReadOnlyList<T> Items, int Page, int PageSi
 /// </summary>
 public sealed record PostingTemplateLineDto(int LineNo, string AccountNumber, string Side, string Amount, string? Text);
 
-/// <summary>Predkontácia. <see cref="Agenda"/> is <c>general</c>, <c>purchaseInvoice</c>, <c>salesInvoice</c>, <c>bank</c> or <c>cash</c>.</summary>
+/// <summary>
+/// Predkontácia. <see cref="Agenda"/> is <c>general</c>, <c>purchaseInvoice</c>, <c>salesInvoice</c>, <c>bank</c> or <c>cash</c>.
+/// <see cref="VatKind"/> is <c>standard</c>, <c>reduced</c>, <c>secondReduced</c>, <c>zero</c> or <c>custom</c>
+/// (null: no VAT); <see cref="VatRate"/> is the percentage of a custom rate. <see cref="CurrentVatRate"/> is the
+/// rate that applies today. <see cref="ReverseCharge"/>: prenesenie daňovej povinnosti.
+/// </summary>
 public sealed record PostingTemplateDto(
     Guid Id,
     string Code,
@@ -155,7 +160,10 @@ public sealed record PostingTemplateDto(
     string Agenda,
     string? DocumentType,
     string? Description,
+    string? VatKind,
     decimal? VatRate,
+    bool ReverseCharge,
+    decimal? CurrentVatRate,
     bool IsActive,
     IReadOnlyList<PostingTemplateLineDto> Lines);
 
@@ -167,15 +175,22 @@ public sealed record PostingTemplateRequest(
     string Agenda,
     string? DocumentType,
     string? Description,
+    string? VatKind,
     decimal? VatRate,
+    bool ReverseCharge,
     bool IsActive,
     IReadOnlyList<PostingTemplateLineRequest> Lines);
 
 /// <summary>
 /// Applies a template to a document amount: the total with VAT when <see cref="AmountIncludesVat"/>,
-/// else the base. <see cref="VatRate"/> overrides the template's rate for this document.
+/// else the base (with reverse charge the amount is always the base). The VAT rate is the one of the
+/// template's kind valid on <see cref="Date"/> (default: today); <see cref="VatRate"/> overrides it for
+/// this document.
 /// </summary>
-public sealed record ApplyPostingTemplateRequest(decimal Amount, bool AmountIncludesVat, decimal? VatRate);
+public sealed record ApplyPostingTemplateRequest(decimal Amount, bool AmountIncludesVat, decimal? VatRate, DateOnly? Date = null);
+
+/// <summary>A VAT rate of the instance's country. <see cref="Kind"/> as in <see cref="PostingTemplateDto.VatKind"/>.</summary>
+public sealed record VatRateDto(string Kind, decimal Rate, DateOnly? ValidFrom, DateOnly? ValidTo);
 
 /// <summary>
 /// Journal lines produced by a template. Manual lines have zero on both sides and are completed by

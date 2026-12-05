@@ -9,7 +9,21 @@ public sealed record AccountBalance(string AccountNumber, AccountType Type, deci
 public sealed record ClosingLine(string AccountNumber, decimal Debit, decimal Credit);
 
 /// <summary>
-/// The entries that close a fiscal year and open the next one, following Slovak practice:
+/// The accounts year closing uses. They come from the country pack (ADR 0005); in Slovakia and the
+/// Czech Republic they are 701, 702, 710 and 431.
+/// </summary>
+public sealed record ClosingAccounts(
+    string OpeningBalance,
+    string ClosingBalance,
+    string ProfitAndLoss,
+    string ResultPendingApproval)
+{
+    public IReadOnlyList<string> All => [OpeningBalance, ClosingBalance, ProfitAndLoss, ResultPendingApproval];
+}
+
+/// <summary>
+/// The entries that close a fiscal year and open the next one, following Slovak and Czech practice
+/// (account numbers from <see cref="ClosingAccounts"/>):
 /// <list type="number">
 /// <item>Result accounts (classes 5, 6) are closed to 710 Účet ziskov a strát.</item>
 /// <item>The result (zisk / strata) moves from 710 to 702 Konečný účet súvahový.</item>
@@ -26,16 +40,9 @@ public sealed record YearClosingPlan(
     IReadOnlyList<ClosingLine> BalanceClosing,
     IReadOnlyList<ClosingLine> Opening)
 {
-    public const string OpeningBalanceAccount = "701";
-    public const string ClosingBalanceAccount = "702";
-    public const string ProfitAndLossAccount = "710";
-    public const string ResultPendingApprovalAccount = "431";
-
-    public static readonly IReadOnlyList<string> RequiredAccounts =
-        [OpeningBalanceAccount, ClosingBalanceAccount, ProfitAndLossAccount, ResultPendingApprovalAccount];
-
-    public static YearClosingPlan Calculate(IEnumerable<AccountBalance> balances)
+    public static YearClosingPlan Calculate(IEnumerable<AccountBalance> balances, ClosingAccounts accounts)
     {
+
         var nonZero = balances.Where(b => b.Balance != 0).OrderBy(b => b.AccountNumber, StringComparer.Ordinal).ToList();
         var results = nonZero.Where(b => b.Type is AccountType.Expense or AccountType.Revenue).ToList();
         var balanceSheet = nonZero.Where(b => b.Type is AccountType.Asset or AccountType.Liability).ToList();
@@ -43,16 +50,16 @@ public sealed record YearClosingPlan(
         // Profit is a credit balance on the result accounts.
         var profit = -results.Sum(b => b.Balance);
 
-        var resultClosing = CloseAgainst(results, ProfitAndLossAccount);
+        var resultClosing = CloseAgainst(results, accounts.ProfitAndLoss);
 
         var profitTransfer = profit switch
         {
-            > 0 => new List<ClosingLine> { new(ProfitAndLossAccount, profit, 0), new(ClosingBalanceAccount, 0, profit) },
-            < 0 => [new(ClosingBalanceAccount, -profit, 0), new(ProfitAndLossAccount, 0, -profit)],
+            > 0 => new List<ClosingLine> { new(accounts.ProfitAndLoss, profit, 0), new(accounts.ClosingBalance, 0, profit) },
+            < 0 => [new(accounts.ClosingBalance, -profit, 0), new(accounts.ProfitAndLoss, 0, -profit)],
             _ => [],
         };
 
-        var balanceClosing = CloseAgainst(balanceSheet, ClosingBalanceAccount);
+        var balanceClosing = CloseAgainst(balanceSheet, accounts.ClosingBalance);
 
         var opening = new List<ClosingLine>();
         foreach (var b in balanceSheet)
@@ -62,14 +69,14 @@ public sealed record YearClosingPlan(
 
         if (profit > 0)
         {
-            opening.Add(new ClosingLine(ResultPendingApprovalAccount, 0, profit));
+            opening.Add(new ClosingLine(accounts.ResultPendingApproval, 0, profit));
         }
         else if (profit < 0)
         {
-            opening.Add(new ClosingLine(ResultPendingApprovalAccount, -profit, 0));
+            opening.Add(new ClosingLine(accounts.ResultPendingApproval, -profit, 0));
         }
 
-        AddCounterLines(opening, OpeningBalanceAccount);
+        AddCounterLines(opening, accounts.OpeningBalance);
 
         return new YearClosingPlan(profit, resultClosing, profitTransfer, balanceClosing, opening);
     }

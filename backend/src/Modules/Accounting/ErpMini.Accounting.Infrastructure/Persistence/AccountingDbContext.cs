@@ -126,7 +126,9 @@ public sealed class AccountingDbContext(DbContextOptions<AccountingDbContext> op
         b.Property(x => x.Agenda).HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.DocumentType).HasMaxLength(10);
         b.Property(x => x.Description).HasMaxLength(500);
+        b.Property(x => x.VatKind).HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.VatRate).HasPrecision(5, 2);
+        b.Ignore(x => x.Vat);
         b.Property(x => x.Version).IsRowVersion();
         b.HasIndex(x => new { x.CompanyId, x.Code }).IsUnique();
         b.HasMany(x => x.Lines).WithOne().HasForeignKey(l => l.PostingTemplateId).OnDelete(DeleteBehavior.Cascade);

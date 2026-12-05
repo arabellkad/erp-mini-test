@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Seed/chart-of-accounts.json" LogicalName="chart-of-accounts.json" />
+    <EmbeddedResource Include="Countries/*/chart-of-accounts.json" LogicalName="%(RecursiveDir)chart-of-accounts.json" />
   </ItemGroup>
 
 </Project>

@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ErpMini.Accounting.Application.Services;
 
-public sealed class FiscalYearService(IAccountingDb db, IChartTemplate template, ITenantContext tenant, PostingTemplateService postingTemplates)
+public sealed class FiscalYearService(IAccountingDb db, IAccountingCountryPack pack, ITenantContext tenant, PostingTemplateService postingTemplates)
 {
     public async Task<IReadOnlyList<FiscalYearDto>> ListAsync(CancellationToken ct) =>
         (await db.FiscalYears.Include(y => y.Periods).OrderByDescending(y => y.StartDate).ToListAsync(ct))
@@ -33,7 +33,7 @@ public sealed class FiscalYearService(IAccountingDb db, IChartTemplate template,
         DateOnly start, DateOnly end, string? code, Guid? copyChartFrom, CancellationToken ct)
     {
         var companyId = tenant.RequiredCompanyId;
-        var year = FiscalYear.Create(companyId, start, end, code);
+        var year = FiscalYear.Create(companyId, start, end, code, pack.MaxFiscalYearMonths);
 
         var overlaps = await db.FiscalYears.AnyAsync(y => y.StartDate <= end && y.EndDate >= start, ct);
         Guard.Against(overlaps, AccountingErrors.FiscalYear.Overlaps);
@@ -47,10 +47,10 @@ public sealed class FiscalYearService(IAccountingDb db, IChartTemplate template,
 
         if (source is null)
         {
-            db.Accounts.AddRange(template.Accounts.Select(t =>
+            db.Accounts.AddRange(pack.ChartOfAccounts.Select(t =>
                 Account.CreateSynthetic(companyId, year.Id, t.Number, new LocalizedText(t.Names), t.Type, t.TaxRelevant)));
-            db.NumberSeries.AddRange(Domain.Journal.NumberSeries.Defaults.Select(s =>
-                Domain.Journal.NumberSeries.Create(companyId, year.Id, s.Code, new LocalizedText(s.Names), DefaultPrefix(s.Code, start))));
+            db.NumberSeries.AddRange(pack.NumberSeries.Select(s =>
+                Domain.Journal.NumberSeries.Create(companyId, year.Id, s.DocumentType, new LocalizedText(s.Names), DefaultPrefix(s.DocumentType, start))));
 
             // A company's first fiscal year also brings the standard predkontácie.
             if (!await db.FiscalYears.AnyAsync(ct))

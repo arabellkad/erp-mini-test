@@ -17,6 +17,8 @@ internal static class AccountingEndpoints
         MapAccounts(api.MapGroup("/accounts").WithTags("Accounting: chart of accounts"));
         MapNumberSeries(api.MapGroup("/number-series").WithTags("Accounting: number series"));
         MapPostingTemplates(api.MapGroup("/posting-templates").WithTags("Accounting: posting templates"));
+        api.MapGet("/vat-rates", (DateOnly? date, PostingTemplateService s) => s.VatRates(date))
+            .WithTags("Accounting: posting templates").RequirePermission(AccountingPermissions.View);
         MapJournal(api.MapGroup("/journal-entries").WithTags("Accounting: journal"));
         MapReports(api.MapGroup("/reports").WithTags("Accounting: reports"));
     }
@@ -147,8 +149,8 @@ internal static class AccountingEndpoints
         {
             var report = await s.TrialBalanceAsync(query, ct);
             return IsCsv(format)
-                ? Csv.File("obratova-predvaha.csv",
-                    ["Účet", "Názov", "PS MD", "PS D", "Obraty MD", "Obraty D", "KS MD", "KS D"],
+                ? Csv.File("trialBalance", null,
+                    ["account", "name", "openingDebit", "openingCredit", "turnoverDebit", "turnoverCredit", "closingDebit", "closingCredit"],
                     report.Rows.Append(report.Totals).Select(r => new object?[]
                         { r.AccountNumber, r.AccountName, r.OpeningDebit, r.OpeningCredit, r.TurnoverDebit, r.TurnoverCredit, r.ClosingDebit, r.ClosingCredit }))
                 : Results.Ok(report);
@@ -159,8 +161,8 @@ internal static class AccountingEndpoints
         {
             var report = await s.GeneralLedgerAsync(fiscalYearId, fromPeriod, toPeriod, includeClosing ?? false, ct);
             return IsCsv(format)
-                ? Csv.File("hlavna-kniha.csv",
-                    ["Účet", "Názov", "Obdobie", "MD", "D", "Zostatok"],
+                ? Csv.File("generalLedger", null,
+                    ["account", "name", "period", "debit", "credit", "balance"],
                     report.Accounts.SelectMany(a => a.Periods.Select(p => new object?[]
                         { a.AccountNumber, a.AccountName, p.Period, p.Debit, p.Credit, p.Balance })))
                 : Results.Ok(report);
@@ -171,8 +173,8 @@ internal static class AccountingEndpoints
         {
             var report = await s.AccountCardAsync(fiscalYearId, accountNumber, from, to, includeClosing ?? false, ct);
             return IsCsv(format)
-                ? Csv.File($"karta-uctu-{accountNumber}.csv",
-                    ["Dátum", "Doklad", "Účet", "Popis", "Text", "MD", "D", "Zostatok"],
+                ? Csv.File("accountCard", accountNumber,
+                    ["date", "document", "account", "description", "text", "debit", "credit", "balance"],
                     report.Lines.Select(l => new object?[]
                         { l.AccountingDate, l.Number, l.AccountNumber, l.Description, l.Text, l.Debit, l.Credit, l.Balance }))
                 : Results.Ok(report);
@@ -182,8 +184,8 @@ internal static class AccountingEndpoints
         {
             var report = await s.JournalAsync(fiscalYearId, from, to, ct);
             return IsCsv(format)
-                ? Csv.File("dennik.csv",
-                    ["Dátum", "Doklad", "Typ", "Popis", "Riadok", "Účet", "Názov účtu", "MD", "D", "Text"],
+                ? Csv.File("journal", null,
+                    ["date", "document", "type", "description", "line", "account", "accountName", "debit", "credit", "text"],
                     report.Lines.Select(l => new object?[]
                         { l.AccountingDate, l.Number, l.DocumentType, l.Description, l.LineNo, l.AccountNumber, l.AccountName, l.Debit, l.Credit, l.Text }))
                 : Results.Ok(report);

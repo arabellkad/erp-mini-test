@@ -1,5 +1,6 @@
 using ErpMini.Accounting.Api;
 using ErpMini.Infrastructure;
+using ErpMini.Infrastructure.Countries;
 using Scalar.AspNetCore;
 
 // Standalone accounting host. It validates tokens issued by the platform identity
@@ -19,12 +20,15 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+// Refuses to start when the database belongs to an instance of another country (ADR 0005).
+await app.EnsureInstanceCountryAsync();
+
 if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     await app.Services.MigrateAccountingAsync();
 }
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous().ExcludeFromDescription();
+app.MapErpPlatformEndpoints();
 app.MapAccountingEndpoints();
 
 await app.RunAsync();

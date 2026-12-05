@@ -201,8 +201,8 @@
       "documentType": "Document type",
       "anyDocumentType": "any",
       "vat": "VAT",
-      "vatRate": "VAT rate (%)",
-      "noVat": "Empty = no VAT",
+      "vatRate": "VAT rate",
+      "noVat": "No VAT",
       "defaultDescription": "Default entry description",
       "posting": "Posting",
       "lines": "Lines",
@@ -242,7 +242,20 @@
       "apply": "Apply",
       "applyHint": "Applying replaces the entry's lines; you can edit them afterwards.",
       "manage": "Manage templates",
-      "pickerEmpty": "You have no posting templates to fill in the lines for you yet."
+      "pickerEmpty": "You have no posting templates to fill in the lines for you yet.",
+      "vatKinds": {
+        "standard": "standard",
+        "reduced": "reduced",
+        "secondReduced": "second reduced",
+        "zero": "zero",
+        "custom": "other rate"
+      },
+      "vatKindHint": "The rate follows the document date.",
+      "customRate": "Rate in %",
+      "reverseCharge": "Reverse charge",
+      "reverseChargeShort": "RC",
+      "reverseChargeBase": "base (reverse charge)",
+      "vatRateOverride": "Empty = the rate valid on the document date; type a rate to override it for this document."
     }
   },
   "errors": {
@@ -301,7 +314,9 @@
         "inactive": "The posting template is inactive.",
         "zero_amount": "Enter a non-zero amount.",
         "invalid_agenda": "Unknown agenda, side or amount kind.",
-        "name_required": "Enter the template name."
+        "name_required": "Enter the template name.",
+        "vat_rate_not_found": "No VAT rate of this kind is valid on the document date.",
+        "reverse_charge_without_vat": "Reverse charge needs a VAT rate."
       }
     }
   }

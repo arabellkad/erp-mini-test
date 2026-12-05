@@ -1,4 +1,5 @@
 using ErpMini.Accounting.Application;
+using ErpMini.Accounting.Application.Abstractions;
 using ErpMini.Accounting.Infrastructure;
 using ErpMini.Accounting.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Routing;
@@ -18,6 +19,8 @@ public static class AccountingModule
 
     public static IEndpointRouteBuilder MapAccountingEndpoints(this IEndpointRouteBuilder routes)
     {
+        // Fails at startup when the instance's country has no accounting pack (ADR 0005).
+        routes.ServiceProvider.GetRequiredService<IAccountingCountryPack>();
         AccountingEndpoints.Map(routes);
         return routes;
     }

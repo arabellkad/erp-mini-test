@@ -1,15 +1,20 @@
 /**
- * Languages of the platform. To add Czech, Polish or Hungarian: move the code from
- * `plannedLocales` to `locales` and add `<code>.json` message files to every package's
- * `messages/` folder (and the account names to the chart-of-accounts seed).
+ * Languages of the platform. An instance runs in one country (ADR 0005) and offers that country's
+ * language plus English; {@link instanceLocales} picks them. A language is usable once every package
+ * has its `messages/<code>.json` file: then add it to `localesWithMessages` (and the account names to
+ * the country's chart of accounts).
  */
-export const locales = ["sk", "en"] as const;
-export const plannedLocales = ["cs", "pl", "hu"] as const;
-export const defaultLocale = "sk" satisfies Locale;
+export const allLocales = ["sk", "cs", "pl", "hu", "en"] as const;
+export type Locale = (typeof allLocales)[number];
 
-export type Locale = (typeof locales)[number];
+/** Languages whose message files exist in every package. */
+export const localesWithMessages: readonly Locale[] = ["sk", "en"];
 
-export const localeNames: Record<Locale | (typeof plannedLocales)[number], string> = {
+/** The language of each country an instance can be configured for. */
+export const countryLanguages = { SK: "sk", CZ: "cs", PL: "pl", HU: "hu" } as const satisfies Record<string, Locale>;
+export type Country = keyof typeof countryLanguages;
+
+export const localeNames: Record<Locale, string> = {
   sk: "Slovenčina",
   en: "English",
   cs: "Čeština",
@@ -17,8 +22,24 @@ export const localeNames: Record<Locale | (typeof plannedLocales)[number], strin
   hu: "Magyar",
 };
 
+/**
+ * The UI languages of an instance of <paramref name="country"/>: the country's language (the default)
+ * and English. Throws for an unknown country or a language without messages, so a misconfigured
+ * portal fails at build/start instead of showing another country's language.
+ */
+export function instanceLocales(country: string): { locales: readonly [Locale, "en"]; defaultLocale: Locale } {
+  const language = countryLanguages[country.toUpperCase() as Country] as Locale | undefined;
+  if (!language) {
+    throw new Error(`Unknown ERP country '${country}'. Known: ${Object.keys(countryLanguages).join(", ")}.`);
+  }
+  if (!localesWithMessages.includes(language)) {
+    throw new Error(`The portal has no '${language}' messages yet, so it cannot run for country ${country.toUpperCase()}.`);
+  }
+  return { locales: [language, "en"], defaultLocale: language };
+}
+
 export function isLocale(value: string | undefined): value is Locale {
-  return !!value && (locales as readonly string[]).includes(value);
+  return !!value && (allLocales as readonly string[]).includes(value);
 }
 
 /** Amount with two decimals and grouping in the locale's style (1 234,50 in Slovak). */
@@ -46,7 +67,7 @@ interface DateStyle {
  * Fixed date patterns per language. Intl's Slovak short format is "4. 12. 2026" (with spaces,
  * no padding), so the patterns are spelled out instead of taken from Intl.
  */
-const dateStyles: Record<Locale | (typeof plannedLocales)[number], DateStyle> = {
+const dateStyles: Record<Locale, DateStyle> = {
   sk: { order: "dmy", separator: ".", suffix: "", placeholder: "dd.mm.rrrr" },
   cs: { order: "dmy", separator: ".", suffix: "", placeholder: "dd.mm.rrrr" },
   pl: { order: "dmy", separator: ".", suffix: "", placeholder: "dd.mm.rrrr" },

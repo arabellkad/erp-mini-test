@@ -2,14 +2,21 @@ using ErpMini.Accounting.Application.Abstractions;
 using ErpMini.Accounting.Contracts;
 using ErpMini.Accounting.Domain;
 using ErpMini.Accounting.Domain.Templates;
+using ErpMini.Accounting.Domain.Tax;
 using ErpMini.SharedKernel;
 using Microsoft.EntityFrameworkCore;
 
 namespace ErpMini.Accounting.Application.Services;
 
 /// <summary>Predkontácie: company-wide posting templates, valid across fiscal years.</summary>
-public sealed class PostingTemplateService(IAccountingDb db, ITenantContext tenant) : IPostingTemplateApi
+public sealed class PostingTemplateService(IAccountingDb db, ITenantContext tenant, IAccountingCountryPack pack, IClock clock)
+    : IPostingTemplateApi
 {
+    /// <summary>The country's VAT rates valid on <paramref name="date"/>, or all of them when no date is given.</summary>
+    public IReadOnlyList<VatRateDto> VatRates(DateOnly? date) =>
+        (date is { } d ? pack.VatRates.ValidOn(d) : pack.VatRates.All)
+        .Select(r => new VatRateDto(r.Kind.ToCamel(), r.Rate, r.ValidFrom, r.ValidTo)).ToList();
+
     public async Task<IReadOnlyList<PostingTemplateDto>> ListAsync(string? agenda, bool includeInactive, CancellationToken ct)
     {
         var query = db.PostingTemplates.Include(t => t.Lines).Where(t => includeInactive || t.IsActive);
@@ -21,39 +28,39 @@ public sealed class PostingTemplateService(IAccountingDb db, ITenantContext tena
 
         return (await query.ToListAsync(ct))
             .OrderBy(t => t.Agenda).ThenBy(t => t.Code, StringComparer.OrdinalIgnoreCase)
-            .Select(t => t.ToDto()).ToList();
+            .Select(t => t.ToDto(pack.VatRates, clock.Today)).ToList();
     }
 
     public Task<IReadOnlyList<PostingTemplateDto>> ListForAgendaAsync(string agenda, CancellationToken cancellationToken = default) =>
         ListAsync(agenda, includeInactive: false, cancellationToken);
 
-    public async Task<PostingTemplateDto> GetAsync(Guid id, CancellationToken ct) => (await LoadAsync(id, ct)).ToDto();
+    public async Task<PostingTemplateDto> GetAsync(Guid id, CancellationToken ct) => (await LoadAsync(id, ct)).ToDto(pack.VatRates, clock.Today);
 
     public async Task<PostingTemplateDto> CreateAsync(PostingTemplateRequest request, CancellationToken ct)
     {
-        var (agenda, lines) = ParseRequest(request);
+        var (agenda, vat, lines) = ParseRequest(request);
         await EnsureUniqueCodeAsync(request.Code, exceptId: null, ct);
         await EnsureAccountsExistAsync(lines, ct);
 
         var template = PostingTemplate.Create(tenant.RequiredCompanyId, request.Code, Mapping.ToLocalized(request.Names),
-            agenda, request.DocumentType, request.Description, request.VatRate, lines, request.IsActive);
+            agenda, request.DocumentType, request.Description, vat, lines, request.IsActive);
 
         db.PostingTemplates.Add(template);
         await db.SaveChangesAsync(ct);
-        return template.ToDto();
+        return template.ToDto(pack.VatRates, clock.Today);
     }
 
     public async Task<PostingTemplateDto> UpdateAsync(Guid id, PostingTemplateRequest request, CancellationToken ct)
     {
         var template = await LoadAsync(id, ct);
-        var (agenda, lines) = ParseRequest(request);
+        var (agenda, vat, lines) = ParseRequest(request);
         await EnsureUniqueCodeAsync(request.Code, exceptId: id, ct);
         await EnsureAccountsExistAsync(lines, ct);
 
         template.Update(request.Code, Mapping.ToLocalized(request.Names), agenda, request.DocumentType,
-            request.Description, request.VatRate, request.IsActive, lines);
+            request.Description, vat, request.IsActive, lines);
         await db.SaveChangesAsync(ct);
-        return template.ToDto();
+        return template.ToDto(pack.VatRates, clock.Today);
     }
 
     public async Task DeleteAsync(Guid id, CancellationToken ct)
@@ -75,15 +82,16 @@ public sealed class PostingTemplateService(IAccountingDb db, ITenantContext tena
     {
         var existing = (await db.PostingTemplates.Select(t => t.Code).ToListAsync(ct))
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
-        db.PostingTemplates.AddRange(StandardPostingTemplates.All
+        db.PostingTemplates.AddRange(pack.PostingTemplates
             .Where(d => !existing.Contains(d.Code))
-            .Select(d => StandardPostingTemplates.Create(tenant.RequiredCompanyId, d)));
+            .Select(d => d.CreateFor(tenant.RequiredCompanyId)));
     }
 
     public async Task<AppliedPostingTemplateDto> ApplyAsync(Guid templateId, ApplyPostingTemplateRequest request, CancellationToken cancellationToken = default)
     {
         var template = await LoadAsync(templateId, cancellationToken);
-        var applied = template.Apply(request.Amount, request.AmountIncludesVat, request.VatRate);
+        var applied = template.Apply(
+            request.Amount, request.AmountIncludesVat, pack.VatRates, request.Date ?? clock.Today, request.VatRate);
         return new AppliedPostingTemplateDto(
             template.Id,
             template.Code,
@@ -100,10 +108,16 @@ public sealed class PostingTemplateService(IAccountingDb db, ITenantContext tena
                 l.Text)).ToList());
     }
 
-    private static (TemplateAgenda Agenda, List<PostingTemplateLineInput> Lines) ParseRequest(PostingTemplateRequest request) =>
-        (Parse<TemplateAgenda>(request.Agenda),
+    private static (TemplateAgenda Agenda, TemplateVat? Vat, List<PostingTemplateLineInput> Lines) ParseRequest(PostingTemplateRequest request)
+    {
+        Guard.Against(request.ReverseCharge && string.IsNullOrEmpty(request.VatKind), AccountingErrors.Template.ReverseChargeWithoutVat);
+        return (Parse<TemplateAgenda>(request.Agenda),
+            string.IsNullOrEmpty(request.VatKind)
+                ? null
+                : new TemplateVat(Parse<VatRateKind>(request.VatKind), request.VatRate, request.ReverseCharge),
             request.Lines.Select(l => new PostingTemplateLineInput(
                 l.AccountNumber, Parse<EntrySide>(l.Side), Parse<TemplateAmount>(l.Amount), l.Text)).ToList());
+    }
 
     private static T Parse<T>(string value) where T : struct, Enum =>
         Enum.TryParse<T>(value, ignoreCase: true, out var parsed) && Enum.IsDefined(parsed) && !int.TryParse(value, out _)

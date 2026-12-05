@@ -1,6 +1,6 @@
 # 5. Country configuration (country packs)
 
-**Status:** proposed (2026-12-05)
+**Status:** accepted (2026-12-05). Phases 1 and 2 are implemented; see "Phases 1 and 2 as built".
 
 ## Context
 
@@ -270,6 +270,38 @@ These are not designed in detail here, but they confirm that the pack approach i
 | 2 | VAT rate kinds with effective dates in predkontácie; amount kinds for reverse charge |
 | 3 | Czech pack: chart (reviewed by a Czech accountant), CZ chart rules for synthetic accounts, closing names, FV/FP series, VAT 21/12, standard predkontácie, IČO/DIČ validation, `cs` messages in every package |
 | 4 | Built with the features that need them: ABO/GPC and camt.053 import (bank statements), ČNB and ECB rates (foreign currency), ARES and RPO lookup (companies), statements and VAT reports (reporting) |
+
+### Phases 1 and 2 as built
+
+Where the implementation differs from the text above, the implementation is current:
+
+- **Pack locations.** Packs are folders in existing projects, not separate projects:
+  - the platform profile is `ErpMini.Infrastructure/Countries` (`ICountryProfile` in the shared kernel);
+  - the accounting pack is `Accounting.Infrastructure/Countries/<CC>/` (`IAccountingCountryPack` in
+    `Accounting.Application`), with the chart in `Countries/<CC>/chart-of-accounts.json`.
+
+  A separate project per country can come later, when a pack grows large.
+- **Missing pack.** An instance whose country has no accounting pack fails at startup with a clear
+  message, rather than running without the module. Silently disabling accounting would hide a
+  configuration error.
+- **Existing databases.** They are recorded with the *configured* country on their first start, not
+  with `SK`. Only development data existed when this shipped.
+- **Portal country.** The portal reads `NEXT_PUBLIC_ERP_COUNTRY` (default `SK`), not `ERP_COUNTRY` at
+  server start. The language switcher and navigation are client components, so the locales must be
+  inlined at build time. `instrumentation.ts` compares the value with `/api/instance` at server
+  start and exits on a mismatch; an unreachable API only logs a warning.
+- **VAT kinds.** They are named `standard`, `reduced`, `secondReduced`, `zero` and `custom`. A
+  template without VAT has no kind. Only `custom` stores a rate. The rate is resolved by the
+  **document date** (the tax point), and the user can override it for one document. The migration
+  `VatRateKinds` maps stored rates 23/19/5/0 to kinds and anything else to `custom`.
+- **Reverse charge.** It is a template flag, not a new amount kind. With the flag, the document
+  amount is the base and the total equals the base. The template holds VAT lines on both sides of 343,
+  and the balance check counts the total as base only. The SK pack's `DF-PDP` is the standard
+  example.
+- **Stored names.** Names in other languages are not rejected yet. `LocalizedText` falls back to
+  English, then to any stored language.
+- **Not done yet.** The template editor still has fixed SK and EN name fields; it should take them
+  from the instance languages before the Czech pack.
 
 ## Open questions
 

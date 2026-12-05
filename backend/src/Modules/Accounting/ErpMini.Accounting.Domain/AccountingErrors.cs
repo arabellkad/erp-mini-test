@@ -89,13 +89,17 @@ public static class AccountingErrors
         public static readonly Error VatWithoutRate = new("accounting.template.vat_without_rate",
             "Lines with the base or VAT amount need a VAT rate on the template.");
         public static readonly Error InvalidVatRate = new("accounting.template.invalid_vat_rate",
-            "The VAT rate is a percentage from 0 to 100 with at most two decimal places.");
+            "The VAT rate is a percentage from 0 to 100 with at most two decimal places; a custom rate kind needs one.");
         public static readonly Error Inactive = new("accounting.template.inactive",
             "The posting template is inactive.");
         public static readonly Error ZeroAmount = new("accounting.template.zero_amount",
             "Enter a non-zero amount.");
         public static readonly Error InvalidAgenda = new("accounting.template.invalid_agenda",
-            "Unknown agenda, side or amount kind.");
+            "Unknown agenda, side, amount kind or VAT rate kind.");
+        public static readonly Error VatRateNotFound = new("accounting.template.vat_rate_not_found",
+            "The country has no VAT rate of this kind on the entry's date.");
+        public static readonly Error ReverseChargeWithoutVat = new("accounting.template.reverse_charge_without_vat",
+            "Reverse charge needs a VAT rate.");
     }
 
     public static class NumberSeries

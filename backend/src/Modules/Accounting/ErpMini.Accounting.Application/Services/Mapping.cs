@@ -4,6 +4,7 @@ using ErpMini.Accounting.Domain.Accounts;
 using ErpMini.Accounting.Domain.FiscalYears;
 using ErpMini.Accounting.Domain.Journal;
 using ErpMini.Accounting.Domain.Templates;
+using ErpMini.Accounting.Domain.Tax;
 
 namespace ErpMini.Accounting.Application.Services;
 
@@ -78,7 +79,7 @@ internal static class Mapping
             l.Id, l.LineNo, l.AccountId, l.AccountNumber,
             accountNames.GetValueOrDefault(l.AccountId, ""), l.Debit, l.Credit, l.Text)).ToList());
 
-    public static PostingTemplateDto ToDto(this PostingTemplate template) => new(
+    public static PostingTemplateDto ToDto(this PostingTemplate template, VatRateTable rates, DateOnly today) => new(
         template.Id,
         template.Code,
         template.Names.Get(Language),
@@ -86,7 +87,15 @@ internal static class Mapping
         template.Agenda.ToCamel(),
         template.DocumentType,
         template.Description,
+        template.VatKind?.ToCamel(),
         template.VatRate,
+        template.ReverseCharge,
+        template.VatKind switch
+        {
+            null => null,
+            VatRateKind.Custom => template.VatRate,
+            { } kind => rates.ValidOn(today).FirstOrDefault(r => r.Kind == kind)?.Rate,
+        },
         template.IsActive,
         template.Lines.Select(l => new PostingTemplateLineDto(
             l.LineNo, l.AccountNumber, l.Side.ToCamel(), l.Amount.ToCamel(), l.Text)).ToList());

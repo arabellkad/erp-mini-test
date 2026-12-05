@@ -32,6 +32,10 @@ pnpm --filter @erp/portal dev
 Open http://localhost:3000, create an account and a company, then a fiscal year.
 The Slovak chart of accounts (účtová osnova) is created for you.
 
+Each instance runs for one country, which cannot change once the database exists (ADR 0005). Development
+uses Slovakia. Elsewhere, set `Erp__Country=SK` for the API and `NEXT_PUBLIC_ERP_COUNTRY=SK` when
+building the portal.
+
 ## What the accounting module does
 
 - **Fiscal years** (účtové obdobia): 1–15 months, monthly periods that can be locked.

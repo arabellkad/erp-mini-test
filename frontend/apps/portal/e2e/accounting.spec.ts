@@ -79,7 +79,8 @@ test("predkontácia fills a received invoice with the VAT split", async ({ page 
   await page.goto("/sk/accounting/journal/new");
   await page.getByLabel("Predkontácia").selectOption({ label: "DF-MAT – Nákup materiálu na sklad" });
   await page.getByLabel("Suma", { exact: true }).fill("1 230");
-  await expect(page.getByLabel("Sadzba DPH (%)")).toHaveValue("23");
+  // The rate follows the document date; the field only overrides it.
+  await expect(page.getByLabel("Sadzba DPH")).toHaveAttribute("placeholder", /^23\s%$/);
   await page.getByRole("button", { name: "Použiť" }).click();
 
   await expect(page.getByLabel("Účet 1")).toHaveValue("112");
@@ -91,4 +92,15 @@ test("predkontácia fills a received invoice with the VAT split", async ({ page 
   await expect(page.getByText("MD = D")).toBeVisible();
   await page.getByRole("button", { name: "Zaúčtovať" }).click();
   await expect(page.getByRole("heading", { name: /DF2600001/ })).toBeVisible();
+
+  // Reverse charge: the supplier is paid the base, the VAT is on both sides of 343.
+  await page.goto("/sk/accounting/journal/new");
+  await page.getByLabel("Predkontácia").selectOption({ label: "DF-PDP – Služby z EÚ – prenesenie daňovej povinnosti" });
+  await page.getByLabel("Suma", { exact: true }).fill("1000");
+  await page.getByRole("button", { name: "Použiť" }).click();
+  await expect(page.getByLabel("MD 1", { exact: true })).toHaveValue("1000,00");
+  await expect(page.getByLabel("MD 2", { exact: true })).toHaveValue("230,00");
+  await expect(page.getByLabel("D 3", { exact: true })).toHaveValue("1000,00");
+  await expect(page.getByLabel("D 4", { exact: true })).toHaveValue("230,00");
+  await expect(page.getByText("MD = D")).toBeVisible();
 });

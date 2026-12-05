@@ -6,6 +6,8 @@ namespace ErpMini.Accounting.Domain.Tests;
 
 public class YearClosingTests
 {
+    private static readonly ClosingAccounts Accounts = new("701", "702", "710", "431");
+
     // Year: capital 5000 to bank, invoice 1200 (1000 revenue + 200 VAT), rent 300 unpaid.
     private static readonly AccountBalance[] Balances =
     [
@@ -24,13 +26,13 @@ public class YearClosingTests
     [Fact]
     public void Profit_is_revenue_minus_expenses()
     {
-        YearClosingPlan.Calculate(Balances).Profit.ShouldBe(700);
+        YearClosingPlan.Calculate(Balances, Accounts).Profit.ShouldBe(700);
     }
 
     [Fact]
     public void Every_generated_entry_is_balanced()
     {
-        var plan = YearClosingPlan.Calculate(Balances);
+        var plan = YearClosingPlan.Calculate(Balances, Accounts);
 
         foreach (var lines in new[] { plan.ResultClosing, plan.ProfitTransfer, plan.BalanceClosing, plan.Opening })
         {
@@ -41,7 +43,7 @@ public class YearClosingTests
     [Fact]
     public void Closing_brings_all_accounts_and_the_closing_accounts_to_zero()
     {
-        var plan = YearClosingPlan.Calculate(Balances);
+        var plan = YearClosingPlan.Calculate(Balances, Accounts);
         var all = plan.ResultClosing.Concat(plan.ProfitTransfer).Concat(plan.BalanceClosing).ToList();
 
         foreach (var balance in Balances)
@@ -56,7 +58,7 @@ public class YearClosingTests
     [Fact]
     public void Opening_restores_balance_sheet_accounts_and_opens_the_result_on_431()
     {
-        var plan = YearClosingPlan.Calculate(Balances);
+        var plan = YearClosingPlan.Calculate(Balances, Accounts);
 
         Net(plan.Opening, "221001").ShouldBe(5000);
         Net(plan.Opening, "321").ShouldBe(-300);
@@ -76,7 +78,7 @@ public class YearClosingTests
             new("518", AccountType.Expense, 500),
         ];
 
-        var plan = YearClosingPlan.Calculate(balances);
+        var plan = YearClosingPlan.Calculate(balances, Accounts);
 
         plan.Profit.ShouldBe(-500);
         Net(plan.Opening, "431").ShouldBe(500);
@@ -93,7 +95,7 @@ public class YearClosingTests
             new("799", AccountType.OffBalance, -100),
         ];
 
-        var plan = YearClosingPlan.Calculate(balances);
+        var plan = YearClosingPlan.Calculate(balances, Accounts);
 
         plan.Opening.ShouldBeEmpty();
         plan.BalanceClosing.ShouldBeEmpty();

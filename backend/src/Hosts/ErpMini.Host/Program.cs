@@ -1,5 +1,6 @@
 using ErpMini.Accounting.Api;
 using ErpMini.Infrastructure;
+using ErpMini.Infrastructure.Countries;
 using ErpMini.Platform.Identity;
 using Scalar.AspNetCore;
 
@@ -20,13 +21,16 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+// Refuses to start when the database belongs to an instance of another country (ADR 0005).
+await app.EnsureInstanceCountryAsync();
+
 if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     await app.Services.MigratePlatformIdentityAsync();
     await app.Services.MigrateAccountingAsync();
 }
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok" })).AllowAnonymous().ExcludeFromDescription();
+app.MapErpPlatformEndpoints();
 app.MapPlatformIdentity();
 app.MapAccountingEndpoints();
 

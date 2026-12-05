@@ -17,6 +17,7 @@ namespace ErpMini.Accounting.Application.Services;
 /// </summary>
 public sealed class YearClosingService(
     IAccountingDb db,
+    IAccountingCountryPack pack,
     FiscalYearService years,
     ReportService reports,
     JournalService journal,
@@ -138,13 +139,13 @@ public sealed class YearClosingService(
     private async Task<(YearClosingPlan Plan, Dictionary<string, Account> Accounts)> PlanAsync(FiscalYear year, CancellationToken ct)
     {
         var accounts = await db.Accounts.AsNoTracking().Where(a => a.FiscalYearId == year.Id).ToDictionaryAsync(a => a.Number, ct);
-        var missing = YearClosingPlan.RequiredAccounts.Where(n => !accounts.ContainsKey(n)).ToList();
+        var missing = pack.ClosingAccounts.All.Where(n => !accounts.ContainsKey(n)).ToList();
         Guard.Against(missing.Count > 0, AccountingErrors.Account.ClosingAccountMissing,
             new Dictionary<string, object?> { ["accounts"] = missing });
 
         var balances = await reports.YearBalancesAsync(year.Id, ct);
         var plan = YearClosingPlan.Calculate(balances.Select(b => new AccountBalance(
-            b.Key, accounts.TryGetValue(b.Key, out var a) ? a.Type : AccountType.Asset, b.Value)));
+            b.Key, accounts.TryGetValue(b.Key, out var a) ? a.Type : AccountType.Asset, b.Value)), pack.ClosingAccounts);
         return (plan, accounts);
     }
 
@@ -174,7 +175,7 @@ public sealed class YearClosingService(
         var exists = await db.NumberSeries.AnyAsync(s => s.FiscalYearId == year.Id && s.DocumentType == documentType, ct);
         if (!exists)
         {
-            var defaults = NumberSeries.Defaults.Single(d => d.Code == documentType);
+            var defaults = pack.NumberSeries.Single(d => d.DocumentType == documentType);
             db.NumberSeries.Add(NumberSeries.Create(tenant.RequiredCompanyId, year.Id, documentType, defaults.Names,
                 documentType + year.StartDate.ToString("yy", System.Globalization.CultureInfo.InvariantCulture)));
             await db.SaveChangesAsync(ct);

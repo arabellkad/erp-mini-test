@@ -4,21 +4,13 @@ using ErpMini.SharedKernel;
 
 namespace ErpMini.Accounting.Domain.Journal;
 
+/// <summary>A document type a fiscal year starts with; the country pack lists them.</summary>
+public sealed record NumberSeriesDefinition(string DocumentType, LocalizedText Names);
+
 /// <summary>Číselný rad: numbers documents of one type within a fiscal year, e.g. ID2600001.</summary>
 public sealed partial class NumberSeries : Entity, ITenantOwned
 {
-    /// <summary>Document types every fiscal year starts with.</summary>
-    public static readonly IReadOnlyList<(string Code, LocalizedText Names)> Defaults =
-    [
-        ("ID", new LocalizedText { ["sk"] = "Interný doklad", ["en"] = "Internal document" }),
-        ("BV", new LocalizedText { ["sk"] = "Bankový výpis", ["en"] = "Bank statement" }),
-        ("PD", new LocalizedText { ["sk"] = "Pokladničný doklad", ["en"] = "Cash voucher" }),
-        ("OF", new LocalizedText { ["sk"] = "Odoslaná faktúra", ["en"] = "Issued invoice" }),
-        ("DF", new LocalizedText { ["sk"] = "Došlá faktúra", ["en"] = "Received invoice" }),
-        (ClosingDocumentType, new LocalizedText { ["sk"] = "Uzávierka", ["en"] = "Year closing" }),
-        (OpeningDocumentType, new LocalizedText { ["sk"] = "Otvorenie účtov", ["en"] = "Opening of accounts" }),
-    ];
-
+    /// <summary>Document types of year closing; every country pack defines series for them.</summary>
     public const string ClosingDocumentType = "UZ";
     public const string OpeningDocumentType = "OT";
 

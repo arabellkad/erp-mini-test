@@ -14,6 +14,8 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 
     public async Task InitializeAsync() => await _db.StartAsync();
 
+    public string ConnectionString => _db.GetConnectionString();
+
     async Task IAsyncLifetime.DisposeAsync()
     {
         await _db.DisposeAsync();
@@ -27,6 +29,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
         builder.UseSetting("Jwt:SigningKey", "integration-tests-signing-key-0123456789abcdef");
         builder.UseSetting("Identity:AllowSelfRegistration", "true");
         builder.UseSetting("Database:MigrateOnStartup", "true");
+        builder.UseSetting("Erp:Country", "SK");
     }
 
     /// <summary>Registers a new user with one company and returns a client scoped to it.</summary>

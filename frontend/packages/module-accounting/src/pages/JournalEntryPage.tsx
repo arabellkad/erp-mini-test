@@ -164,7 +164,7 @@ function EntryEditor({ entry }: { entry?: JournalEntry }) {
           </CardBody>
         </Card>
 
-        <TemplatePicker onApply={applyTemplate} />
+        <TemplatePicker date={header.documentDate} onApply={applyTemplate} />
 
         <datalist id={listId}>
           {postable.map((a) => <option key={a.id} value={a.number}>{a.name}</option>)}

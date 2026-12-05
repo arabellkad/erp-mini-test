@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { locales, localeNames } from "@erp/i18n";
+import { localeNames } from "@erp/i18n";
 import { Button, Select, Spinner, cn } from "@erp/ui";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
 import { modules } from "@/modules";
 import { SessionProvider, useSessionActions, useSessionQuery } from "./session";
 
@@ -90,7 +91,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 value={locale}
                 onChange={(e) => router.replace(pathname, { locale: e.target.value })}
               >
-                {locales.map((l) => <option key={l} value={l}>{localeNames[l]}</option>)}
+                {routing.locales.map((l) => <option key={l} value={l}>{localeNames[l]}</option>)}
               </Select>
               <span className="hidden text-sm text-fg-muted sm:inline">{session.user.displayName}</span>
               <Button

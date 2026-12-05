@@ -201,8 +201,8 @@
       "documentType": "Typ dokladu",
       "anyDocumentType": "ľubovoľný",
       "vat": "DPH",
-      "vatRate": "Sadzba DPH (%)",
-      "noVat": "Prázdne = bez DPH",
+      "vatRate": "Sadzba DPH",
+      "noVat": "Bez DPH",
       "defaultDescription": "Predvolený popis zápisu",
       "posting": "Účtovanie",
       "lines": "Riadky",
@@ -242,7 +242,20 @@
       "apply": "Použiť",
       "applyHint": "Použitie nahradí riadky zápisu; potom ich môžete upraviť.",
       "manage": "Spravovať predkontácie",
-      "pickerEmpty": "Zatiaľ nemáte predkontácie, ktoré by vyplnili riadky za vás."
+      "pickerEmpty": "Zatiaľ nemáte predkontácie, ktoré by vyplnili riadky za vás.",
+      "vatKinds": {
+        "standard": "základná",
+        "reduced": "znížená",
+        "secondReduced": "druhá znížená",
+        "zero": "nulová",
+        "custom": "iná sadzba"
+      },
+      "vatKindHint": "Sadzba sa určí podľa dátumu dokladu.",
+      "customRate": "Sadzba v %",
+      "reverseCharge": "Prenesenie daňovej povinnosti",
+      "reverseChargeShort": "PDP",
+      "reverseChargeBase": "základ (PDP)",
+      "vatRateOverride": "Prázdne = sadzba platná k dátumu dokladu; zadaním ju zmeníte pre tento doklad."
     }
   },
   "errors": {
@@ -301,7 +314,9 @@
         "inactive": "Predkontácia je neaktívna.",
         "zero_amount": "Zadajte nenulovú sumu.",
         "invalid_agenda": "Neznáma agenda, strana alebo druh sumy.",
-        "name_required": "Zadajte názov predkontácie."
+        "name_required": "Zadajte názov predkontácie.",
+        "vat_rate_not_found": "Pre tento druh sadzby DPH neexistuje k dátumu dokladu platná sadzba.",
+        "reverse_charge_without_vat": "Prenesenie daňovej povinnosti vyžaduje sadzbu DPH."
       }
     }
   }

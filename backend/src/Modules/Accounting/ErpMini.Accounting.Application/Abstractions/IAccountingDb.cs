@@ -1,7 +1,9 @@
 using ErpMini.Accounting.Domain.Accounts;
+using ErpMini.Accounting.Domain.Closing;
 using ErpMini.Accounting.Domain.FiscalYears;
 using ErpMini.Accounting.Domain.Journal;
 using ErpMini.Accounting.Domain.Templates;
+using ErpMini.Accounting.Domain.Tax;
 using Microsoft.EntityFrameworkCore;
 
 namespace ErpMini.Accounting.Application.Abstractions;
@@ -22,8 +24,27 @@ public interface IAccountingDb
     Task<T> InTransactionAsync<T>(Func<Task<T>> work, CancellationToken cancellationToken = default);
 }
 
-/// <summary>The standard chart of accounts (účtová osnova) used for new fiscal years.</summary>
-public interface IChartTemplate
+/// <summary>
+/// The country-specific part of accounting (ADR 0005): the standard chart of accounts, closing
+/// accounts, document series, predkontácie and VAT rates. The instance uses the pack of its country.
+/// </summary>
+public interface IAccountingCountryPack
 {
-    IReadOnlyList<ChartTemplateAccount> Accounts { get; }
+    /// <summary>ISO 3166-1 alpha-2 code of the country.</summary>
+    string Country { get; }
+
+    /// <summary>The standard chart of accounts (účtová osnova) used for new fiscal years.</summary>
+    IReadOnlyList<ChartTemplateAccount> ChartOfAccounts { get; }
+
+    ClosingAccounts ClosingAccounts { get; }
+
+    /// <summary>The longest allowed fiscal year in months.</summary>
+    int MaxFiscalYearMonths { get; }
+
+    /// <summary>The document series of a new company's first fiscal year (includes the closing and opening series).</summary>
+    IReadOnlyList<NumberSeriesDefinition> NumberSeries { get; }
+
+    IReadOnlyList<StandardPostingTemplate> PostingTemplates { get; }
+
+    VatRateTable VatRates { get; }
 }

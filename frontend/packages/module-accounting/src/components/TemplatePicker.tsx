@@ -6,22 +6,28 @@ import { useLocale, useTranslations } from "next-intl";
 import type { AppliedPostingTemplate } from "@erp/api-client";
 import { parseAmount } from "@erp/i18n";
 import { Alert, Button, Card, CardBody, Field, Input, Select } from "@erp/ui";
-import { templateAgendas, useApplyPostingTemplate, useErrorMessage, usePostingTemplates, type TemplateAgenda } from "../api";
+import { formatPercent } from "../pages/PostingTemplatesPage";
+import { templateAgendas, useApplyPostingTemplate, useErrorMessage, usePostingTemplates, useVatRates, type TemplateAgenda } from "../api";
 import { useAccounting } from "../context";
-
-const decimalText = (value: number, locale: string) => String(value).replace(".", locale === "en" ? "." : ",");
 
 /**
  * Picks a predkontácia and applies it to a document amount. The resulting lines (with the VAT
  * split computed by the server) are handed to {@link onApply}, which replaces the entry's lines.
+ * The VAT rate is the one of the template's kind valid on {@link date} (the entry's date, ISO); a
+ * rate typed into the field overrides it for this document.
  */
-export function TemplatePicker({ agenda, onApply }: { agenda?: TemplateAgenda; onApply: (applied: AppliedPostingTemplate) => void }) {
+export function TemplatePicker({ agenda, date, onApply }: {
+  agenda?: TemplateAgenda;
+  date?: string | null;
+  onApply: (applied: AppliedPostingTemplate) => void;
+}) {
   const t = useTranslations("accounting");
   const locale = useLocale();
   const errorMessage = useErrorMessage();
   const { href } = useAccounting();
   const { data: templates } = usePostingTemplates({ agenda });
   const apply = useApplyPostingTemplate();
+  const { data: rates } = useVatRates(date || null);
   const id = useId();
 
   const [templateId, setTemplateId] = useState("");
@@ -30,22 +36,32 @@ export function TemplatePicker({ agenda, onApply }: { agenda?: TemplateAgenda; o
   const [vatRate, setVatRate] = useState("");
 
   const template = templates?.find((x) => x.id === templateId);
+  const hasVat = !!template && template.vatKind !== null;
+  const resolvedRate = !template || template.vatKind === null
+    ? null
+    : template.vatKind === "custom" ? template.vatRate : rates?.find((r) => r.kind === template.vatKind)?.rate ?? null;
   const parsedAmount = parseAmount(amount);
-  const parsedRate = vatRate.trim() === "" ? null : parseAmount(vatRate);
-  const canApply = !!template && parsedAmount !== null && parsedAmount !== 0 && !apply.isPending &&
-    (template.vatRate === null || (parsedRate !== null && parsedRate >= 0 && parsedRate <= 100));
+  const overridden = vatRate.trim() !== "";
+  const parsedRate = overridden ? parseAmount(vatRate) : null;
+  const rateInvalid = overridden && (parsedRate === null || parsedRate < 0 || parsedRate > 100);
+  const canApply = !!template && parsedAmount !== null && parsedAmount !== 0 && !apply.isPending && !rateInvalid;
 
   function choose(id: string) {
     setTemplateId(id);
-    const chosen = templates?.find((x) => x.id === id);
-    setVatRate(chosen?.vatRate === null || chosen?.vatRate === undefined ? "" : decimalText(chosen.vatRate, locale));
+    setVatRate("");
     apply.reset();
   }
 
   function run() {
     if (!canApply || !template) return;
     apply.mutate(
-      { id: template.id, amount: parsedAmount!, amountIncludesVat: template.vatRate === null || includesVat, vatRate: template.vatRate === null ? null : parsedRate },
+      {
+        id: template.id,
+        amount: parsedAmount!,
+        amountIncludesVat: !hasVat || template.reverseCharge || includesVat,
+        vatRate: hasVat && overridden ? parsedRate : null,
+        date,
+      },
       { onSuccess: onApply },
     );
   }
@@ -92,19 +108,27 @@ export function TemplatePicker({ agenda, onApply }: { agenda?: TemplateAgenda; o
                 }} />
             </Field>
           </div>
-          {template && template.vatRate !== null ? (
+          {template && hasVat ? (
             <>
               <div className="w-36">
-                <Field label={t("templates.amountIs")} htmlFor={`${id}-incl`}>
-                  <Select id={`${id}-incl`} value={includesVat ? "incl" : "excl"} onChange={(e) => setIncludesVat(e.target.value === "incl")}>
-                    <option value="incl">{t("templates.withVat")}</option>
-                    <option value="excl">{t("templates.withoutVat")}</option>
-                  </Select>
-                </Field>
+                {template.reverseCharge ? (
+                  <Field label={t("templates.amountIs")} htmlFor={`${id}-incl`}>
+                    <Input id={`${id}-incl`} readOnly value={t("templates.reverseChargeBase")} title={t("templates.reverseCharge")} />
+                  </Field>
+                ) : (
+                  <Field label={t("templates.amountIs")} htmlFor={`${id}-incl`}>
+                    <Select id={`${id}-incl`} value={includesVat ? "incl" : "excl"} onChange={(e) => setIncludesVat(e.target.value === "incl")}>
+                      <option value="incl">{t("templates.withVat")}</option>
+                      <option value="excl">{t("templates.withoutVat")}</option>
+                    </Select>
+                  </Field>
+                )}
               </div>
               <div className="w-28">
                 <Field label={t("templates.vatRate")} htmlFor={`${id}-rate`}>
                   <Input id={`${id}-rate`} inputMode="decimal" className="text-right tabular-nums" value={vatRate}
+                    placeholder={resolvedRate === null ? "" : formatPercent(resolvedRate, locale)}
+                    aria-invalid={rateInvalid || undefined} title={t("templates.vatRateOverride")}
                     onChange={(e) => setVatRate(e.target.value)} />
                 </Field>
               </div>

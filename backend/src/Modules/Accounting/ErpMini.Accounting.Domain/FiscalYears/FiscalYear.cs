@@ -16,7 +16,8 @@ public enum PeriodStatus
 
 /// <summary>
 /// Účtovné obdobie. Usually the calendar year, but it may be a hospodársky rok, and the first or a
-/// changed one may last up to 15 months. Split into monthly accounting periods.
+/// changed one may be longer, up to the country's maximum (15 months in Slovakia). Split into monthly
+/// accounting periods.
 /// </summary>
 public sealed class FiscalYear : AggregateRoot, ITenantOwned
 {
@@ -33,11 +34,13 @@ public sealed class FiscalYear : AggregateRoot, ITenantOwned
     public Guid? ClosedBy { get; private set; }
     public IReadOnlyList<AccountingPeriod> Periods => _periods.OrderBy(p => p.Number).ToList();
 
-    public static FiscalYear Create(Guid companyId, DateOnly start, DateOnly end, string? code = null)
+    public const int DefaultMaxMonths = 15;
+
+    public static FiscalYear Create(Guid companyId, DateOnly start, DateOnly end, string? code = null, int maxMonths = DefaultMaxMonths)
     {
         var months = (end.Year - start.Year) * 12 + end.Month - start.Month + 1;
         Guard.Against(
-            start.Day != 1 || end.Day != DateTime.DaysInMonth(end.Year, end.Month) || end < start || months > 15,
+            start.Day != 1 || end.Day != DateTime.DaysInMonth(end.Year, end.Month) || end < start || months > maxMonths,
             AccountingErrors.FiscalYear.InvalidRange);
 
         var year = new FiscalYear
