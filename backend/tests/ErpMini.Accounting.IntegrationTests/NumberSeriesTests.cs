@@ -95,4 +95,44 @@ public sealed class NumberSeriesTests(ApiFactory factory)
         responses.Count(r => r.StatusCode == HttpStatusCode.Created).ShouldBe(1);
         responses.Where(r => r.StatusCode != HttpStatusCode.Created).ShouldAllBe(r => r.StatusCode == HttpStatusCode.Conflict);
     }
+
+    [Fact]
+    public async Task Backfill_reads_ten_digit_numbers_of_series_with_padding_ten()
+    {
+        var (http, _) = await factory.NewTenantAsync("Desať číslic s.r.o.");
+        var year = await Read<FiscalYearDto>(await http.PostAsJsonAsync("/api/accounting/fiscal-years",
+            new CreateFiscalYearRequest(new DateOnly(2026, 1, 1), new DateOnly(2026, 12, 31), null, null)));
+        var series = await Read<NumberSeriesDto>(await http.PostAsJsonAsync($"/api/accounting/fiscal-years/{year.Id}/number-series",
+            new CreateNumberSeriesRequest("TEN", new Dictionary<string, string> { ["sk"] = "Desať" }, null, 10)));
+        var date = new DateOnly(2026, 2, 1);
+        var entry = await Read<JournalEntryDto>(await http.PostAsJsonAsync("/api/accounting/journal-entries/post",
+            new JournalEntryRequest("TEN", date, date, "Test", null,
+                [new JournalLineRequest("518", 100, 0, null), new JournalLineRequest("321", 0, 100, null)])));
+        entry.Number.ShouldBe("TEN260000000001");
+
+        // As in a database before last_number existed, plus a later 10-digit number above the counter.
+        await using var connection = new Npgsql.NpgsqlConnection(factory.ConnectionString);
+        await connection.OpenAsync();
+        await using (var reset = new Npgsql.NpgsqlCommand(
+            "UPDATE accounting.journal_entries SET number = 'TEN261234567890' WHERE id = @entry;" +
+            "UPDATE accounting.number_series SET last_number = 0, next_number = 1 WHERE id = @series;", connection))
+        {
+            reset.Parameters.AddWithValue("entry", entry.Id);
+            reset.Parameters.AddWithValue("series", series.Id);
+            await reset.ExecuteNonQueryAsync();
+        }
+
+        await using (var backfill = new Npgsql.NpgsqlCommand(
+            ErpMini.Accounting.Infrastructure.Persistence.Migrations.NumberSeriesLastNumberTenDigits.BackfillSql, connection))
+        {
+            await backfill.ExecuteNonQueryAsync();
+        }
+
+        var all = await Read<List<NumberSeriesDto>>(await http.GetAsync($"/api/accounting/fiscal-years/{year.Id}/number-series"));
+        var repaired = all.Single(s => s.Id == series.Id);
+        (repaired.LastNumber, repaired.NextNumber).ShouldBe((1234567890, 1234567891));
+
+        // Series without documents keep their values.
+        all.Where(s => s.Id != series.Id).ShouldAllBe(s => s.LastNumber == 0 && s.NextNumber == 1);
+    }
 }
