@@ -30,13 +30,13 @@ test("register → company → fiscal year → post entry → trial balance", as
   await expect(page.getByLabel("Dátum účtovania")).toHaveValue("10.03.2026");
   await page.getByLabel("Popis").fill("Faktúra za služby");
   await page.getByLabel("Účet 1").fill("311");
-  await page.getByLabel("MD 1").fill("1 200,00");
+  await page.getByLabel("MD 1", { exact: true }).fill("1 200,00");
   await page.getByLabel("Účet 2").fill("602");
-  await page.getByLabel("D 2").fill("1000");
-  await expect(page.getByText("Rozdiel")).toBeVisible();
+  await page.getByLabel("D 2", { exact: true }).fill("1000");
+  await expect(page.getByRole("cell", { name: "Rozdiel 200,00" })).toBeVisible();
   await page.getByRole("button", { name: "+ Pridať riadok" }).click();
   await page.getByLabel("Účet 3").fill("343");
-  await page.getByLabel("D 3").fill("200");
+  await page.getByLabel("D 3", { exact: true }).fill("200");
   await expect(page.getByText("MD = D")).toBeVisible();
   await page.getByRole("button", { name: "Zaúčtovať" }).click();
 
