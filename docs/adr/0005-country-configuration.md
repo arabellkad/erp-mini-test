@@ -157,9 +157,10 @@ before release**, especially the rows marked *verify*. Most come from the law, w
 
 | Setting | SK | CZ |
 | --- | --- | --- |
-| **Binding level of the chart** | Synthetic accounts (3 digits, number and name) are prescribed. Companies add analytic accounts, and today the app also allows custom synthetic accounts for off-balance and internal classes (*verify the exact freedom the opatrenie gives*). | Only **classes and account groups** (2 digits) are binding. Companies choose their own **synthetic accounts** within the groups, usually following the recommended směrná účtová osnova. |
-| Effect in the app | Synthetic accounts come from the template only; the existing `accounting.account.synthetic_immutable` rule | Users can create and rename synthetic accounts, but only within an existing group. A new rule rejects accounts outside the groups. |
-| Account classes | 0–7 balance-sheet, result and closing; 8–9 internal | Same structure |
+| **Binding level of the chart** | Synthetic accounts (3 digits, number and name) are prescribed. Companies add analytic accounts. Whether own synthetic accounts within a group are allowed is *to be verified* with a Slovak accountant; until then the app allows only the chart's synthetic accounts. | Only **classes and account groups** (2 digits) are binding. Companies choose their own **synthetic accounts** within the groups, usually following the recommended směrná účtová osnova. |
+| Effect in the app | `ChartRules` with `SyntheticAccountPolicy.ChartOnly`: new synthetic accounts must be in the chart (`accounting.account.synthetic_not_in_chart`); existing ones keep `accounting.account.synthetic_immutable` | `SyntheticAccountPolicy.WithinChartGroups`: own synthetic accounts only within an existing group (`accounting.account.group_not_in_chart`) |
+| Account classes | 0–7 balance-sheet, result and closing; 8–9 internal (vnútroorganizačné účtovníctvo) | 0–7; 8–9 internal (vnitropodnikové účetnictví) |
+| Classes allowed in the app | 0–7. Classes 8 and 9 are rejected (`accounting.account.class_not_allowed`): the law permits them for internal accounting, but year closing would treat them as financial accounts. They open with a future internal-accounting feature. | Same |
 | Typical names | 311 Odberatelia, 321 Dodávatelia, 211 Pokladnica, 221 Bankové účty | 311 Pohledávky z obchodních vztahů, 321 Dluhy z obchodních vztahů (names since the 2016 amendment), 211 Pokladna, 221 Bankovní účty |
 | Chart seed | Current `chart-of-accounts.json` | A new `cz/chart-of-accounts.json` from the official groups and the směrná osnova, with cs and en names. It must not be translated from the Slovak chart: numbers mostly match, but names and individual accounts differ. |
 | Closing accounts | 701 Začiatočný účet súvahový, 702 Konečný účet súvahový, 710 Účet ziskov a strát, 431 Výsledok hospodárenia v schvaľovaní | 701 Počáteční účet rozvažný, 702 Konečný účet rozvažný, 710 Účet zisků a ztrát, 431 Výsledek hospodaření ve schvalovacím řízení. The closing scheme is the same; only the names differ. |
@@ -300,6 +301,9 @@ Where the implementation differs from the text above, the implementation is curr
   example.
 - **Stored names.** Names in other languages are not rejected yet. `LocalizedText` falls back to
   English, then to any stored language.
+- **Chart rules.** Each accounting pack has `ChartRules`: the account classes a company may use
+  and how it may add synthetic accounts. They are checked when an account is created; a synthetic
+  account of the official chart takes the chart's type.
 - **Not done yet.** The template editor still has fixed SK and EN name fields; it should take them
   from the instance languages before the Czech pack.
 

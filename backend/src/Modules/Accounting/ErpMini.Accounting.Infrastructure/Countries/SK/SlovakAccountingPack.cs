@@ -22,6 +22,14 @@ public sealed class SlovakAccountingPack : IAccountingCountryPack
 
     public IReadOnlyList<ChartTemplateAccount> ChartOfAccounts => Chart.Value;
 
+    /// <summary>
+    /// Classes 0–7 (financial accounting); 8 and 9 are for vnútroorganizačné účtovníctvo, not supported.
+    /// The rámcová účtová osnova is taken as binding down to synthetic accounts; companies add analytic
+    /// accounts. <i>To be confirmed by a Slovak accountant</i> whether own synthetic accounts within a
+    /// group are allowed; if so, switch to <see cref="SyntheticAccountPolicy.WithinChartGroups"/>.
+    /// </summary>
+    public ChartRules ChartRules { get; } = new(new HashSet<int> { 0, 1, 2, 3, 4, 5, 6, 7 }, SyntheticAccountPolicy.ChartOnly);
+
     public ClosingAccounts ClosingAccounts { get; } = new(
         OpeningBalance: "701", ClosingBalance: "702", ProfitAndLoss: "710", ResultPendingApproval: "431");
 

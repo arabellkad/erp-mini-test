@@ -285,7 +285,10 @@
         "synthetic_immutable": "Syntetický účet nemožno meniť.",
         "in_use": "Na účet sa už účtovalo; namiesto zmazania ho deaktivujte.",
         "closing_account_missing": "Na uzávierku sú potrebné účty 701, 702, 710 a 431.",
-        "name_required": "Zadajte názov účtu."
+        "name_required": "Zadajte názov účtu.",
+        "class_not_allowed": "Účty triedy {class} nemožno založiť. Systém podporuje triedy finančného účtovníctva 0–7; triedy 8 a 9 (vnútroorganizačné účtovníctvo) zatiaľ nie.",
+        "synthetic_not_in_chart": "Pridať možno iba syntetický účet z účtovej osnovy. Založte analytický účet (napr. 518100).",
+        "group_not_in_chart": "Nový syntetický účet musí patriť do účtovej skupiny {group}, ktorá v účtovej osnove neexistuje."
       },
       "entry": {
         "not_found": "Zápis neexistuje.",

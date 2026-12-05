@@ -36,6 +36,9 @@ public interface IAccountingCountryPack
     /// <summary>The standard chart of accounts (účtová osnova) used for new fiscal years.</summary>
     IReadOnlyList<ChartTemplateAccount> ChartOfAccounts { get; }
 
+    /// <summary>Which accounts a company may add to its chart.</summary>
+    ChartRules ChartRules { get; }
+
     ClosingAccounts ClosingAccounts { get; }
 
     /// <summary>The longest allowed fiscal year in months.</summary>

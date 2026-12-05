@@ -285,7 +285,10 @@
         "synthetic_immutable": "Synthetic accounts cannot be changed.",
         "in_use": "The account has postings; deactivate it instead of deleting.",
         "closing_account_missing": "Accounts 701, 702, 710 and 431 are required for year closing.",
-        "name_required": "Enter the account name."
+        "name_required": "Enter the account name.",
+        "class_not_allowed": "Accounts of class {class} cannot be created. The system supports the financial accounting classes 0–7; classes 8 and 9 (internal accounting) are not supported yet.",
+        "synthetic_not_in_chart": "Only synthetic accounts of the official chart of accounts can be added. Create an analytic account instead (e.g. 518100).",
+        "group_not_in_chart": "A new synthetic account must belong to an account group of the official chart; group {group} does not exist."
       },
       "entry": {
         "not_found": "The entry does not exist.",

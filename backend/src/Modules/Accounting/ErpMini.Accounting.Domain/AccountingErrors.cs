@@ -50,6 +50,12 @@ public static class AccountingErrors
             "Synthetic accounts come from the chart of accounts; only their names and activity can change.");
         public static readonly Error InUse = new("accounting.account.in_use",
             "The account has postings and cannot be deleted. Deactivate it instead.", ErrorKind.Conflict);
+        public static readonly Error ClassNotAllowed = new("accounting.account.class_not_allowed",
+            "Accounts of this class cannot be created: the app supports the financial accounting classes of the country's chart.");
+        public static readonly Error SyntheticNotInChart = new("accounting.account.synthetic_not_in_chart",
+            "Only synthetic accounts of the official chart of accounts can be added; create an analytic account instead.");
+        public static readonly Error GroupNotInChart = new("accounting.account.group_not_in_chart",
+            "A new synthetic account must belong to a group (first two digits) of the official chart of accounts.");
         public static readonly Error ClosingAccountMissing = new("accounting.account.closing_account_missing",
             "Accounts 701, 702, 710 and 431 are required to close the fiscal year.");
     }

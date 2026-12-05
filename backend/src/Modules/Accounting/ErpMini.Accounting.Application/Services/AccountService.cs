@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ErpMini.Accounting.Application.Services;
 
-public sealed class AccountService(IAccountingDb db, FiscalYearService years, ITenantContext tenant)
+public sealed class AccountService(IAccountingDb db, FiscalYearService years, ITenantContext tenant, IAccountingCountryPack pack)
 {
     public async Task<IReadOnlyList<AccountDto>> ListAsync(Guid fiscalYearId, bool includeInactive, CancellationToken ct)
     {
@@ -27,8 +27,16 @@ public sealed class AccountService(IAccountingDb db, FiscalYearService years, IT
         var exists = await db.Accounts.AnyAsync(a => a.FiscalYearId == fiscalYearId && a.Number == request.Number, ct);
         Guard.Against(exists, AccountingErrors.Account.DuplicateNumber);
 
+        var official = pack.ChartRules.EnsureAllowed(request.Number, pack.ChartOfAccounts);
+
         Account account;
-        if (request.Number.Length == 3)
+        if (official is not null)
+        {
+            // A synthetic account of the official chart keeps the chart's type.
+            account = Account.CreateSynthetic(tenant.RequiredCompanyId, fiscalYearId, request.Number,
+                Mapping.ToLocalized(request.Names), official.Type, request.TaxRelevant ?? official.TaxRelevant);
+        }
+        else if (request.Number.Length == 3)
         {
             Guard.Against(!Mapping.TryParseAccountType(request.Type, out var type), AccountingErrors.Account.InvalidNumber
                 .WithMessage("A custom synthetic account needs a type."));
